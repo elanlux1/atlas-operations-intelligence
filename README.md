@@ -22,6 +22,7 @@ Logistics operations teams lose time investigating shipment exceptions. Shipment
 | Path | Contents |
 |---|---|
 | [`docs/prd/PRD.md`](docs/prd/PRD.md) | The living PRD (always the latest version) |
+| [`docs/prd/versions/`](docs/prd/versions/) | Frozen copy of every PRD version |
 | [`docs/reviews/`](docs/reviews/) | Review feedback for each version |
 | [`DECISIONS.md`](DECISIONS.md) | Decision log: what was decided, when and why |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version |
@@ -30,7 +31,7 @@ Logistics operations teams lose time investigating shipment exceptions. Shipment
 
 - **0.x** = discovery and drafting. **1.0** = MVP scope approved by the VP of Product.
 - **Minor bump** (0.1 → 0.2) for content changes. **Patch bump** (0.2 → 0.2.1) for typo or formatting fixes only.
-- Every version gets a git tag (`prd-v0.1`, `prd-v0.2` …) and a `CHANGELOG.md` entry. To see any past version, open that tag on GitHub.
+- Every version gets a frozen copy in `docs/prd/versions/` (`PRD-v0.1.md`, `PRD-v0.2.md` …) and a `CHANGELOG.md` entry.
 
 ## Author
 
