@@ -136,3 +136,40 @@ status as correct without TMS/carrier milestone history or data-owner confirmati
 **Disposition:** retain the original data unchanged. Flag the three broken references; do not automatically replace
 them with candidate IDs. Request source-system or data-owner verification. Keep the 45 blank references as a separate
 investigation group. Do not combine blank and broken references when reporting their causes.
+
+## 13. Investigation note: review of 45 tickets with blank exception references
+
+**Scope:** reviewed all 45 tickets with a blank `tickets.exception_id`. Candidate exceptions were identified using the same shipment, category, timing, whether an exception was already linked to another ticket, parent-ticket links and episode relationship fields. Source values were not changed.
+
+**Grouping and assessment:**
+
+| Group | Tickets | Count | Assessment |
+|---|---|---:|---|
+| A: clean single match | NSD-TCK-104255, 104500, 104599, 104762, 104797, 104825, 104947, 104952, 104974, 105012, 105053, 105075, 105147, 105188, 105237, 105254, 105255, 105297, 105306, 105314 | 20 | Strong candidate exception on the same shipment, but not a confirmed link. |
+| B: parent-linked follow-up | NSD-TCK-104300, 104495, 104547, 104733, 104750, 104793, 104866, 104925, 104975, 105013, 105323, 105344 | 12 | Probable relationship to the parent's exception; the parent link alone does not prove the same episode. |
+| C: near-simultaneous ticket | NSD-TCK-104901, 105100, 105152 | 3 | Possible duplicate investigations; reviewed separately in section 14. |
+| D: two candidate exceptions | NSD-TCK-104527, 104597, 104903, 104961, 104967 | 5 | A newer unclaimed exception is more plausible, but blank episode relationship data prevents confirmation of new episode versus continuation. |
+| E: late ticket without a link | NSD-TCK-104641, 104689, 104917, 105002, 105094 | 5 | Inconclusive: the only exception is older and already linked to an earlier ticket; available records do not establish whether this is the same episode or a new problem. |
+
+All 45 tickets had at least one same-shipment candidate with a matching category. Category therefore did not distinguish candidates. The category mapping was used for comparison only; original values were not normalised or changed.
+
+**Disposition:** none of the 45 blank references can be promoted to a confirmed exception link using the available files alone. Keep candidate links in an analysis-only field or register, preserve the source blanks, and retain the evidence group and confidence level. Do not silently fill `tickets.exception_id`. Groups A, B and D have candidate links with differing confidence; Group C needs duplicate review; Group E remains inconclusive.
+
+## 14. Investigation note: three near-simultaneous ticket pairs in Group C
+
+**Scope:** reviewed the three Group C pairs on the same shipment. In each pair, the later ticket was created while the earlier ticket was still open. The tickets were worked in parallel. This is a focused review of Group C only, not a completed scan of all tickets for duplicate pairs.
+
+| Earlier ticket | Later ticket | Shipment | Creation gap | Evidence and assessment |
+|---|---|---|---:|---|
+| NSD-TCK-104900 | NSD-TCK-104901 | SYN-SHP-2625111 | 28 minutes | Same category and priority; different agents and teams; no parent link on the later ticket; parallel work for about 15 hours. Conflicting dock details and customer messages appear in the notes. **Probable duplicate**, pending confirmation that both tickets concern the same exception episode. |
+| NSD-TCK-105099 | NSD-TCK-105100 | SYN-SHP-2629885 | 11 minutes | Same category and priority; different agents and teams; later ticket has a parent link to the earlier ticket and is explicitly resolved as `Closed - Duplicate`. It nevertheless records three activities and 29 active investigation minutes. **Confirmed duplicate classification in the ticket record.** |
+| NSD-TCK-105151 | NSD-TCK-105152 | SYN-SHP-2631913 | 42 minutes | Same category and priority; different agents in the same team; no parent link on the later ticket; parallel work for about two days. Notes refer to different carrier PRO numbers. **Inconclusive** whether these are duplicate investigations of one episode or separate operational issues; verify the PRO numbers and episode identity before classifying as duplicate. |
+
+**Observed effort:** the three later Group C tickets contain 90 logged active-investigation minutes in total (28, 29 and 33 minutes respectively). This is the effort logged on those later tickets only, not a calculation of total duplicated effort across both tickets in each pair.
+
+**Other observations:** no formal reopening event was recorded on the three later Group C tickets. Earlier ticket NSD-TCK-104900 has two reopening events. The pairs were created before the earlier tickets were resolved, so they do not meet the project's strict definition of a new ticket created after a prior investigation was resolved. Keep this intake-overlap pattern distinct from repeat investigation and formal reopening.
+
+**Potential process hypothesis:** multiple intake channels (for example automated alerts, daily reports and customer emails) may create parallel tickets without an effective duplicate check. Treat this as a hypothesis to validate with Northstar, not an established process fact. Conflicting operational findings or customer communications may also create customer-facing risk.
+
+**Disposition:** retain the explicit duplicate classification for NSD-TCK-105100. Treat NSD-TCK-104901 as probable and NSD-TCK-105152 as inconclusive pending episode-level verification. Do not automatically exclude the probable or inconclusive tickets from any future denominator. A broader all-ticket scan, including tickets with valid exception references, is still required before concluding how many duplicate pairs exist in the full extract. No reopening or repeat-investigation rates are calculated in this note.
+
