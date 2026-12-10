@@ -163,7 +163,7 @@ All 45 tickets had at least one same-shipment candidate with a matching category
 |---|---|---|---:|---|
 | NSD-TCK-104900 | NSD-TCK-104901 | SYN-SHP-2625111 | 28 minutes | Same category and priority; different agents and teams; no parent link on the later ticket; parallel work for about 15 hours. Conflicting dock details and customer messages appear in the notes. **Probable duplicate**, pending confirmation that both tickets concern the same exception episode. |
 | NSD-TCK-105099 | NSD-TCK-105100 | SYN-SHP-2629885 | 11 minutes | Same category and priority; different agents and teams; later ticket has a parent link to the earlier ticket and is explicitly resolved as `Closed - Duplicate`. It nevertheless records three activities and 29 active investigation minutes. **Confirmed duplicate classification in the ticket record.** |
-| NSD-TCK-105151 | NSD-TCK-105152 | SYN-SHP-2631913 | 42 minutes | Same category and priority; different agents in the same team; no parent link on the later ticket; parallel work for about two days. Notes refer to different carrier PRO numbers. **Inconclusive** whether these are duplicate investigations of one episode or separate operational issues; verify the PRO numbers and episode identity before classifying as duplicate. |
+| NSD-TCK-105151 | NSD-TCK-105152 | SYN-SHP-2631913 | 42 minutes | Same category and priority; different agents in the same team; no parent link on the later ticket; parallel work for about two days. The full-dataset scan classified this as a **probable duplicate** under the defined rule (same category, same exception or single candidate, and within two hours). The different carrier PRO numbers remain evidence to validate with the team. |
 
 **Observed effort:** the three later Group C tickets contain 90 logged active-investigation minutes in total (28, 29 and 33 minutes respectively). This is the effort logged on those later tickets only, not a calculation of total duplicated effort across both tickets in each pair.
 
@@ -171,5 +171,49 @@ All 45 tickets had at least one same-shipment candidate with a matching category
 
 **Potential process hypothesis:** multiple intake channels (for example automated alerts, daily reports and customer emails) may create parallel tickets without an effective duplicate check. Treat this as a hypothesis to validate with Northstar, not an established process fact. Conflicting operational findings or customer communications may also create customer-facing risk.
 
-**Disposition:** retain the explicit duplicate classification for NSD-TCK-105100. Treat NSD-TCK-104901 as probable and NSD-TCK-105152 as inconclusive pending episode-level verification. Do not automatically exclude the probable or inconclusive tickets from any future denominator. A broader all-ticket scan, including tickets with valid exception references, is still required before concluding how many duplicate pairs exist in the full extract. No reopening or repeat-investigation rates are calculated in this note.
+**Disposition at this stage:** the later full-dataset scan supersedes the preliminary Group C-only assessment. NSD-TCK-105100 remains confirmed, and NSD-TCK-104901 and NSD-TCK-105152 are classified as probable under the consistent all-ticket rule. See section 15 for the complete scan. No reopening or repeat-investigation rates are calculated in this note.
+
+## 15. Investigation note: full-dataset overlapping-ticket duplicate scan
+
+**Scope:** all 1,169 ticket records were screened for pairs on the same shipment where a later ticket was created while an earlier ticket was still open. Earlier-ticket open periods were assessed from creation to `initial_resolution_at` (or extraction time when that timestamp was blank), plus any reopened periods from a `Reopened` status transition to the next `Resolved` transition. The scan identified 19 candidate pairs. This is an overlap/parallel-intake analysis, not a reopening-rate or repeat-investigation calculation.
+
+**Classification rules used:**
+- **Confirmed:** the later ticket's resolution category marks it as duplicate, and it is tied to the earlier ticket by a parent link, the same `exception_id`, or a shipment with only one recorded exception.
+- **Probable:** not marked duplicate, but same exception (or a blank exception reference with one candidate), same category, and created within two hours.
+- **Inconclusive:** overlapping pair with different exceptions or categories, multiple candidates, or a gap over two hours.
+
+The two-hour threshold is an explicit analysis choice. All 19 identified pairs were created 8 to 42 minutes apart, so none was close to that threshold. The threshold should still be documented and revisited if the method is reused on another dataset.
+
+**Results:**
+- Candidate pairs: 19
+- Confirmed duplicates: 15
+- Probable duplicates: 4
+- Inconclusive: 0
+
+**Later-ticket IDs:**
+- Confirmed (15): NSD-TCK-104288, 104290, 104310, 104317, 104375, 104402, 104482, 104712, 104949, 105022, 105100, 105149, 105224, 105235, 105276.
+- Probable (4): NSD-TCK-105068 (17-minute gap), 104901 (28-minute gap), 104466 (32-minute gap), 105152 (42-minute gap).
+
+The detailed pair-level evidence is recorded in the analysis output named `Northstar_duplicate_ticket_candidates.csv`. That CSV was not independently inspected as part of this log update; the summary below reflects the analysis results supplied for documentation.
+
+**Cross-checks and evidence:**
+- The scan found all 15 tickets whose resolution category marks them as duplicate; no marked duplicate was missed by the overlap scan, and no additional marked duplicate was found outside it.
+- Seventeen pairs share the same `exception_id`. In two pairs (later tickets NSD-TCK-104901 and NSD-TCK-105100), the later ticket has a blank exception reference and the shipment has one recorded exception.
+- Nine of the 15 confirmed later tickets have a `parent_ticket_id` link to the earlier ticket; six marked duplicates do not.
+- Nine of the 19 pairs were opened by different teams.
+- Every later ticket had 3 to 6 investigation activities logged before closure.
+- Logged active investigation effort on later tickets: 769 minutes for confirmed duplicates and 125 minutes for probable duplicates, 894 minutes total (14 hours 54 minutes, approximately 15 hours). This measures only the later tickets' logged activity, not total effort across both tickets in each pair.
+- No pair was created during an earlier ticket's reopened period; all observed overlaps occurred during the earlier ticket's initial investigation.
+- Replacing `initial_resolution_at` with the status-history `Resolved` timestamp did not change any pair's classification.
+- No second ticket on the same shipment was created within 24 hours after the earlier ticket was resolved. Under the project's definition, post-resolution cases belong in the separate repeat-investigation analysis, not this overlap scan.
+
+**Updated Group C assessment:** NSD-TCK-104901 and NSD-TCK-105152 are now probable duplicates under the full-dataset rule. NSD-TCK-105100 remains confirmed. The broader scan also identified two additional probable pairs involving NSD-TCK-104466 and NSD-TCK-105068; both share the earlier ticket's `exception_id` and were worked and resolved as ordinary tickets rather than marked duplicate.
+
+**Process observations and limits:**
+- The presence of overlapping tickets from different intake channels is consistent with a possible gap in duplicate detection at intake. The extract alone does not prove that no duplicate check exists. Validate the actual intake controls and workflow with Northstar before recording this as a confirmed process failure.
+- Six marked duplicate tickets lack a parent link. This shows that a parent link was not consistently populated in these records; it does not, by itself, prove that the ticketing process does not require one. Confirm the system rule and team practice with the data owner.
+- The four unmarked probable duplicates are inferred by the stated rule. Confirm them with the relevant agents or team leads before treating them as definitive.
+- This analysis only covers tickets opened while an earlier ticket was still open. It does not identify or count post-resolution repeat investigations.
+
+**Disposition:** retain all source records unchanged. Keep the 15 confirmed and 4 probable pairs in the duplicate-candidate register, with the classification and evidence preserved. For future metric work, apply the existing duplicate exclusion rule to records explicitly marked duplicate. Flag the four probable cases and run sensitivity analysis with and without them rather than silently excluding them. Do not calculate reopening or repeat-investigation rates from this scan.
 
