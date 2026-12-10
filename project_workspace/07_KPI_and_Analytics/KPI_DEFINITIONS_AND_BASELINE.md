@@ -38,3 +38,14 @@ These are brainstorming examples, not evidence-based baselines or commitments.
 5. Separate active work time from waiting time.
 6. Agree inclusion/exclusion rules, observation windows and cohort.
 7. Document missingness, data quality and source lineage before publishing any KPI.
+
+## Counting unit and exception episode rules
+
+The approved simulation schema uses one exception record per distinct exception episode, linked to one shipment. A shipment can therefore contribute multiple exception episodes. KPI definitions must explicitly identify their unit of analysis:
+
+- Shipment-level metrics count distinct `shipment_id` values.
+- Exception-level metrics count distinct `exception_id` values.
+- Ticket-level metrics count distinct `ticket_id` values.
+- Investigation workload may be reported by exception episode and by ticket, but the chosen denominator must be explicit.
+
+Do not treat multiple system updates for one unresolved issue as multiple exception episodes. A materially new issue after resolution may be represented as a new episode, linked to the earlier episode when recurrence is confirmed. Exception lifecycle and ticket lifecycle must be measured separately. The source-system definition of an episode and resolution remains unvalidated.
