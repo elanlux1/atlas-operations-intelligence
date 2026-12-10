@@ -1,6 +1,6 @@
 # Northstar Operational Data Model and Schema Specification
 
-**Status:** Draft v0.1 for product/data review  
+**Status:** Draft v0.2, option A accepted for simulation design  
 **Scope:** Northstar Distribution simulation dataset only  
 **Last updated:** 10 December 2026  
 **Approval state:** Not approved for synthetic row generation
@@ -25,7 +25,8 @@ Proposed logical entities/tables:
 | Entity | Grain | Primary key | Purpose |
 |---|---|---|---|
 | shipments | One shipment | shipment_id | Shipment identity and booking context |
-| exceptions | One detected exception episode | exception_id | Operational issue associated with a shipment |
+| exceptions | One detected exception episode | exception_id | One distinct operational issue episode associated with a shipment |
+| exception_status_history | One exception lifecycle transition | exception_status_event_id | Auditable exception episode lifecycle |
 | tickets | One support/operations ticket | ticket_id | Work item raised to investigate an issue |
 | ticket_status_history | One status transition | status_event_id | Auditable ticket lifecycle |
 | investigation_events | One investigation activity or interval | investigation_event_id | Active work, waiting and evidence-gathering |
@@ -92,13 +93,16 @@ These fields are proposed. A customer export may not expose all of them.
 Do not put a single authoritative shipment status here. Status is time-varying and source-specific; preserve observations in `system_updates`.
 
 ### 4.2 exceptions
-**Grain:** one distinct exception episode, not one shipment. A shipment can have multiple exception episodes.  
+**Grain:** one distinct exception episode, not one shipment. **Option A is accepted:** a shipment may have multiple exception records, each with its own `exception_id`. Do not combine separate issue episodes into one shipment-level exception row. A new episode is created when a materially new issue is detected after a prior episode was resolved, or when an independently actionable issue occurs on the same shipment. Repeated observations of the same unresolved episode update its evidence, not its identity.
+
 **Primary key:** `exception_id`.  
-**Foreign keys:** `shipment_id`; optional `ticket_id` link via tickets or a relationship table if one exception maps to multiple tickets.
+**Foreign keys:** `shipment_id`; optional `related_exception_id` for a confirmed recurrence/continuation relationship. Tickets reference an exception using `tickets.exception_id`; if source evidence shows one ticket can cover multiple exception episodes, add a bridge table rather than duplicating tickets.
 
 | Field | Type | Required? | Meaning / notes |
 |---|---|---:|---|
-| exception_id | string | Yes | Stable exception episode key |
+| exception_id | string | Yes | Stable key for this specific exception episode |
+| related_exception_id | string | No | Prior/related episode when a recurrence or continuation relationship is confirmed; do not populate from guesswork |
+| episode_relationship | enum | No | recurrence, continuation, related_issue, unknown; only set when adjudicated |
 | tenant_id | string | Yes | Customer partition |
 | shipment_id | string | Yes | Shipment affected |
 | exception_type | enum/string | Yes | carrier_delay, missing_tracking, warehouse_delay, delivery_failure, data_discrepancy, other, unknown |
@@ -114,7 +118,28 @@ Do not put a single authoritative shipment status here. Status is time-varying a
 | data_origin | enum | Yes | Provenance classification |
 | verification_status | enum | Yes | Verification state |
 
-### 4.3 tickets
+### 4.3 exception_status_history
+**Grain:** one lifecycle transition for one exception episode. This is separate from ticket status history because an operational issue and the work item used to investigate it are not necessarily the same lifecycle.
+**Primary key:** `exception_status_event_id`.  
+**Foreign keys:** `exception_id`.
+
+| Field | Type | Required? | Meaning / notes |
+|---|---|---:|---|
+| exception_status_event_id | string | Yes | Unique exception lifecycle event |
+| tenant_id | string | Yes | Customer partition |
+| exception_id | string | Yes | Exception episode |
+| from_state | string | No | Prior state; null for initial state |
+| to_state | string | Yes | New state, using a mapping agreed for the simulation |
+| event_at | timestamp | Yes | Time the state transition occurred |
+| recorded_at | timestamp | No | Time transition was recorded |
+| actor_role | string | No | Sanitised role/system |
+| transition_reason | string | No | Reason if captured |
+| data_origin | enum | Yes | Provenance classification |
+| verification_status | enum | Yes | Verification state |
+
+An exception episode should not be marked resolved solely because its ticket is closed. Define the operational resolution condition separately and preserve both lifecycles.
+
+### 4.4 tickets
 **Grain:** one ticket/case in the ticketing platform. A shipment may have multiple tickets; a ticket may reference more than one shipment only if the source supports it.  
 **Primary key:** `ticket_id`.  
 **Foreign keys:** `shipment_id` optional; `exception_id` optional; `parent_ticket_id` optional.
@@ -139,7 +164,7 @@ Do not put a single authoritative shipment status here. Status is time-varying a
 | data_origin | enum | Yes | Provenance classification |
 | verification_status | enum | Yes | Verification state |
 
-### 4.4 ticket_status_history
+### 4.5 ticket_status_history
 **Grain:** one ticket status transition.  
 **Primary key:** `status_event_id`.  
 **Foreign keys:** `ticket_id`.
@@ -161,7 +186,7 @@ Do not put a single authoritative shipment status here. Status is time-varying a
 
 A transition to a resolved state followed by a transition back to an active state is an explicit reopen candidate. Status mappings must be agreed before calculating reopen rates.
 
-### 4.5 investigation_events
+### 4.6 investigation_events
 **Grain:** one activity or one bounded work/wait interval. Prefer one row per interval; do not mix activity logs and elapsed durations without an event type.  
 **Primary key:** `investigation_event_id`.  
 **Foreign keys:** `ticket_id`, optional `exception_id`, `shipment_id`.
@@ -189,7 +214,7 @@ A transition to a resolved state followed by a transition back to an active stat
 
 If only start/end timestamps exist, duration is derived. If active and waiting intervals overlap, flag the record for review rather than summing both.
 
-### 4.6 reopen_events
+### 4.7 reopen_events
 **Grain:** one explicit reopen or one linked repeat-investigation event. Keep event class explicit.  
 **Primary key:** `reopen_event_id`.  
 **Foreign keys:** `ticket_id`, optional `related_ticket_id`, `shipment_id`, `exception_id`.
@@ -216,7 +241,7 @@ If only start/end timestamps exist, duration is derived. If active and waiting i
 
 Do not count every new ticket as a reopen. Report explicit reopen rate separately from repeat/duplicate ticket rate. Multiple reopen events may belong to one ticket.
 
-### 4.7 system_updates
+### 4.8 system_updates
 **Grain:** one observation/update from one source system about one shipment.  
 **Primary key:** `system_update_id`.  
 **Foreign keys:** `shipment_id`, optional `exception_id`.
@@ -243,7 +268,7 @@ Do not count every new ticket as a reopen. Report explicit reopen rate separatel
 
 Source authority is field-specific based on discovery: TMS for booking, WMS for physical warehouse departure, carrier tracking for carrier movement, carrier proof of delivery for delivery confirmation. This is a discovery finding to validate, not a universal technical rule. Conflicting observations must coexist; do not delete the losing observation.
 
-### 4.8 customer_communications
+### 4.9 customer_communications
 **Grain:** one inbound or outbound communication event.  
 **Primary key:** `communication_id`.  
 **Foreign keys:** optional `ticket_id`, `exception_id`, `shipment_id`.
@@ -266,7 +291,7 @@ Source authority is field-specific based on discovery: TMS for booking, WMS for 
 | data_origin | enum | Yes | Provenance classification |
 | verification_status | enum | Yes | Verification state |
 
-### 4.9 sla_events
+### 4.10 sla_events
 **Grain:** one SLA clock milestone, pause/resume, target change or breach evaluation.  
 **Primary key:** `sla_event_id`.  
 **Foreign keys:** optional `ticket_id`, `exception_id`, `shipment_id`.
@@ -296,7 +321,8 @@ Do not infer an SLA breach from a late shipment unless the applicable contractua
 - shipments 1 -> many exceptions.
 - shipments 1 -> many system_updates.
 - shipments 1 -> many tickets in the real workflow; the exact ticket-to-shipment cardinality must be checked in source data.
-- exceptions 1 -> 0..many tickets.
+- exceptions 1 -> 0..many exception_status_history events.
+- exceptions 1 -> 0..many tickets in the proposed direct-link model; validate whether one ticket can cover multiple exception episodes.
 - tickets 1 -> many ticket_status_history events.
 - tickets 1 -> many investigation_events.
 - tickets 1 -> 0..many reopen_events.
@@ -327,6 +353,9 @@ Define cohort, eligible status mapping, observation window and right-censoring r
 ## 8. Data quality and validation checks
 
 - Primary keys are unique and non-null.
+- Every exception episode links to exactly one shipment; a shipment may have zero, one or many exception episodes.
+- Distinct exception episodes on the same shipment have distinct `exception_id` values; repeated observations of one unresolved issue do not create duplicate episodes.
+- A recurrence link (`related_exception_id`) must point to an existing episode on the same shipment and must not form a self-link or cycle.
 - Foreign keys resolve or are explicitly marked as orphan/unlinked.
 - Event timestamps are valid; flag event time later than ingestion time only when timezone/clock skew cannot explain it.
 - Status transitions follow an approved mapping; preserve raw status values.
@@ -351,14 +380,33 @@ Define cohort, eligible status mapping, observation window and right-censoring r
 | DM-08 | What data can be shared, retained and processed? | Security / privacy / customer | Determines data minimisation and access |
 | DM-09 | Is ticket-to-shipment many-to-many in practice? | Northstar ticketing owner | May require bridge tables |
 | DM-10 | Which category mappings are accepted by operations? | Northstar Operations | Prevents misleading normalisation |
+| DM-11 | What operational event marks an exception episode as resolved, and when should a later issue be a new episode versus a continuation? | Northstar Operations | Defines episode boundaries and recurrence measurement |
+| DM-12 | Can one ticket investigate more than one exception episode? | Northstar ticketing owner | Determines whether a ticket-exception bridge table is needed |
 
 ## 10. Synthetic data generation gate
 
 Do not generate full-volume synthetic operational rows until:
 - this schema is reviewed;
-- entity relationships and ticket status mapping are approved for the simulation;
+- entity relationships, exception episode boundaries and ticket status mapping are approved for the simulation;
 - field-level provenance is defined;
 - KPI event boundaries and cohort rules are agreed;
 - synthetic generation constraints and reconciliation tests are documented.
 
 Synthetic data must be labelled `data_origin=synthetic` and must never be represented as a real Northstar export. Synthetic data should be internally consistent across all entities and should include deliberate missingness, late-arriving updates, conflicting source observations, handoffs, waiting intervals, explicit reopens and repeat tickets only where those scenarios are labelled as constructed test cases.
+
+## 11. Approved simulation modelling decision: one row per exception episode
+
+**Decision:** Option A accepted by the Product Manager for the simulation data model. Each distinct exception episode receives its own `exception_id` and links to its parent `shipment_id`. This is a modelling decision for the portfolio dataset, not confirmation of Northstar's source-system structure.
+
+### Practical implications
+- A shipment with a carrier delay and a separate data discrepancy can have two exception rows, even if both are open at the same time.
+- A single exception that receives several late or conflicting status updates remains one episode; those observations are stored as separate `system_updates` records.
+- If an issue is resolved and later materially recurs, create a new exception episode and link it to the earlier one through `related_exception_id` when the relationship is supported.
+- Ticket lifecycle and exception lifecycle are distinct. Closing a ticket does not prove that the shipment issue is resolved; an exception can remain open or require a new ticket.
+- KPI denominators must state whether they count shipments, exception episodes or tickets. Never interchange these units.
+
+### Illustrative example (synthetic design example only)
+Shipment `SHP-00042` has exception `EXC-00081` for a warehouse departure delay. Later, after that episode is resolved, a separate delivery failure is detected and recorded as `EXC-00107`, linked to the same shipment. The shipment count is one; the exception episode count is two. The IDs and scenario are illustrative, not customer records.
+
+### Review outcome and remaining caveats
+The one-to-many shipment-to-exception relationship is accepted for synthetic modelling. The exact source-system representation, episode resolution rule, and ticket-to-exception cardinality remain validation questions. Do not assume one ticket per exception. The model includes an exception lifecycle history entity to preserve episode state transitions independently of ticket status.
