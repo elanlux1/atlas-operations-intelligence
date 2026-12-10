@@ -12,3 +12,5 @@
 | PD-008 | Do not treat 72%, 25-to-5-minute or 30%-to-80% ideas as approved KPI targets | KPI governance | Illustrative brainstorming only; metric definitions and baselines remain open |
 
 No MVP, architecture, KPI target, budget or pilot commitment is approved. Product decision authority in the simulation remains Sarah Mitchell, VP Product.
+
+| PD-009 | Model each distinct exception episode as a separate exception record linked to one shipment; allow multiple episodes per shipment | Accepted for simulation schema | Product Manager approved option A. Supports separate issue episodes, recurrence analysis and accurate shipment-versus-exception denominators. Source-system episode semantics remain unvalidated. |
