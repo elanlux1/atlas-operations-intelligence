@@ -1,0 +1,34 @@
+{
+  "project": "Atlas Operations Intelligence",
+  "phase": "Phase 1 - Workspace and Governance Foundation",
+  "status": "complete",
+  "classification": "fictional portfolio simulation",
+  "evidence_policy": [
+    "customer-reported",
+    "internal stakeholder estimate",
+    "derived",
+    "assumption or hypothesis",
+    "synthetic",
+    "unknown or TBD"
+  ],
+  "note": "No production customer data or production system access is represented.",
+  "directories": [
+    "00_Project_Governance",
+    "01_Product_Strategy",
+    "02_PRD_and_Requirements",
+    "03_Customer_Discovery",
+    "04_Customers/Customer_001_Northstar_Distribution",
+    "04_Customers/Customer_002_Prospective_Customer",
+    "04_Customers/Customer_003_Prospective_Customer",
+    "05_Internal_Atlas_Operations",
+    "06_Data_Dictionary_and_Schemas",
+    "07_KPI_and_Analytics",
+    "08_Product_Design_and_Workflows",
+    "09_Technical_and_AI_Architecture",
+    "10_Security_and_Compliance",
+    "11_Testing_and_Pilot",
+    "12_Stakeholder_Reporting",
+    "13_Change_and_Decision_Records"
+  ],
+  "next_phase": "Validate customer and internal discovery records; then approve data schemas before generating synthetic operational datasets and extending the PRD."
+}
