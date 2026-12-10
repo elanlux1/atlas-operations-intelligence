@@ -1,406 +1,364 @@
-# PRODUCT REQUIREMENTS DOCUMENT (PRD)
+# Product Requirements Document (PRD)
 ## Atlas Operations Intelligence
 
-**Document status:** Draft 0.1 | Product Discovery  
-**Date:** 9 December 2026  
-**Product Manager:** Awunti Elan  
-**Organisation:** Atlas Logistics Technologies  
-**Executive Sponsor:** Daniel Brooks, COO  
-**Product Owner / Decision Authority:** Sarah Mitchell, VP of Product
+| Field | Value |
+|---|---|
+| Document status | Draft v0.2, discovery baseline |
+| Last updated | 10 December 2026 |
+| Product | Atlas Operations Intelligence |
+| Organisation | Atlas Logistics Technologies (fictional simulation) |
+| Product manager | Awunti Elan (simulation role) |
+| Executive sponsor | Daniel Brooks, COO (scenario stakeholder) |
+| Product decision authority | Sarah Mitchell, VP Product (scenario stakeholder) |
+| Discovery status | In progress; no MVP or architecture approved |
+
+> **Simulation and evidence notice:** Atlas Logistics Technologies, Northstar Distribution and all named stakeholders are fictional entities used for a portfolio simulation. No live customer production system, customer export, deployment, commercial commitment or production AI system is represented. All numeric evidence below is labelled by origin. Do not present these figures as independently verified operational facts.
 
 ---
 
-# 1. Executive Summary
+## 1. Executive summary
 
-Atlas Logistics Technologies is investigating an AI-powered operational intelligence capability designed to help enterprise logistics organisations investigate shipment exceptions more efficiently.
+Atlas is investigating whether an operational intelligence product can help enterprise logistics teams investigate shipment exceptions more effectively. Early discovery suggests employees move between transportation management systems (TMS), warehouse management systems (WMS), carrier portals and human contacts to reconcile incomplete, delayed or conflicting shipment information.
 
-Initial discovery indicates that logistics operations teams spend considerable time investigating shipment issues because information is distributed across Transportation Management Systems (TMS), Warehouse Management Systems (WMS), carrier portals and other operational platforms.
+The product hypothesis is that presenting relevant shipment evidence with its source, timestamp, freshness and uncertainty, then assisting with investigation summaries and next steps, could reduce active manual investigation effort and improve operational understanding.
 
-Information may be incomplete, delayed or inconsistent between systems. Employees must manually investigate these discrepancies before determining the actual status of a shipment.
+The product is intended primarily for external enterprise logistics customers. Internal Atlas Operations may be a secondary reuse opportunity, but internal needs do not automatically enter the external product's MVP.
 
-The product discovery initiative aims to determine whether Atlas can address this problem through a consolidated operational intelligence capability.
+**Current recommendation:** continue discovery and validate the problem, customer segment, data access, operational baselines and willingness to pay before approving MVP scope, targets, architecture, budget or delivery commitments.
 
-The primary target market is external enterprise customers. Internal adoption by Atlas Operations may be considered as a secondary opportunity.
+## 2. Business context and planning assumptions
 
-**Current product direction:** Under investigation. No MVP features or technical architecture have been approved.
+Atlas is modelled as a B2B SaaS provider serving logistics providers, distributors and large retailers.
 
-# 2. Business Context
+The simulation includes an ambition to explore a controlled pilot within 16 weeks, an indicative CAD $450,000 planning envelope, five engineering resources, two AI/ML specialists and three prospective enterprise customers. These are scenario assumptions only. They are not approved funding, allocated capacity, customer commitments or a delivery forecast.
 
-Atlas operates as a B2B SaaS provider serving logistics companies, distributors and large retailers.
+## 3. Product vision and objective
 
-Leadership has identified an opportunity to introduce AI-powered operational capabilities that could improve shipment investigation and exception management.
+**Vision:** help logistics operations teams establish a timely, evidence-based understanding of shipment exceptions across fragmented operational systems.
 
-The initial commercial ambition includes:
+**Discovery objective:** determine whether a secure, customer-integrated operational intelligence capability can materially reduce active investigation effort and improve the quality and consistency of exception handling.
 
-- Three prospective enterprise pilot customers.
-- A controlled pilot within 16 weeks.
-- An initial development budget assumption of CAD $450,000.
-- Five engineering resources and two AI/ML specialists.
+The objective is not to build an AI chatbot for its own sake. AI is a candidate means of supporting specific user tasks; deterministic rules, search, integrations or workflow improvements may be more appropriate for some requirements.
 
-These figures are planning assumptions, not approved commitments. Their feasibility must be assessed during discovery and technical planning.
+## 4. Users and stakeholders
 
-# 3. Product Vision
+### 4.1 Primary user hypotheses
+- Operations coordinators investigating shipment exceptions.
+- Transportation operations staff investigating carrier delays and delivery failures.
+- Warehouse operations staff validating physical movement and departure events.
+- Customer service staff needing verified information for customer communication.
+- Operations support staff resolving data discrepancies.
 
-Develop an enterprise operational intelligence capability that helps logistics teams establish a reliable understanding of shipment exceptions, reduce manual investigation and make better-informed operational decisions.
+These personas are hypotheses derived from the Northstar workflow and require validation across additional customers.
 
-The product should support employees with relevant information and recommendations while preserving human oversight for consequential operational decisions.
+### 4.2 Stakeholders
+- **Sarah Mitchell, VP Product:** product direction and MVP decision authority in the simulation.
+- **Daniel Brooks, COO:** executive sponsor in the scenario.
+- **Thomas Anderson, Northstar VP Supply Chain Operations:** external prospective-customer interview participant.
+- **Michael Chen, Atlas Director of Operations:** internal stakeholder interview participant.
+- **Engineering, AI/ML, Security, UX, Finance and Sales leaders:** required discovery participants; not yet validated through interviews in this project.
 
-# 4. Discovery Findings: Internal Atlas Operations
+## 5. Evidence base and discovery findings
 
-## 4.1 Internal stakeholder
+### 5.1 Northstar Distribution, external prospective customer
 
-**Michael Chen**  
-Director of Operations, Atlas Logistics Technologies.
+Thomas Anderson described a Canada/US distribution operation using a TMS, WMS and carrier portals. Exact vendor products, Atlas modules in use, integration permissions, data contracts and system access are **unknown**.
 
-Purpose of interview: Understand Atlas's internal operational processes, existing limitations and opportunities for improvement.
+**Customer-reported estimates from the simulated follow-up:**
+- Approximately 12,000 shipments per month.
+- Approximately 1,000 exceptions per month.
+- Approximately 400 exceptions requiring manual investigation per month.
+- Approximately 22 minutes average active investigation effort per manually investigated case.
+- Complex cases may take 45 minutes or longer.
+- Waiting for carrier or warehouse responses may add 1 to 3 hours or more of elapsed time.
+- Around eight employees across Operations and Customer Service regularly contribute, with other teams contacted as needed.
+- Indicative fully loaded labour cost of CAD $38/hour, not independently validated.
+- Around 30% of relevant exceptions may be communicated proactively before a customer asks; this is a stakeholder estimate and is not a measure of resolution before inquiry or SLA breach.
+- No formal first-time-resolution KPI was identified. Reopens are tracked, but reasons are not consistently categorised.
 
-## 4.2 Current operational environment
+These are simulated stakeholder estimates, not measured production baselines.
 
-Atlas processes approximately 18,000 shipments monthly across three prospective pilot customers, according to preliminary internal estimates.
+**Workflow described by Northstar:**
+1. Customer Service or an Operations coordinator identifies an exception.
+2. A ticket is created and assigned to a team.
+3. An employee checks the TMS, carrier portal and, where needed, warehouse records.
+4. The employee contacts a carrier or warehouse colleague if information remains unclear.
+5. Findings are recorded in the ticket.
+6. Customer Service communicates the outcome.
 
-Approximately 12% of shipments receive some form of operational exception.
+**Ownership described:**
 
-This represents an estimated 2,160 monthly exceptions.
-
-These figures have not yet been independently validated, and not every exception necessarily requires manual investigation.
-
-## 4.3 Identified internal problems
-
-| Problem | Discovery finding |
+| Exception category | Typical owner described |
 |---|---|
-| Manual investigation | Employees investigate shipment exceptions across multiple systems. |
-| Fragmented information | Shipment information is distributed across operational platforms. |
-| Inconsistent updates | Information may be delayed or inconsistent. |
-| Ticket categorisation | No consistently applied exception classification framework. |
-| Ownership | Some issues require multiple handoffs between employees or teams. |
-| Escalation | No consistently applied severity framework. |
-| Investigation effort | Some investigations require substantially more time than others. |
+| Carrier delay | Transportation |
+| Warehouse delay | Warehouse Operations |
+| Missing tracking | Customer Service / Operations |
+| Delivery failure | Transportation |
+| Data discrepancy | Operations Support |
 
-## 4.4 Current investigation estimates
+Ownership and severity rules are not consistently standardised, according to the stakeholder.
 
-| Investigation type | Estimated time |
-|---|---:|
-| Simple tracking check | 5 minutes |
-| Carrier follow-up | 15 minutes |
-| Warehouse investigation | 20 minutes |
-| Conflicting information | 30+ minutes |
+**Field-specific source-of-truth model described:**
 
-These are preliminary estimates from Operations, not measured baseline performance.
-
-## 4.5 Internal exception categories
-
-Atlas Operations identified five common exception categories:
-
-1. Carrier delay.
-2. Missing tracking update.
-3. Warehouse delay.
-4. Delivery failure.
-5. Data discrepancy.
-
-The categories are not yet consistently applied across all customers.
-
-## 4.6 Internal operational concerns
-
-The following areas require further investigation:
-
-- How Atlas receives and processes shipment information.
-- Which systems are currently integrated.
-- How information conflicts are identified and resolved.
-- How operational tickets are categorised.
-- How ownership is assigned.
-- How employees determine shipment severity.
-- Which investigations could be simplified through better information access.
-
-## 4.7 Potential internal benefits
-
-If the eventual product capability addresses the same problems experienced by Atlas Operations, internal adoption could provide additional value.
-
-Potential benefits include:
-
-- Reduced manual investigation.
-- Better access to shipment information.
-- More consistent exception classification.
-- Improved operational visibility.
-- Reduced time spent coordinating between teams.
-
-Internal adoption is a secondary opportunity, not a confirmed MVP requirement.
-
----
-
-# 5. Discovery Findings: External Customer
-
-## 5.1 Customer stakeholder
-
-**Thomas Anderson**  
-VP of Supply Chain Operations, Northstar Distribution.
-
-Relationship: Prospective enterprise customer.
-
-Purpose of interview: Understand external customer problems, operational workflows, business priorities and potential product value.
-
-## 5.2 Customer operational environment
-
-Northstar distributes products across Canada and the United States.
-
-The organisation processes approximately 12,000 shipments monthly.
-
-Its employees use multiple systems, including:
-
-- Transportation Management System (TMS).
-- Warehouse Management System (WMS).
-- Carrier tracking portals.
-
-The exact systems, integration arrangements and Atlas product modules used by Northstar remain to be confirmed.
-
-## 5.3 Identified customer problems
-
-| Problem | Customer discovery finding |
-|---|---|
-| Fragmented information | Employees switch between multiple systems. |
-| Conflicting information | Different systems can report different shipment statuses. |
-| Delayed updates | Some carriers provide updates less frequently than others. |
-| Manual investigation | Employees manually verify shipment information. |
-| Inconsistent ownership | Tickets are assigned to different operational teams. |
-| Inconsistent severity | Employees prioritise shipments differently. |
-| Undocumented processes | Some exceptional situations rely on individual experience and workarounds. |
-
-## 5.4 Customer investigation workflow
-
-Northstar described the following process:
-
-1. Customer service or an operations coordinator identifies a shipment exception.
-2. An internal ticket is created.
-3. The ticket is assigned to the relevant operational team.
-4. The assigned employee checks the TMS.
-5. The employee checks the carrier portal.
-6. Warehouse records are checked where necessary.
-7. The carrier or warehouse may be contacted for clarification.
-8. The findings are recorded in the ticket.
-9. Customer service communicates the outcome.
-
-The process may take between 10 and 45 minutes or longer, depending on complexity.
-
-These figures are customer-reported estimates and require validation.
-
-## 5.5 Customer exception ownership
-
-| Ticket category | Primary owner |
-|---|---|
-| Carrier delay | Transportation team |
-| Warehouse delay | Warehouse operations |
-| Missing tracking | Customer service / operations |
-| Delivery failure | Transportation team |
-| Data discrepancy | Operations support |
-
-Northstar does not have a consistently applied severity classification framework.
-
-## 5.6 Customer source-of-truth model
-
-Northstar explained that different systems are authoritative for different types of information.
-
-| Information | Preferred source |
+| Fact being established | Source identified by Northstar |
 |---|---|
 | Shipment booking | TMS |
 | Physical warehouse departure | WMS |
 | Carrier movement | Carrier tracking system |
 | Delivery confirmation | Carrier proof of delivery |
 
-This means there is no single universal source of truth.
+This is a critical design constraint: there is no single universal source of truth. Authority must be evaluated for the particular field/event, source, timestamp and business context.
 
-Employees must consider the type of information, its source and its timestamp when resolving discrepancies.
+**Illustrative customer case:** TMS showed in transit, WMS showed not departed, and the carrier portal had no update. A warehouse supervisor confirmed departure while the WMS synchronisation was delayed. The stakeholder estimated approximately 40 minutes to investigate. This is a discovery example, not a system-recorded case.
 
-### Customer example: Conflicting shipment status
+Thomas expressed interest in helping employees understand conflicting updates, reduce manual investigation, see shipment status and identify cases needing attention. He expects human review for consequential decisions. This is interest, not a purchase commitment or approved feature request.
 
-Northstar described a shipment where:
+### 5.2 Atlas Operations, internal stakeholder
 
-- The TMS showed the shipment was in transit.
-- The WMS indicated that it had not departed.
-- The carrier portal had not received an update.
+Michael Chen described preliminary internal estimates of approximately 18,000 monthly shipments and 12% receiving some form of operational exception, equivalent to approximately 2,160 exceptions per month. The population and calculation basis need clarification, and not every exception requires manual investigation.
 
-The operations coordinator contacted the warehouse supervisor, who confirmed that the shipment had departed but the WMS had not synchronised correctly.
+Indicative investigation examples from Michael:
 
-The investigation took approximately 40 minutes.
+| Investigation type | Estimated effort |
+|---|---:|
+| Simple tracking check | 5 minutes |
+| Carrier follow-up | 15 minutes |
+| Warehouse investigation | 20 minutes |
+| Conflicting information | 30+ minutes |
 
-This illustrates a potential opportunity to improve information visibility and discrepancy investigation.
+Atlas categories mentioned were carrier delay, missing tracking update, warehouse delay, delivery failure and data discrepancy. Categories and severity are not consistently applied across customers. Ticket ownership may pass between teams; customer service may contact Operations after a customer complaint; employees may contact carrier or warehouse supervisors as workarounds.
 
-## 5.7 Customer expectations
+These are internal stakeholder estimates and qualitative findings, not validated operational telemetry.
 
-Thomas expressed interest in a capability that could:
+### 5.3 Derived workload arithmetic
 
-- Help employees understand conflicting shipment information.
-- Reduce manual investigation.
-- Provide better visibility into shipment status.
-- Help identify which shipments require attention.
-- Support employees without automatically making consequential operational decisions.
+Using Northstar's simulated stakeholder estimates:
+- 400 manual investigations × 22 minutes = 8,800 minutes = **146.7 active investigation hours/month**.
+- 146.7 hours × CAD $38/hour = approximately **CAD $5,573/month of labour-capacity equivalent**.
 
-These are customer-reported interests, not approved product requirements or confirmed purchasing commitments.
+This is a derived capacity estimate, not cash savings, avoidable cost or verified financial benefit. It excludes waiting time and depends on unverified estimates.
 
----
+A separate exercise used 100 reopened cases × 15 minutes each. That produces 25 hours, but **both inputs are hypothetical and unconfirmed**. Do not combine this scenario with the baseline or use it in a business case until ticket-level evidence validates reopen volume, reasons and incremental effort.
 
-# 6. Internal vs External Discovery Comparison
+## 6. Problem statement and opportunity
 
-| Discovery area | Atlas internal | Northstar customer |
+Enterprise logistics teams may spend substantial active effort investigating shipment exceptions because relevant information is distributed across systems, updates arrive at different times, and discrepancies require manual verification and cross-team coordination.
+
+The opportunity is to make the evidence needed for investigation easier to find and interpret, while preserving the distinction between observed facts, stale or missing data, conflicts and machine-generated interpretation.
+
+The problem's prevalence, severity, economic impact and commonality across the target market remain to be validated.
+
+## 7. Product principles
+
+1. **Evidence before inference:** show the underlying source, event time, received time and freshness wherever available.
+2. **Field-specific authority:** never assume one platform is authoritative for every shipment fact.
+3. **Uncertainty is visible:** distinguish confirmed, conflicting, missing, delayed and inferred information.
+4. **Human accountability:** recommendations support employees; they do not silently make consequential operational decisions.
+5. **Customer-specific configuration:** workflows, data sources and escalation rules may differ by customer.
+6. **AI only where useful:** use deterministic logic for deterministic tasks; introduce AI only where it improves a validated user outcome.
+7. **Privacy and tenant isolation by design:** customer data must remain appropriately segregated and access-controlled.
+8. **Measurable value:** define baselines and event semantics before setting improvement targets.
+
+## 8. Candidate scope
+
+No MVP scope is approved. The following capabilities are candidates for validation.
+
+### 8.1 Candidate functional requirements
+
+| ID | Candidate requirement | Priority/status | Validation needed |
+|---|---|---|---|
+| FR-01 | Retrieve or display shipment information from authorised connected sources | Candidate, unapproved | Source systems, API access, permissions and coverage |
+| FR-02 | Present a consolidated shipment investigation view | Candidate, unapproved | User research and minimum useful fields |
+| FR-03 | Display source identity, event timestamp, ingestion/received timestamp and freshness | Candidate, unapproved | Timestamp semantics and source capabilities |
+| FR-04 | Identify missing, stale or conflicting information without silently resolving the conflict | Candidate, unapproved | Conflict definitions and false-positive tolerance |
+| FR-05 | Show field-specific source authority or customer-configured precedence rules | Candidate, unapproved | Customer governance and exception handling |
+| FR-06 | Provide an evidence-linked investigation summary | Candidate, unapproved | Summary accuracy, citations and user trust |
+| FR-07 | Suggest next investigative steps with supporting evidence and uncertainty | Candidate, unapproved | User validation and safe action boundaries |
+| FR-08 | Support exception classification and prioritisation | Candidate, unapproved | Taxonomy, severity policy and customer variation |
+| FR-09 | Preserve investigation activity and user review history | Candidate, unapproved | Audit requirements and integration constraints |
+| FR-10 | Support human confirmation, correction and escalation | Candidate, unapproved | Roles, permissions and workflow ownership |
+
+### 8.2 Non-goals pending further evidence
+- Automatically changing shipment status or customer delivery commitments.
+- Automatically declaring one source correct when evidence conflicts.
+- Replacing customer TMS, WMS, carrier systems or ticketing systems.
+- Automatically contacting carriers, warehouses or customers.
+- Guaranteeing SLA compliance or preventing all late deliveries.
+- Building a universal logistics data platform before validating a focused workflow.
+- Treating internal Atlas workflows as mandatory MVP scope.
+- Committing to any named model, vendor, cloud architecture or integration before technical/security review.
+
+## 9. User workflow hypothesis
+
+**Current-state workflow:** identify exception → create/assign ticket → inspect multiple systems → contact relevant team/partner → reconcile evidence → record finding → communicate outcome.
+
+**Candidate assisted workflow:** identify shipment/exception → retrieve authorised source events → display source and freshness → surface missing/conflicting data → provide evidence-linked summary and suggested checks → employee verifies/corrects/escalates → record outcome.
+
+The future-state flow is a hypothesis, not a validated design. It must be tested with users and mapped to real customer permissions and system capabilities.
+
+## 10. Data and integration requirements
+
+### 10.1 Candidate data entities
+- Shipment and shipment reference identifiers.
+- Exception and exception classification.
+- Ticket and ticket parent/related shipment identifiers.
+- Ticket status history and reopen events.
+- Investigation activity events.
+- Source-system updates and source event timestamps.
+- Customer communications and SLA events, where authorised.
+- Source authority/configuration metadata.
+- User identity, role and audit events.
+
+### 10.2 Minimum provenance for source events
+Where available, capture customer/tenant, shipment key, source system, source record/event ID, business event type, event time, received/ingested time, update time, status/value, source confidence/quality metadata and lineage. Exact field availability is unknown until integration discovery.
+
+### 10.3 Data requirements and constraints
+- Use customer-authorised data only.
+- Preserve original source values and timestamps.
+- Do not overwrite conflicting events with an inferred value.
+- Handle duplicate, delayed, out-of-order and missing updates.
+- Define identity matching and cross-system shipment linkage.
+- Define retention, residency, access, deletion and audit requirements with Security.
+- Do not assume Northstar's systems expose APIs or that Atlas already has an integration.
+- Synthetic data may be used for development and evaluation only when labelled and structurally separated from real customer data.
+
+## 11. AI behaviour, evaluation and safeguards
+
+Potential AI-assisted tasks include summarising a case, explaining why two records appear inconsistent, classifying free-text exception descriptions, retrieving relevant evidence and suggesting next checks.
+
+**Required safeguards for any future implementation:**
+- Every factual claim in an investigation summary should link to its source record/event where possible.
+- Show event time and data freshness; do not treat ingestion time as event time.
+- Explicitly state when information is missing, stale, contradictory or insufficient.
+- Do not fabricate events, sources, reasons or confidence.
+- Do not infer that a shipment departed or was delivered without supporting authoritative evidence.
+- Require human confirmation before consequential operational actions or customer commitments.
+- Log model/version, retrieved evidence, generated output, user correction/approval and action outcome as appropriate.
+- Provide fallback to source records and deterministic workflows when AI is unavailable or confidence is inadequate.
+- Evaluate factual accuracy, evidence attribution, conflict handling, abstention, classification performance, latency and user correction rate on representative, permissioned test cases.
+
+Model choice, retrieval design, confidence thresholds and quantitative quality gates are TBD pending AI/ML and Security review.
+
+## 12. Non-functional requirements to validate
+
+| Area | Candidate requirement |
+|---|---|
+| Security | Strong tenant isolation, least privilege, secure secrets, encryption in transit/at rest and auditable access |
+| Privacy | Data minimisation, purpose limitation, retention/deletion controls and customer-approved processing |
+| Reliability | Graceful handling of source outages, partial data and delayed events |
+| Observability | Traceable ingestion, integration failures, latency, AI output and user feedback |
+| Performance | Response-time targets to be set after workload and integration profiling |
+| Scalability | Capacity assumptions to be based on validated customer volumes and peak patterns |
+| Explainability | Evidence and source attribution for generated summaries and recommendations |
+| Accessibility/usability | Validate with representative operational users |
+| Interoperability | Customer-specific integration contracts and version handling |
+| Auditability | Preserve relevant user actions, approvals, corrections and source lineage |
+
+No numerical service-level objective or compliance certification is approved.
+
+## 13. KPI framework and baseline status
+
+Metrics must distinguish active labour from elapsed time. Start/end events, exclusions and source fields must be agreed before baseline calculation.
+
+| KPI | Proposed definition | Current evidence/status |
 |---|---|---|
-| Fragmented information | Identified | Identified |
-| Multiple systems | Identified | Identified |
-| Conflicting information | Identified | Identified |
-| Manual investigation | Identified | Identified |
-| Ticket ownership issues | Identified | Identified |
-| Severity classification | Inconsistent | Inconsistent |
-| Investigation estimates | 5 to 30+ minutes | 10 to 45+ minutes |
-| Alternative workarounds | Carrier and warehouse follow-ups | Direct carrier and warehouse escalation |
-| Customer commercial impact | Not yet quantified | Not yet quantified |
-| Willingness to pay | Not established | Not established |
+| Active investigation time | Sum of active investigation intervals from first substantive investigation action to verified resolution, excluding waiting intervals | Northstar estimate: about 22 min average for 400 manual investigations/month; not telemetry-verified |
+| Elapsed resolution time | Time from exception/ticket creation to verified resolution, including waiting | Stakeholder says carrier/warehouse waiting may add 1–3+ hours; no measured baseline |
+| Manual investigation rate | Manually investigated eligible exceptions ÷ all eligible exceptions | Northstar estimates 400 manual investigations out of about 1,000 exceptions/month; denominator and eligibility need validation |
+| Reopen rate | Distinct resolved tickets reopened within a defined window ÷ distinct resolved tickets eligible for that window | No validated baseline; reason coding inconsistent |
+| First-time resolution | Cases resolved without a reopen or repeat investigation within a defined observation window ÷ eligible resolved cases | No formal KPI identified; 72% previously discussed was illustrative only and must not be used as baseline |
+| Evidence completeness | Investigations with required source evidence captured ÷ eligible investigations | No baseline |
+| Discrepancy detection quality | Correctly identified material discrepancies versus adjudicated reference cases | No baseline; requires labelled evaluation set |
+| Proactive communication rate | Relevant exceptions communicated before customer inquiry ÷ relevant exceptions | Approx. 30% stakeholder estimate for proactive communication; not resolution before inquiry or SLA breach |
 
-### Initial product discovery conclusion
+### 13.1 Derived capacity scenario
+The Northstar estimates imply approximately 146.7 active investigation hours/month (400 × 22 minutes). At the stakeholder-estimated CAD $38/hour, this is about CAD $5,573/month of labour-capacity equivalent. This must not be described as cash savings.
 
-There is an emerging common problem across internal Atlas Operations and the external Northstar customer:
+### 13.2 Target-setting rule
+Do not set or publish a reduction target until the baseline, cohort, exclusions, observation window and data quality are agreed. Earlier illustrative ideas such as 25 to 5 minutes, 72% first-time resolution, under 5% reopens or 30% to 80% proactive activity are not approved targets and are excluded from the current KPI commitment.
 
-**Employees spend time manually investigating shipment exceptions because information is fragmented, inconsistent and difficult to verify.**
+## 14. Acceptance criteria for discovery and future MVP definition
 
-This is a promising product opportunity, but further customer research is required to establish its market importance, commercial value and priority.
+The discovery phase is considered ready for an MVP decision only when:
+1. At least three prospective customer workflows have been documented or the product leadership explicitly revises the research plan.
+2. The target user, highest-value problem and customer segment are supported by comparative evidence.
+3. Active investigation and elapsed resolution metrics have agreed event definitions and a credible baseline method.
+4. Reopen events can be linked to tickets/shipments and classified by reason, or the data limitation is explicitly accepted.
+5. Required source systems, data access permissions, integration methods and field-level authority rules are documented for the proposed pilot customer.
+6. Engineering and AI/ML have assessed feasibility, deterministic alternatives, effort and dependencies.
+7. Security has reviewed data classification, tenant isolation, privacy, retention and AI processing requirements.
+8. Candidate requirements have priorities, acceptance criteria, traceability to evidence and named decision owners.
+9. Product leadership has explicitly approved MVP scope, success measures, resourcing and delivery assumptions.
 
----
+These are proposed discovery exit criteria, not evidence that the criteria have already been met.
 
-# 7. Problem Statement
+## 15. Risks, dependencies and mitigations
 
-Enterprise logistics operations teams experience difficulties investigating shipment exceptions because shipment information is distributed across multiple systems.
+| ID | Risk/dependency | Potential impact | Required response |
+|---|---|---|---|
+| R-01 | Delayed, missing or inconsistent source events | Incorrect interpretation | Preserve source/time lineage; define freshness and field authority |
+| R-02 | Customer integration complexity/access restrictions | Scope and schedule uncertainty | Validate vendor, API, permission and contract details |
+| R-03 | AI unsupported conclusions | Operational harm and loss of trust | Evidence-linked output, abstention and human review |
+| R-04 | Customer workflows differ materially | Over-generalised product | Compare additional customer discovery |
+| R-05 | Weak or inconsistent ticket data | Unreliable KPIs | Profile status history, IDs, event timestamps and reason codes |
+| R-06 | Privacy/security obligations not yet known | Pilot blocked or data misuse | Security and legal review before real data processing |
+| D-01 | Engineering architecture and capacity assessment | Feasibility unknown | Engage Engineering |
+| D-02 | AI/ML evaluation and build-versus-buy assessment | AI scope unknown | Engage AI/ML |
+| D-03 | Customer data permissions and integration access | Data availability unknown | Confirm with customer and Security |
+| D-04 | Commercial validation and willingness to pay | Business case unknown | Engage Sales/Finance and customers |
 
-When information is missing, delayed or inconsistent, employees must manually investigate different sources, contact carriers or warehouses, and coordinate with other operational teams.
+## 16. Open questions
 
-This increases investigation effort and may delay operational decisions and customer communication.
+### Customer and commercial
+- Do the other prospective customers experience the same problem and with similar severity?
+- Which exception types create the greatest operational and customer impact?
+- What is the actual cost of active investigation, rework, SLA penalties and chargebacks?
+- Who owns the budget and what outcome would justify purchase?
+- Would customers pay for this capability, and how would they evaluate it?
 
-The product opportunity is to determine how Atlas can improve shipment visibility, information reliability and exception investigation.
+### Workflow and data
+- What ticketing platform and event history does Northstar use?
+- Can ticket IDs be linked reliably to shipment IDs and duplicate tickets?
+- Can status-history logs identify explicit reopen events and repeat investigations?
+- What are the exact TMS, WMS and carrier systems and their access mechanisms?
+- What data fields, timestamps, update frequency and retention are available?
+- How are severity, ownership and escalation rules configured?
 
-# 8. Preliminary Product Requirements
+### Technical, AI and security
+- Which tasks require AI versus deterministic rules/search?
+- How should customer-specific source authority be configured and governed?
+- What happens when sources remain contradictory?
+- What privacy, residency, retention and customer contractual controls apply?
+- What audit trail is required for generated summaries and human decisions?
 
-The following are candidate requirements derived from discovery. They are not yet approved MVP scope.
+## 17. Next steps and ownership
 
-| ID | Candidate requirement | Priority |
-|---|---|---|
-| PR-01 | Provide employees with consolidated shipment information. | To validate |
-| PR-02 | Identify conflicting shipment information across connected sources. | To validate |
-| PR-03 | Display the source and timestamp of shipment information. | To validate |
-| PR-04 | Highlight missing or potentially outdated information. | To validate |
-| PR-05 | Help employees understand shipment discrepancies. | To validate |
-| PR-06 | Support identification and prioritisation of shipment exceptions. | To validate |
-| PR-07 | Provide investigation summaries and recommendations. | To validate |
-| PR-08 | Preserve human approval for consequential operational decisions. | To validate |
+| Sequence | Activity | Expected output | Status |
+|---|---|---|---|
+| 1 | Validate Northstar ticketing/event data availability and baseline definitions | Data feasibility and metric specification | Not started |
+| 2 | Interview two additional prospective customers | Comparative discovery evidence | Not started |
+| 3 | Observe frontline Atlas Operations workflow | Internal current-state map | Not started |
+| 4 | Interview Engineering, AI/ML, Security, UX, Finance and Sales | Feasibility, risk and commercial inputs | Not started |
+| 5 | Define canonical data model and provenance | Reviewed schema/data dictionary | Not started |
+| 6 | Evaluate AI versus deterministic solution options | Feasibility and evaluation plan | Not started |
+| 7 | Prioritise requirements and define MVP acceptance criteria | MVP proposal | Not started |
+| 8 | Obtain product/security/commercial approvals | Decision record and approved plan | Not started |
 
-# 9. AI Considerations and Guardrails
+## 18. Approval and change control
 
-AI may potentially support:
+This PRD is a discovery baseline, not an approved delivery specification. Product direction, MVP scope, target metrics, budget, architecture and pilot commitments remain open.
 
-- Summarising shipment information.
-- Explaining conflicting updates.
-- Classifying exception descriptions.
-- Retrieving relevant operational information.
-- Recommending investigation steps.
-- Helping employees identify cases requiring attention.
+Changes must be traceable to new evidence, an explicit assumption change or a stakeholder decision. Update the decision log, assumptions, RAID, source register and requirements traceability when relevant.
 
-However, AI must not automatically assume that one system is authoritative for every shipment attribute.
+| Role | Responsibility |
+|---|---|
+| Product Manager (simulation) | Maintain PRD, evidence traceability and discovery coordination |
+| VP Product | Product direction and MVP decision authority |
+| COO | Executive sponsorship and investment decision in the scenario |
+| Engineering / AI-ML / Security | Feasibility and control reviews within their domains |
+| Customer stakeholders | Validate their own workflows and reported operational facts |
 
-The product must distinguish between:
+**Version history**
+- v0.1: Initial discovery draft.
+- v0.2: Consolidated customer/internal evidence, clarified provenance, requirements, KPI definitions, AI safeguards, acceptance criteria and open decisions.
 
-- Verified information.
-- Conflicting information.
-- Missing information.
-- Outdated information.
-- AI-generated interpretations or recommendations.
-
-Consequential decisions, such as changing shipment commitments or confirming a delivery status without authoritative evidence, must remain subject to appropriate controls and human oversight.
-
-# 10. Preliminary Success Metrics
-
-No KPI targets have been approved yet.
-
-| KPI | Measurement | Intended outcome |
-|---|---|---|
-| Average investigation time | Time from investigation start to resolution | Reduce manual investigation effort |
-| Information reliability | Percentage of investigated cases where relevant information is verified against authoritative sources | Improve confidence in shipment information |
-| Customer operational impact | Reduction in customer-reported investigation delays or missed service commitments | Improve customer operations |
-
-Baseline measurements must be established before setting numerical targets.
-
-# 11. Risks and Dependencies
-
-| Risk | Potential impact | Required investigation |
-|---|---|---|
-| Poor data quality | Incorrect or misleading information | Assess data accuracy and completeness |
-| Integration complexity | Delayed implementation | Review customer system integrations |
-| Inconsistent timestamps | Incorrect interpretation of shipment status | Establish timestamp and freshness rules |
-| AI hallucinations | Incorrect operational recommendations | Define evaluation and human-review controls |
-| Customer-specific workflows | Increased scope and complexity | Compare workflows across all three prospects |
-| Security and privacy | Production approval delays | Engage Security early |
-| Unclear MVP scope | Budget and delivery overruns | Complete discovery before commitment |
-
-# 12. Outstanding Discovery Questions
-
-## External customer questions
-
-1. How frequently do complex shipment investigations occur?
-2. What is the actual financial cost of manual investigations?
-3. Which shipment exceptions create the greatest business impact?
-4. Which operational problems are most important to solve?
-5. Would customers pay for improved shipment intelligence?
-6. What integrations and data access would be required?
-7. What would make customers trust and adopt the capability?
-
-## Internal Atlas questions
-
-1. Which existing Atlas integrations can support this capability?
-2. What shipment data is already available?
-3. What are the limitations of our current platform?
-4. How do Atlas employees currently resolve discrepancies?
-5. What internal resources would be required?
-6. Can internal and external workflows share the same capability?
-
-## Technical and security questions
-
-1. Can we access the required shipment information reliably?
-2. How frequently is the information updated?
-3. How do we establish authoritative sources for individual data fields?
-4. What data protection requirements apply?
-5. Which functions genuinely require AI?
-6. Which functions should use deterministic rules or existing software logic?
-
-# 13. Next Steps
-
-| Step | Activity | Expected output |
-|---|---|---|
-| 1 | Interview the remaining two prospective enterprise customers | Comparative customer findings |
-| 2 | Observe Atlas frontline Operations employees | Actual workflow documentation |
-| 3 | Map the shipment investigation process | Current-state workflow |
-| 4 | Validate exception frequency and investigation effort | Baseline measurements |
-| 5 | Engage Engineering and AI/ML | Technical feasibility assessment |
-| 6 | Engage Security | Initial security and data assessment |
-| 7 | Compare customer needs | Prioritised problem statement |
-| 8 | Define and validate MVP | Approved product scope and success metrics |
-
-# 14. Product Decision Status
-
-**Current recommendation: Continue product discovery.**
-
-The findings suggest a potentially valuable opportunity in shipment information visibility and exception investigation.
-
-However, the following decisions remain open:
-
-- Final product positioning.
-- Target customer segment.
-- MVP feature scope.
-- Required system integrations.
-- AI model and technical architecture.
-- KPI targets.
-- Internal adoption strategy.
-- Budget and delivery commitment.
-
-**Final product decision authority:** Sarah Mitchell, VP of Product.
-
-**Executive investment sponsor:** Daniel Brooks, COO.
-
----
-
-**Document owner:** Awunti Elan, AI Product Manager  
-**Version:** 0.1  
-**Status:** Discovery in progress  
-**Approval:** Pending further discovery and stakeholder review.
