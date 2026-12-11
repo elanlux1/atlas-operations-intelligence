@@ -198,9 +198,9 @@ The detailed pair-level evidence is recorded in the analysis output named `North
 
 **Cross-checks and evidence:**
 - The scan found all 15 tickets whose resolution category marks them as duplicate; no marked duplicate was missed by the overlap scan, and no additional marked duplicate was found outside it.
-- Seventeen pairs share the same `exception_id`. In two pairs (later tickets NSD-TCK-104901 and NSD-TCK-105100), the later ticket has a blank exception reference and the shipment has one recorded exception.
+- Sixteen pairs share the same `exception_id`. In three pairs (later tickets NSD-TCK-104901, NSD-TCK-105100 and NSD-TCK-105152), the later ticket has a blank exception reference and the shipment has one recorded exception.
 - Nine of the 15 confirmed later tickets have a `parent_ticket_id` link to the earlier ticket; six marked duplicates do not.
-- Nine of the 19 pairs were opened by different teams.
+- Ten of the 19 pairs were opened by different teams.
 - Every later ticket had 3 to 6 investigation activities logged before closure.
 - Logged active investigation effort on later tickets: 769 minutes for confirmed duplicates and 125 minutes for probable duplicates, 894 minutes total (14 hours 54 minutes, approximately 15 hours). This measures only the later tickets' logged activity, not total effort across both tickets in each pair.
 - No pair was created during an earlier ticket's reopened period; all observed overlaps occurred during the earlier ticket's initial investigation.
@@ -217,3 +217,24 @@ The detailed pair-level evidence is recorded in the analysis output named `North
 
 **Disposition:** retain all source records unchanged. Keep the 15 confirmed and 4 probable pairs in the duplicate-candidate register, with the classification and evidence preserved. For future metric work, apply the existing duplicate exclusion rule to records explicitly marked duplicate. Flag the four probable cases and run sensitivity analysis with and without them rather than silently excluding them. Do not calculate reopening or repeat-investigation rates from this scan.
 
+
+## 16. Reopening methodology and baseline (2026-12-11)
+
+Simulation decision DR-001: exclude only the 15 confirmed later duplicate tickets; flag four probable later tickets and report sensitivity with and without them. Original tickets remain subject to all other eligibility rules. Keep overlapping investigations distinct from post-resolution repeat investigations.
+
+DR-002: ticket-level denominator includes tickets created from 2026-09-01 inclusive to 2026-11-30 exclusive (UTC), with a nonblank initial resolution no later than 2026-11-16 06:00 UTC, excluding confirmed duplicates. Blank or broken exception references alone do not disqualify a ticket. Extraction: 2026-11-30 06:00 UTC. Numerator counts distinct eligible tickets with at least one valid formal reopening after initial resolution, matched to a Reopened status event, no later than extraction. Validate previous resolution, event sequence and timestamps; flag failures without altering source data.
+
+Reported sequential eligibility counts: 1,169 starting; 30 outside window; 59 missing initial resolution; 65 after cutoff; 15 confirmed duplicates; 1,000 eligible including probable duplicates; 996 excluding four probable duplicates. Eight closed tickets lack initial resolution timestamps. Version A includes 40 blank and three broken exception references.
+
+| Scenario | Probable duplicates | Follow-up | Numerator | Denominator | Rate |
+|---|---|---|---:|---:|---:|
+| A1 | Included | Until extraction | 120 | 1000 | 12.00% |
+| B1 | Excluded | Until extraction | 120 | 996 | 12.05% |
+| A2 | Included | Fixed 14 days | 114 | 1000 | 11.40% |
+| B2 | Excluded | Fixed 14 days | 114 | 996 | 11.45% |
+
+Primary simulation KPI: A2, 11.4% of eligible tickets reopened within 14 days. Reported 150 valid events across 120 tickets; six first reopenings after 14 days. Probable duplicate exclusion changes rates by about 0.05 percentage points. Timing alone does not establish premature closure. Do not present a sampling margin of error without justified sampling assumptions.
+
+Evidence status: figures are recorded from the submitted analysis and conversation; this repository update independently checks arithmetic only, not the underlying source CSVs or uploaded registers. Full source-event reconciliation and resolution timestamp sensitivity remain outstanding. No source data changed. All data synthetic.
+
+Next task: profile raw reopen_reason and reason_confidence values and missingness, separating eligible from ineligible events, before normalizing categories or attributing causes. Repeat-investigation baseline and active workload analysis remain pending.
