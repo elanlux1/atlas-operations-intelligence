@@ -1,0 +1,22 @@
+raw_value,standard_category,eligible_events
+(blank),Missing,22
+Carrier info changed after closure,Carrier info changed after closure,14
+Conflicting WMS/TMS data,Conflicting WMS/TMS data,4
+Customer Not Updated,Customer not updated,1
+Customer disputed POD,Customer disputed POD,5
+Customer not updated,Customer not updated,11
+Incomplete Resolution,Incomplete resolution,5
+Incomplete resolution,Incomplete resolution,29
+Incorrect root cause,Incorrect root cause,13
+N/A,Placeholder,2
+Other,Placeholder,4
+POD disputed,Customer disputed POD,0
+Premature Closure,Premature closure,2
+Premature closure - awaiting carrier,Premature closure,10
+TBD,Placeholder,5
+Unknown,Placeholder,6
+WMS/TMS mismatch,Conflicting WMS/TMS data,1
+Wrong root cause,Incorrect root cause,2
+incomplete fix,Incomplete resolution,3
+other,Placeholder,8
+unknown,Placeholder,3
