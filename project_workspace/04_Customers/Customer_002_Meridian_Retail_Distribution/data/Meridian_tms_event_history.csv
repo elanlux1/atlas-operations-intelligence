@@ -1,0 +1,19 @@
+index,case_id,shipment_id,store_id,sku_id,data_origin,tracking_event_id,received_at,visible_to_operations_at,operations_detected_at,event_status,alert_status,revised_eta
+0,MRD-SYN-00052,MRD-SHP-000052,STO-148,SKU-0303,Synthetic supplemental scenario,MRD-TRK-001,2026-11-16 09:48:55,2026-11-16 09:59:19,2026-11-16 13:17:00,Available,Not recorded,2026-11-18 10:00:00
+1,MRD-SYN-00066,MRD-SHP-000066,STO-135,SKU-0684,Synthetic supplemental scenario,MRD-TRK-002,2026-10-18 14:09:58,2026-10-18 14:11:52,2026-10-18 14:48:00,Available,Not recorded,2026-10-21 10:00:00
+2,MRD-SYN-00067,MRD-SHP-000067,STO-129,SKU-0573,Synthetic supplemental scenario,MRD-TRK-003,2026-10-06 21:32:33,2026-10-06 23:30:13,2026-10-06 23:51:00,Available,Not recorded,2026-10-09 19:00:00
+3,MRD-SYN-00081,MRD-SHP-000081,STO-006,SKU-0400,Synthetic supplemental scenario,MRD-TRK-004,2026-11-01 05:27:47,2026-11-01 05:33:41,2026-11-01 07:26:00,Available,Not recorded,2026-11-03 10:00:00
+4,MRD-SYN-00119,MRD-SHP-000119,STO-124,SKU-0676,Synthetic supplemental scenario,MRD-TRK-005,2026-11-11 10:16:49,2026-11-11 10:16:52,2026-11-11 10:18:00,Available,Not recorded,2026-11-13 21:00:00
+5,MRD-SYN-00152,MRD-SHP-000152,STO-059,SKU-0759,Synthetic supplemental scenario,MRD-TRK-006,,,2026-09-13 00:17:00,Receipt log missing,Not recorded,2026-09-15 16:00:00
+6,MRD-SYN-00193,MRD-SHP-000193,STO-108,SKU-0665,Synthetic supplemental scenario,MRD-TRK-007,2026-11-02 07:40:00,2026-11-02 09:17:48,2026-11-03 16:16:00,Available,Not recorded,2026-11-03 04:00:00
+7,MRD-SYN-00233,MRD-SHP-000233,STO-091,SKU-0529,Synthetic supplemental scenario,MRD-TRK-008,2026-10-31 10:10:06,2026-10-31 10:26:08,2026-10-31 15:31:00,Available,Not recorded,2026-10-31 11:00:00
+8,MRD-SYN-00255,MRD-SHP-000255,STO-156,SKU-0736,Synthetic supplemental scenario,MRD-TRK-009,2026-09-20 09:31:54,2026-09-20 22:17:50,2026-09-21 00:33:00,Available,Not recorded,2026-09-21 14:00:00
+9,MRD-SYN-00307,MRD-SHP-000307,STO-164,SKU-0125,Synthetic supplemental scenario,MRD-TRK-010,2026-11-01 03:21:59,2026-11-01 04:17:41,2026-11-01 21:56:00,Available,Not recorded,2026-11-01 19:00:00
+10,MRD-SYN-00414,MRD-SHP-000414,STO-033,SKU-0064,Synthetic supplemental scenario,MRD-TRK-011,2026-10-29 19:24:26,2026-10-29 19:25:24,2026-10-29 19:44:00,Available,Not recorded,2026-11-01 09:00:00
+11,MRD-SYN-00497,MRD-SHP-000497,STO-027,SKU-0289,Synthetic supplemental scenario,MRD-TRK-012,,,2026-10-11 22:15:00,Receipt log missing,Not recorded,2026-10-12 14:00:00
+12,MRD-SYN-00688,MRD-SHP-000688,STO-081,SKU-0007,Synthetic supplemental scenario,MRD-TRK-013,2026-10-09 00:02:06,2026-10-09 01:31:50,2026-10-10 05:57:00,Available,Not recorded,2026-10-11 04:00:00
+13,MRD-SYN-00700,MRD-SHP-000700,STO-073,SKU-0584,Synthetic supplemental scenario,MRD-TRK-014,2026-09-30 13:33:32,2026-09-30 13:49:45,2026-09-30 18:58:00,Available,Not recorded,2026-10-01 05:00:00
+14,MRD-SYN-00802,MRD-SHP-000802,STO-020,SKU-0544,Synthetic supplemental scenario,MRD-TRK-015,2026-10-25 12:37:44,2026-10-26 12:35:18,2026-10-26 16:49:00,Available,Not recorded,2026-10-25 20:00:00
+15,MRD-SYN-00933,MRD-SHP-000933,STO-067,SKU-0269,Synthetic supplemental scenario,MRD-TRK-016,2026-09-14 01:39:27,2026-09-14 03:04:22,2026-09-15 05:58:00,Available,Not recorded,2026-09-16 15:00:00
+16,MRD-SYN-01080,MRD-SHP-001080,STO-115,SKU-0712,Synthetic supplemental scenario,MRD-TRK-017,2026-10-06 02:22:15,2026-10-06 02:23:38,2026-10-06 02:50:00,Available,Not recorded,2026-10-06 11:00:00
+17,MRD-SYN-01085,MRD-SHP-001085,STO-161,SKU-0362,Synthetic supplemental scenario,MRD-TRK-018,,,2026-09-26 16:44:00,Receipt log missing,Not recorded,2026-09-27 23:00:00
