@@ -238,3 +238,53 @@ Primary simulation KPI: A2, 11.4% of eligible tickets reopened within 14 days. R
 Evidence status: figures are recorded from the submitted analysis and conversation; this repository update independently checks arithmetic only, not the underlying source CSVs or uploaded registers. Full source-event reconciliation and resolution timestamp sensitivity remain outstanding. No source data changed. All data synthetic.
 
 Next task: profile raw reopen_reason and reason_confidence values and missingness, separating eligible from ineligible events, before normalizing categories or attributing causes. Repeat-investigation baseline and active workload analysis remain pending.
+
+
+## 17. Reopening causes, closure readiness and workload (2026-12-12)
+
+Reported analysis, not independently revalidated in this commit. DR-003 maps raw reasons without overwriting source data. Of 150 eligible reopening events, 90 have recognizable high/medium-confidence reasons and 60 lack sufficient documentation. Four operational categories (incomplete resolution, incorrect root cause, customer not updated, premature closure) account for 73/90 documented events. This is not proof of agent fault. Refined evidence review reported 19 independent matches, 9 partial matches, 6 contradictions, 66 insufficient and 50 not applicable. Closure readiness: 21 justified, 21 partly justified, 43 not justified, 65 unclear; criteria require customer policy confirmation. Preventability: 45 likely, 61 possible, 5 unlikely, 39 undetermined; analyst hypotheses, not causal findings.
+
+Reported reopening workload: 150 episodes, 9,734 active minutes (162.2 hours), 304.7 waiting hours, mean elapsed resolution 17.6 hours. Likely-preventable group: 45 events, 46.3 active hours. At illustrative customer-reported CAD 38/hour, total active capacity equivalent approximately CAD 6,165 and likely group CAD 1,759 over 90 days. Neither is confirmed cash savings. Waiting time is separate; elapsed ticket duration is not shipment delay. Source workload register and reported 966-hour denominator require reconciliation.
+
+## 18. Financial impact and preventability
+
+Synthetic financial_penalties.csv (12 records, CAD 18,400) and customer_compensation.csv (10 records, CAD 6,200) total CAD 24,600 gross recorded. Prior relationship investigation found all 12 penalty shipments and exception references valid (exception master inspected from uploaded file), 11 direct ticket links consistent; PEN-009 candidate NSD-TCK-104266 remains unconfirmed. Compensation: 9 direct ticket and reopening links consistent; CMP-009 candidate NSD-TCK-104571, not confirmed; master shipment/exception validation outstanding. No source links imputed. Compensation reason column is named penalty_reason in source; preserve and document.
+
+| Preliminary attribution | Penalties CAD | Compensation CAD | Total CAD |
+|---|---:|---:|---:|
+| Pre-existing | 5700 | 0 | 5700 |
+| Likely original shipment problem | 1800 | 0 | 1800 |
+| Potential reopening-related | 800 | 2050 | 2850 |
+| Potential shared impact | 4850 | 2450 | 7300 |
+| Unknown/conflicting | 5250 | 1700 | 6950 |
+| Total | 18400 | 6200 | 24600 |
+
+Pre-existing means recorded before first closure, not necessarily unavoidable. Approval time is not liability onset. Four shipments have both types of financial record; verify distinct ledger transactions. All financial records are synthetic and concentrated in September, so do not extrapolate as representative real customer losses.
+
+Priority review (five financial records, four tickets):
+| Records | Ticket | CAD | Potential intervention | Limitation |
+|---|---|---:|---|---|
+| PEN-008, CMP-005 | NSD-TCK-104417 | 1350 | ETA-only update before closure; closure readiness and deadline alert | Separate transactions and applicable deadline unverified |
+| CMP-001 | NSD-TCK-104286 | 450 | Recorded update 07:53 after 07:00 deadline, before 08:00 closure; earlier alert | Contract and complete communications missing; reopening prevention alone cannot undo earlier missed deadline |
+| CMP-006 | NSD-TCK-104416 | 400 | Ongoing investigation communicated shortly before closure; check unresolved work | Promised deadline missing |
+| CMP-007 | NSD-TCK-104453 | 650 | Voicemail after recorded deadline, before closure; alert and verify outcome | Voicemail content and contractual requirement unverified |
+
+Three evidence registers committed: customer_communication_history.csv (5 rows), sla_contract_rules.csv (22 rows), financial_approval_records.csv (22 rows). They are synthetic summaries/request registers, not original communications, signed contracts or ledger approvals. All contract clauses and transaction references blank; no separate transactions verified. Corrected count from reading SLA table: 15 populated deadlines and 7 blanks (11 penalties plus 4 compensation). Communication register timestamps are synthetic summaries and require original-log verification. Simulated Thomas requested Finance, Contracts, Customer Service and Operations validation; no real contact. CAD 2,850 (11.6% of gross recorded) is a priority opportunity, not proven avoidable loss. CAD 0 established as confirmed avoidable; this is not evidence that none could be avoided.
+
+## 19. Product hypotheses and delivery handover
+
+| Hypothesis | Purpose | Implementation hypothesis | Candidate KPI |
+|---|---|---|---|
+| SLA monitoring | Track applicable deadlines, alert owners and escalate before breaches | Deterministic rules, no AI required | SLA breach rate |
+| Ticket closure validation | Check original issue, evidence, outstanding tasks and conflicting records before closure | Mandatory rules plus AI interpretation of notes; human review | Fixed-window reopening rate |
+| Communication validation | Distinguish progress/ETA from final outcome, identify outstanding promises and inconsistent messages | Rules for deadlines, AI for language interpretation | Communication-related reopening rate |
+| Cross-system reconciliation | Retrieve TMS/WMS/carrier records, detect conflicts and stale/missing evidence, apply approved field-level source-of-truth rules | Integrations and deterministic checks plus AI assistance | Active investigation time |
+| Reopening intelligence | Retrieve original episode, prior work and resolution, compare changed evidence, suggest reason and next action; agent confirms | Record linkage plus AI summarization/reasoning | Reopened investigation active time |
+
+These are unapproved hypotheses. Validate common needs with customers 002 and 003; test simpler rule-based alternatives and feasibility before MVP approval. No claim that proposed product would prevent all losses. Human review for consequential decisions.
+
+If approved, Product Manager owns product value, PRD, prioritization, acceptance criteria and outcomes; Project Manager coordinates schedule, dependencies, resources and risks; Engineering Manager leads technical design and work allocation; UX, backend, data/integration, AI/ML, QA, security and DevOps/SRE collaborate. DevOps owns infrastructure, CI/CD and deployment support, not all feature implementation. Proposed sequence: discovery, approval, requirements, technical discovery, delivery planning, build/test, controlled deployment, pilot and outcome measurement. No delivery commitment or staffing approval implied.
+
+## 20. Discovery checkpoint
+
+Reusable methodology: project_workspace/PD-investigation.md. Proceed with customer 002 and 003 interviews and independent datasets while Northstar validation remains open. Outstanding: original communication/contract/ledger evidence, source reconciliation and timestamp sensitivity, repeat-investigation baseline, compensation master links, workload verification. No source CSVs changed in this update.
