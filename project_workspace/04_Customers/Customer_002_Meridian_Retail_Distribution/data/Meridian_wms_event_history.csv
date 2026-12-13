@@ -1,0 +1,19 @@
+index,case_id,shipment_id,store_id,sku_id,data_origin,event_type,snapshot_at,alternative_stock_units,estimated_alternative_delivery_hours,dispatch_confirmed_at,note
+0,MRD-SYN-00052,MRD-SHP-000052,STO-148,SKU-0303,Synthetic supplemental scenario,Warehouse stock snapshot,2026-11-16 13:17:00,,24.0,,Alternative stock at recorded snapshot; earlier availability unknown
+1,MRD-SYN-00066,MRD-SHP-000066,STO-135,SKU-0684,Synthetic supplemental scenario,Warehouse stock snapshot,2026-10-18 14:48:00,0.0,12.0,,Alternative stock at recorded snapshot; earlier availability unknown
+2,MRD-SYN-00067,MRD-SHP-000067,STO-129,SKU-0573,Synthetic supplemental scenario,Warehouse stock snapshot,2026-10-06 23:51:00,50.0,,,Alternative stock at recorded snapshot; earlier availability unknown
+3,MRD-SYN-00081,MRD-SHP-000081,STO-006,SKU-0400,Synthetic supplemental scenario,Warehouse stock snapshot,2026-11-01 07:26:00,100.0,36.0,,Alternative stock at recorded snapshot; earlier availability unknown
+4,MRD-SYN-00119,MRD-SHP-000119,STO-124,SKU-0676,Synthetic supplemental scenario,Warehouse stock snapshot,2026-11-11 10:18:00,20.0,4.0,,Alternative stock at recorded snapshot; earlier availability unknown
+5,MRD-SYN-00152,MRD-SHP-000152,STO-059,SKU-0759,Synthetic supplemental scenario,Warehouse stock snapshot,2026-09-13 00:17:00,0.0,12.0,,Alternative stock at recorded snapshot; earlier availability unknown
+6,MRD-SYN-00193,MRD-SHP-000193,STO-108,SKU-0665,Synthetic supplemental scenario,Warehouse stock snapshot,2026-11-03 16:16:00,50.0,24.0,,Alternative stock at recorded snapshot; earlier availability unknown
+7,MRD-SYN-00233,MRD-SHP-000233,STO-091,SKU-0529,Synthetic supplemental scenario,Warehouse stock snapshot,2026-10-31 15:31:00,50.0,,,Alternative stock at recorded snapshot; earlier availability unknown
+8,MRD-SYN-00255,MRD-SHP-000255,STO-156,SKU-0736,Synthetic supplemental scenario,Warehouse stock snapshot,2026-09-21 00:33:00,200.0,36.0,,Alternative stock at recorded snapshot; earlier availability unknown
+9,MRD-SYN-00307,MRD-SHP-000307,STO-164,SKU-0125,Synthetic supplemental scenario,Warehouse stock snapshot,2026-11-01 21:56:00,100.0,,,Alternative stock at recorded snapshot; earlier availability unknown
+10,MRD-SYN-00414,MRD-SHP-000414,STO-033,SKU-0064,Synthetic supplemental scenario,Warehouse stock snapshot,2026-10-29 19:44:00,0.0,4.0,,Alternative stock at recorded snapshot; earlier availability unknown
+11,MRD-SYN-00497,MRD-SHP-000497,STO-027,SKU-0289,Synthetic supplemental scenario,Warehouse stock snapshot,2026-10-11 22:15:00,200.0,4.0,,Alternative stock at recorded snapshot; earlier availability unknown
+12,MRD-SYN-00688,MRD-SHP-000688,STO-081,SKU-0007,Synthetic supplemental scenario,Warehouse stock snapshot,2026-10-10 05:57:00,50.0,8.0,,Alternative stock at recorded snapshot; earlier availability unknown
+13,MRD-SYN-00700,MRD-SHP-000700,STO-073,SKU-0584,Synthetic supplemental scenario,Warehouse stock snapshot,2026-09-30 18:58:00,200.0,,,Alternative stock at recorded snapshot; earlier availability unknown
+14,MRD-SYN-00802,MRD-SHP-000802,STO-020,SKU-0544,Synthetic supplemental scenario,Warehouse stock snapshot,2026-10-26 16:49:00,20.0,24.0,,Alternative stock at recorded snapshot; earlier availability unknown
+15,MRD-SYN-00933,MRD-SHP-000933,STO-067,SKU-0269,Synthetic supplemental scenario,Warehouse stock snapshot,2026-09-15 05:58:00,20.0,8.0,,Alternative stock at recorded snapshot; earlier availability unknown
+16,MRD-SYN-01080,MRD-SHP-001080,STO-115,SKU-0712,Synthetic supplemental scenario,Warehouse stock snapshot,2026-10-06 02:50:00,0.0,8.0,,Alternative stock at recorded snapshot; earlier availability unknown
+17,MRD-SYN-01085,MRD-SHP-001085,STO-161,SKU-0362,Synthetic supplemental scenario,Warehouse stock snapshot,2026-09-26 16:44:00,100.0,4.0,,Alternative stock at recorded snapshot; earlier availability unknown
