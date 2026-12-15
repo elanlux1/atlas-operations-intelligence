@@ -1,0 +1,15 @@
+case_id,sku_id,scenario_action,transport_cad,handling_cad,preparation_cad,donor_opportunity_cost_cad,total_incremental_cost_cad,data_origin
+MRD-SYN-00040,SKU-0720,Hypothetical alternative stock delivery,100,15,10,0,125,Designed financial scenario; not independent evidence
+MRD-SYN-00062,SKU-0094,Hypothetical alternative stock delivery,80,15,10,0,105,Designed financial scenario; not independent evidence
+MRD-SYN-00129,SKU-0787,Store transfer,65,15,10,0,90,Designed financial scenario; not independent evidence
+MRD-SYN-00172,SKU-0233,Store transfer,90,15,10,0,115,Designed financial scenario; not independent evidence
+MRD-SYN-00306,SKU-0009,Hypothetical alternative stock delivery,55,15,10,0,80,Designed financial scenario; not independent evidence
+MRD-SYN-00316,SKU-0017,Store transfer,45,15,10,0,70,Designed financial scenario; not independent evidence
+MRD-SYN-00510,SKU-0373,Hypothetical alternative stock delivery,95,15,10,0,120,Designed financial scenario; not independent evidence
+MRD-SYN-00530,SKU-0367,Replacement shipment,85,15,10,0,110,Designed financial scenario; not independent evidence
+MRD-SYN-00535,SKU-0050,Store transfer,80,15,10,0,105,Designed financial scenario; not independent evidence
+MRD-SYN-00552,SKU-0472,Replacement shipment,60,15,10,0,85,Designed financial scenario; not independent evidence
+MRD-SYN-00729,SKU-0030,Hypothetical alternative stock delivery,100,15,10,0,125,Designed financial scenario; not independent evidence
+MRD-SYN-00731,SKU-0580,Hypothetical alternative stock delivery,65,15,10,0,90,Designed financial scenario; not independent evidence
+MRD-SYN-00770,SKU-0713,Replacement shipment,45,15,10,0,70,Designed financial scenario; not independent evidence
+MRD-SYN-00800,SKU-0585,Store transfer,70,15,10,0,95,Designed financial scenario; not independent evidence
