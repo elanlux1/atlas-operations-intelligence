@@ -1,0 +1,12 @@
+case_id,sku_id,snapshot_at,location_id,location_type,on_hand_units,reserved_units,transferable_units,estimated_delivery_hours,estimated_transport_cost_cad,evidence_note,data_origin
+MRD-SYN-00688,SKU-0007,2026-10-08 17:00:00,WH-SIM-01,Warehouse,,,,,,Illustrative candidate location; availability and cost not established,Synthetic scenario assumption
+MRD-SYN-00688,SKU-0007,2026-10-08 17:00:00,STO-SIM-02,Nearby store,,,,,,Illustrative candidate location; availability and cost not established,Synthetic scenario assumption
+MRD-SYN-00688,SKU-0007,2026-10-09 01:31:50,WH-SIM-01,Warehouse,,,,,,Illustrative candidate location; availability and cost not established,Synthetic scenario assumption
+MRD-SYN-00688,SKU-0007,2026-10-09 01:31:50,STO-SIM-02,Nearby store,,,,,,Illustrative candidate location; availability and cost not established,Synthetic scenario assumption
+MRD-SYN-00688,SKU-0007,2026-10-10 05:57:00,WH-SIM-01,Warehouse,,,,,,Illustrative candidate location; availability and cost not established,Synthetic scenario assumption
+MRD-SYN-00688,SKU-0007,2026-10-10 05:57:00,STO-SIM-02,Nearby store,,,,,,Illustrative candidate location; availability and cost not established,Synthetic scenario assumption
+MRD-SYN-00688,SKU-0007,2026-10-10 08:00:00,WH-SIM-01,Warehouse,,,,,,Illustrative candidate location; availability and cost not established,Synthetic scenario assumption
+MRD-SYN-00688,SKU-0007,2026-10-10 08:00:00,STO-SIM-02,Nearby store,,,,,,Illustrative candidate location; availability and cost not established,Synthetic scenario assumption
+MRD-SYN-00688,SKU-0007,2026-10-11 07:00:00,WH-SIM-01,Warehouse,,,,,,Illustrative candidate location; availability and cost not established,Synthetic scenario assumption
+MRD-SYN-00688,SKU-0007,2026-10-11 07:00:00,STO-SIM-02,Nearby store,,,,,,Illustrative candidate location; availability and cost not established,Synthetic scenario assumption
+MRD-SYN-00688,SKU-0007,2026-10-10 05:57:00,UNSPECIFIED,Unknown,,,50.0,8.0,,Existing aggregate estimate; location and reservations unverified,Existing synthetic supporting record
