@@ -1,0 +1,9 @@
+case_id,shipment_id,store_id,sku_id,ticket_id,data_origin,snapshot_at,team,operators_on_duty,operators_busy,open_queue_count
+MRD-SYN-00194,MRD-SHP-000194,STO-029,SKU-0422,MRD-SIM-TKT-00194,Designed synthetic scenario; not independent evidence,2026-11-13 15:51:00,Day operations,8,8,19
+MRD-SYN-00194,MRD-SHP-000194,STO-029,SKU-0422,MRD-SIM-TKT-00194,Designed synthetic scenario; not independent evidence,2026-11-13 17:51:00,Day operations,8,7,18
+MRD-SYN-00285,MRD-SHP-000285,STO-176,SKU-0340,MRD-SIM-TKT-00285,Designed synthetic scenario; not independent evidence,2026-10-30 11:58:00,Day operations,5,3,4
+MRD-SYN-00285,MRD-SHP-000285,STO-176,SKU-0340,MRD-SIM-TKT-00285,Designed synthetic scenario; not independent evidence,2026-10-30 12:00:00,Day operations,5,3,3
+MRD-SYN-00578,MRD-SHP-000578,STO-039,SKU-0606,MRD-SIM-TKT-00578,Designed synthetic scenario; not independent evidence,2026-10-20 11:17:00,Day operations,6,6,14
+MRD-SYN-00578,MRD-SHP-000578,STO-039,SKU-0606,MRD-SIM-TKT-00578,Designed synthetic scenario; not independent evidence,2026-10-20 11:20:00,Day operations,6,5,13
+MRD-SYN-00924,MRD-SHP-000924,STO-180,SKU-0297,MRD-SIM-TKT-00924,Designed synthetic scenario; not independent evidence,2026-10-27 01:58:00,Night operations,2,1,3
+MRD-SYN-00924,MRD-SHP-000924,STO-180,SKU-0297,MRD-SIM-TKT-00924,Designed synthetic scenario; not independent evidence,2026-10-27 03:45:00,Night operations,2,1,2
