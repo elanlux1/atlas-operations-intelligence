@@ -1,0 +1,6 @@
+event_id,case_id,store_id,sku_id,event_at,event_type,physical_units_delta,sellable_units_delta,physical_count,system_count,evidence_note,data_origin
+MOV-001,MRD-SYN-00688,STO-081,SKU-0007,2026-10-10 05:57:00,Count snapshot,,,133.0,130.0,Existing simulated count; sellable quantity unknown,Existing synthetic supporting record
+MOV-002,MRD-SYN-00688,STO-081,SKU-0007,2026-10-10 07:00:00,Sales,-19.0,-19.0,,,Illustrative sales; assumes no sales from 05:57 to 06:00,Synthetic scenario assumption
+MOV-003,MRD-SYN-00688,STO-081,SKU-0007,2026-10-10 08:00:00,Sales,-20.0,-20.0,,,Illustrative sales,Synthetic scenario assumption
+MOV-004,MRD-SYN-00688,STO-081,SKU-0007,2026-10-10 08:00:00,Stockout observation,,,,,Reported stockout; physical count and movement records missing; do not assume zero physical stock,Existing synthetic supporting record
+MOV-005,MRD-SYN-00688,STO-081,SKU-0007,2026-10-11 07:00:00,Stock restoration,,,,,Receipt quantity not established,Existing synthetic supporting record
