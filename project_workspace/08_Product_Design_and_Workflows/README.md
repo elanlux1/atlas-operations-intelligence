@@ -1,3 +1,3 @@
 # Product Design and Workflows
 
-Capture current-state and future-state workflows, user journeys, wireframes and usability findings. Mark inferred steps separately from stakeholder-observed steps.
+[PERSONAS_AND_JOURNEYS.md](PERSONAS_AND_JOURNEYS.md): Discovery-derived personas and current/future journeys; UX validation pending.

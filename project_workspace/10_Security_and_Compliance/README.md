@@ -1,3 +1,3 @@
-# Security and Compliance
+# Security and compliance
 
-Track data classification, customer permissions, tenant isolation, least privilege, retention, encryption, auditability, vendor risk and AI safety controls. Engage Security before handling real customer data.
+Pending Security review. FR-012 and relevant NFRs are mandatory; validate identity, RBAC, tenant isolation, privacy, retention/residency, encryption, prompt injection, audit and source access before pilot. No compliance certification is claimed. [PRD](../../docs/prd/PRD.md).

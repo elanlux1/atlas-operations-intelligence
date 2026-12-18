@@ -1,0 +1,20 @@
+earlier_ticket_id,later_ticket_id,shipment_id,minutes_between_creation,earlier_ticket_open_phase,exception_link,same_category,later_marked_duplicate,later_resolution_category,later_parent_is_earlier,earlier_initial_team,later_initial_team,later_active_minutes,later_investigation_events,later_current_status,classification
+NSD-TCK-104289,NSD-TCK-104290,SYN-SHP-2609324,8,initial,same,True,True,duplicate,False,Operations Exceptions,Customer Service,39,3,Closed,Confirmed
+NSD-TCK-104374,NSD-TCK-104375,SYN-SHP-2611711,11,initial,same,True,True,Duplicate,True,Operations Exceptions,Customer Service,89,6,Closed,Confirmed
+NSD-TCK-105099,NSD-TCK-105100,SYN-SHP-2629885,11,initial,"one blank, single candidate",True,True,Closed - Duplicate,True,Customer Service,Operations Exceptions,29,3,Closed,Confirmed
+NSD-TCK-104309,NSD-TCK-104310,SYN-SHP-2610295,12,initial,same,True,True,duplicate,True,Customer Service,Operations Exceptions,22,3,Closed,Confirmed
+NSD-TCK-104481,NSD-TCK-104482,SYN-SHP-2615074,12,initial,same,True,True,Duplicate,True,Warehouse Liaison,Operations Exceptions,89,5,Closed,Confirmed
+NSD-TCK-105148,NSD-TCK-105149,SYN-SHP-2631438,12,initial,same,True,True,Duplicate,True,Carrier Relations,Carrier Relations,35,3,Closed,Confirmed
+NSD-TCK-105223,NSD-TCK-105224,SYN-SHP-2633720,12,initial,same,True,True,Duplicate,True,Customer Service,Customer Service,40,4,Closed,Confirmed
+NSD-TCK-104948,NSD-TCK-104949,SYN-SHP-2626195,15,initial,same,True,True,Closed - Duplicate,False,Customer Service,Customer Service,86,4,Closed,Confirmed
+NSD-TCK-104287,NSD-TCK-104288,SYN-SHP-2609328,16,initial,same,True,True,duplicate,True,Customer Service,Customer Service,62,5,Closed,Confirmed
+NSD-TCK-104401,NSD-TCK-104402,SYN-SHP-2611947,16,initial,same,True,True,Closed - Duplicate,False,Carrier Relations,Customer Service,42,3,Closed,Confirmed
+NSD-TCK-105234,NSD-TCK-105235,SYN-SHP-2634295,18,initial,same,True,True,Duplicate ticket,False,Customer Service,Customer Service,53,4,Closed,Confirmed
+NSD-TCK-104315,NSD-TCK-104317,SYN-SHP-2610302,19,initial,same,True,True,Duplicate,False,Warehouse Liaison,Warehouse Liaison,64,5,Closed,Confirmed
+NSD-TCK-104711,NSD-TCK-104712,SYN-SHP-2619716,19,initial,same,True,True,duplicate,True,Operations Exceptions,Customer Service,39,4,Closed,Confirmed
+NSD-TCK-105021,NSD-TCK-105022,SYN-SHP-2627287,19,initial,same,True,True,Duplicate ticket,False,Operations Exceptions,Customer Service,42,4,Closed,Confirmed
+NSD-TCK-105275,NSD-TCK-105276,SYN-SHP-2636299,25,initial,same,True,True,Duplicate,True,Customer Service,Customer Service,38,4,Closed,Confirmed
+NSD-TCK-105066,NSD-TCK-105068,SYN-SHP-2628360,17,initial,same,True,False,Delivered - POD confirmed,False,Customer Service,Customer Service,26,3,Closed,Probable
+NSD-TCK-104900,NSD-TCK-104901,SYN-SHP-2625111,28,initial,"one blank, single candidate",True,False,Data corrected in TMS,False,Customer Service,Operations Exceptions,28,3,Closed,Probable
+NSD-TCK-104464,NSD-TCK-104466,SYN-SHP-2613906,32,initial,same,True,False,Delivered late - customer informed,False,Carrier Relations,Customer Service,38,3,Closed,Probable
+NSD-TCK-105151,NSD-TCK-105152,SYN-SHP-2631913,42,initial,"one blank, single candidate",True,False,Delivered late - customer informed,False,Carrier Relations,Carrier Relations,33,3,Closed,Probable

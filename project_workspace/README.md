@@ -1,19 +1,22 @@
-# Atlas Operations Intelligence: Project Workspace
+# Project workspace
 
-This directory contains the structured project operating system for the Atlas Operations Intelligence portfolio simulation.
+Fictional enterprise AI product simulation. Canonical current document is [PRD v1.0 draft](../docs/prd/PRD.md). MVP scope approved in simulation, PRD formal approval still pending. Original discovery files and derived results are simulation-only, never production evidence. Strict approved policy: use existing or customer-supplied data, never manufacture missing records.
 
-**Status:** Phase 1 workspace and governance foundation.  
-**Important:** Atlas Logistics Technologies, Northstar Distribution and all named stakeholders are fictional. This is a portfolio simulation, not employment, a live customer engagement or a production deployment.
+| Folder | Current content or status |
+|---|---|
+| 00_Project_Governance | Sources, evidence policy, decisions, assumptions, RAID, stakeholders |
+| 01_Product_Strategy | MVP scope |
+| 02_PRD_and_Requirements | PRD link and traceability |
+| 03_Customer_Discovery | Discovery synthesis |
+| 04_Customers | Northstar and Meridian existing files, prospective placeholders |
+| 05_Internal_Atlas_Operations | Separate internal discovery |
+| 06_Data_Dictionary_and_Schemas | Accepted Option A proposed Northstar data model |
+| 07_KPI_and_Analytics | KPI definitions and provisional targets |
+| 08_Product_Design_and_Workflows | Personas and current/future journeys |
+| 09_Technical_and_AI_Architecture | Technical discovery pending |
+| 10_Security_and_Compliance | Review pending |
+| 11_Testing_and_Pilot | Evaluation and pilot design pending |
+| 12_Stakeholder_Reporting | Next-phase plan |
+| 13_Change_and_Decision_Records | DR-001/002/003 |
 
-## Evidence labels
-- **Customer-reported:** stated by the simulated external stakeholder.
-- **Internal stakeholder estimate:** stated by the simulated Atlas Operations stakeholder.
-- **Derived:** calculated from stated inputs.
-- **Assumption / hypothesis:** unvalidated planning or product proposition.
-- **Synthetic:** generated sample data, never a production export.
-- **Unknown / TBD:** not yet established.
-
-## Structure
-The numbered folders provide a consistent home for governance, strategy, PRD, discovery, customer records, data, analytics, design, architecture, security, pilot, reporting and change control.
-
-The existing repository-level PRD and decision log remain the canonical living documents until the project explicitly consolidates them.
+Historical Phase 1 manifest retained as historical inventory, not current project status.

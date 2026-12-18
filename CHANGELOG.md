@@ -1,5 +1,20 @@
 # Changelog
 
+## [prd-v1.0-draft] - 2026-12-18
+
+### Added
+- Consolidated MVP and PRD draft containing FR-001–012, NFR-001–030, stories, business rules and acceptance criteria, traceability, personas/journeys, KPI and next-phase gates.
+- Recovered historical v0.2 draft and discovery/schema artifacts from phase-1 branch.
+- Restored original Meridian reactive (936) and proactive (189) CSV copies; added Northstar exception master and previously missing analytical registers and decisions DR-001/002.
+- Created source-verification note and strict evidence policy; preserved historical limitations and distinguished simulation inputs from later fabricated scenarios.
+
+### Changed
+- Current status, decisions and governance aligned to approved MVP scope and pending formal PRD approval. Existing historical documents and data retained; prior partial reactive revision remains in Git history.
+- No new operational data generated. Later manufactured 3,600-row master and Group A/B supporting scenarios excluded from evidence and not published as active source data.
+
+### Status
+- PRD v1.0 draft, pending formal approval. UX/technical discovery proposed; no delivery or investment authorisation.
+
 All notable changes to the Atlas Operations Intelligence product documentation.
 
 ## [prd-v0.1] — 2026-12-09

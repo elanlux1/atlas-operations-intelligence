@@ -1,38 +1,29 @@
 # Atlas Operations Intelligence
 
-An AI product management portfolio project. It covers discovery, requirements and delivery for an AI-powered capability that helps enterprise logistics teams investigate shipment exceptions.
+AI Product Management portfolio simulation for secure, evidence-based logistics investigation and proactive risk identification. Atlas, Northstar, Meridian and all stakeholders are fictional. No live customer, deployment or business outcomes are claimed.
 
-> **Note:** Atlas Logistics Technologies, Northstar Distribution and all stakeholders are fictional. This is a simulated, real-world-style AI PM project.
-
-## The problem
-
-Logistics operations teams lose time investigating shipment exceptions. Shipment data is spread across the TMS, the WMS and carrier portals, and these systems often disagree. No single system is authoritative for every field.
-
-## Current status
-
-| Item | Value |
+| Item | Status |
 |---|---|
-| Phase | Product discovery |
-| Current PRD version | **v0.1** (Draft) |
-| MVP scope | Not yet approved |
-| Last updated | 2026-12-09 |
+| Phase | Product definition complete in draft; technical discovery and UX next |
+| Living PRD | v1.0 draft (formal approval pending) |
+| MVP | Approved in simulation; architecture, funding, delivery and targets not approved |
+| Data | Existing discovery files only; no fabricated operational evidence |
+| Last updated | 2026-12-18 |
 
-## Repository structure
+## Start here
 
 | Path | Contents |
 |---|---|
-| [`docs/prd/PRD.md`](docs/prd/PRD.md) | The living PRD (always the latest version) |
-| [`docs/prd/versions/`](docs/prd/versions/) | Frozen copy of every PRD version |
-| [`docs/reviews/`](docs/reviews/) | Review feedback for each version |
-| [`DECISIONS.md`](DECISIONS.md) | Decision log: what was decided, when and why |
-| [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version |
+| [PRD](docs/prd/PRD.md) | 12 functional requirements, 30 provisional NFRs, stories, rules and acceptance criteria |
+| [PRD versions](docs/prd/versions/) | Historical frozen drafts (v0.1, v0.2 and v1.0 draft) |
+| [Reviews](docs/reviews/) | PRD review and approval gates |
+| [MVP scope](project_workspace/01_Product_Strategy/MVP_SCOPE.md) | Approved simulation scope and non-goals |
+| [Discovery synthesis](project_workspace/03_Customer_Discovery/DISCOVERY_SYNTHESIS.md) | Northstar, Meridian and internal evidence separated |
+| [Customer datasets](project_workspace/04_Customers/) | Existing inputs and analytical registers; no production data |
+| [Personas and journeys](project_workspace/08_Product_Design_and_Workflows/PERSONAS_AND_JOURNEYS.md) | User hypotheses and workflow maps |
+| [KPI framework](project_workspace/07_KPI_and_Analytics/KPI_DEFINITIONS_AND_BASELINE.md) | Definitions, simulation references and proposed targets |
+| [Governance](project_workspace/00_Project_Governance/) | Data provenance, decisions, risks and stakeholders |
+| [Next phase](project_workspace/12_Stakeholder_Reporting/NEXT_PHASE.md) | Readiness gates and outstanding tasks |
+| [Decision log](DECISIONS.md) / [Changelog](CHANGELOG.md) | Version and decision history |
 
-## Versioning
-
-- **0.x** = discovery and drafting. **1.0** = MVP scope approved by the VP of Product.
-- **Minor bump** (0.1 → 0.2) for content changes. **Patch bump** (0.2 → 0.2.1) for typo or formatting fixes only.
-- Every version gets a frozen copy in `docs/prd/versions/` (`PRD-v0.1.md`, `PRD-v0.2.md` …) and a `CHANGELOG.md` entry.
-
-## Author
-
-Awunti Elan, AI Product Manager
+See [project workspace](project_workspace/README.md) for all 14 numbered folders. New delivery decisions require formal review; publishing a draft is not approval.

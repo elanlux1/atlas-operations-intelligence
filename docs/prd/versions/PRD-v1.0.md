@@ -1,0 +1,178 @@
+# Product Requirements Document: Atlas Operations Intelligence
+
+| Field | Value |
+|---|---|
+| Version | 1.0 draft |
+| Date | 2026-12-18 |
+| Owner | Awunti Elan, AI Product Manager (simulation) |
+| Product authority | Sarah Mitchell, VP Product (simulation) |
+| Sponsor | Daniel Brooks, COO (simulation) |
+| Status | MVP scope approved in simulation; PRD draft complete, formal PRD approval pending |
+| Decision gate | Technical discovery and UX validation proposed; not authorised for implementation or deployment |
+
+Atlas, Northstar, Meridian and all named stakeholders are fictional portfolio-simulation entities. All existing operational datasets are synthetic simulation inputs, not production exports. No live customer relationship, commercial commitment, deployed system or proven benefit is represented. This version consolidates the latest in-chat product definition and reconstructs the detailed specifications for review where the exact earlier wording was unavailable.
+
+## 1. Problem and product objective
+
+Logistics teams spend active work time searching for and reconciling shipment, warehouse, carrier and inventory evidence. Delayed, missing or contradictory updates can also postpone intervention and generate rework. Atlas will be a read-only operational intelligence layer over authorised customer systems, helping people find, trust, understand and act on evidence while protecting their data. It is not a replacement for the TMS, WMS, carrier portal, ticket system or inventory system.
+
+External enterprise logistics and distribution customers come first. Internal Atlas Operations is a separate secondary reuse opportunity, not automatically in scope. Initial scenario planning assumptions (16-week pilot, CAD 450,000, five engineers and two AI/ML specialists) remain unapproved. No third customer validation or willingness-to-pay commitment is established.
+
+## 2. Discovery evidence and limitations
+
+| Source | Evidence | Classification and limitations |
+|---|---|---|
+| Northstar Distribution | 90-day ticket investigation; 1,169 tickets; 1,865 exceptions; 15 confirmed later duplicates and 4 probable later duplicates | Existing simulation data, not production evidence; relationship problems retained and eligibility rules recorded |
+| Northstar | 114/1,000 eligible tickets reopened in 14 days (11.4%); 120/1,000 through extraction (12.0%); 150 validated reopen events | Derived simulation result using DR-001/002; not verified customer performance |
+| Northstar | Preliminary lookup 18.9 min, reconciliation 31.9 min per applicable ticket, 1,062.4 active hours over 90 days | Previously reported derived simulation measures; different populations; require source and definition revalidation; no proven savings |
+| Meridian Retail Distribution | 189 proactive and 936 reactive shortage records, 1,125 unique case and shipment IDs | Original discovery simulation files restored and checked; shortage-only cohort, not all investigations |
+| Meridian | 3,600 investigations, 1,260 proactive and 2,340 reactive; 35% proactive | Simulated stakeholder estimates; no complete investigation population supplied; cannot validate rate or causal prevention |
+| Internal Atlas Operations | Fragmented systems, inconsistent severity/ownership, active investigation and waiting | Separate internal stakeholder estimates, not external baseline |
+
+Existing original discovery files may be analysed within the simulation; fabricated supplemental operational histories, Group A/B scenarios and the 3,600-row manufactured master are not admissible evidence of root cause, preventability, recoverability or customer outcomes. No missing information is to be generated. Request customer-provided records or mark unknown. See [data provenance](../../project_workspace/00_Project_Governance/DATA_PROVENANCE.md) and [discovery synthesis](../../project_workspace/03_Customer_Discovery/DISCOVERY_SYNTHESIS.md).
+
+## 3. Users and workflows
+
+Primary: Operations Coordinator (shipment investigation) and Inventory Planner (disruption risk and stock availability). Secondary: Operations Manager (triage, oversight) and Customer Service Agent (verified status for communication). Supporting: System Administrator (tenant access, configuration and source health). Personas are derived hypotheses, not direct validation with individual end users. See [personas and journeys](../../project_workspace/08_Product_Design_and_Workflows/PERSONAS_AND_JOURNEYS.md).
+
+Current: detect/report → assign → search multiple sources → reconcile or wait for confirmation → decide/escalate → document/communicate.
+Future: detect or search → open unified workspace → inspect source, freshness, missing/conflicting data → review evidence/optional AI summary → human decision and existing-system action → record outcome in existing workflow. Atlas does not execute operational actions.
+
+## 4. Approved MVP scope
+
+| ID | Capability | Priority |
+|---|---|---|
+| MVP-01 | Unified operational information | Must |
+| MVP-02 | Source and freshness visibility | Must |
+| MVP-03 | Cross-system discrepancy detection | Must |
+| MVP-04 | AI-assisted investigation summaries | Should |
+| MVP-05 | Proactive risk alerts based on explainable rules | Must |
+| Cross-cutting | Security, tenant isolation, source traceability and human control | Must |
+
+Non-goals: predictive shortage model, automated replenishment/cancellation/redirection, autonomous operational actions, automated ticket closure or contact with customers, replacement of operational platforms, universal source-of-truth, speculative financial savings. Internal adoption and advanced analytics not automatic MVP scope.
+
+## 5. Functional requirements (PRD-001 to PRD-005)
+
+Each requirement includes persona, story, business rules and measurable acceptance criteria. All Must requirements are gates to the relevant MVP capability; FR-008 is Should, FR-009 mandatory whenever AI is enabled. Exact thresholds, roles, schemas and connector contracts require discovery with customers and engineering.
+
+### FR-001: Read-only source integration (Must; MVP-01)
+**Story:** As an Operations Coordinator, I want authorised TMS, WMS and carrier evidence accessible in one place so I can avoid repeated manual lookups.
+**Business rules:** Tenant-scoped authorised read-only connectors; retain immutable source records/IDs, event and ingestion times; no writes to source systems; failures leave last-known evidence visibly stale; exact connectors and field mapping TBD.
+**Acceptance:** Given an authorised source and valid record, when retrieved, then its source ID, value, timestamps and tenant are retained. Given an unavailable source, when a workspace is requested, then available data remains accessible with the unavailable source identified. Given a write request, then it is rejected and no upstream record changes.
+
+### FR-002: Search by operational identifier (Must; MVP-01)
+**Story:** As an Operations Coordinator, I want to find an authorised shipment or related exception/ticket by identifier so I can open the correct investigation.
+**Rules:** Search only in authorised tenant; exact identifiers first; distinguish shipment, exception episode and ticket; ambiguity and missing links surfaced; no fabricated result.
+**Acceptance:** Given a valid accessible ID, when searched, then the correct record and available links appear. Given multiple matches, then user selects the correct type/record. Given nonexistent or unauthorised ID, then no data or existence information is leaked.
+
+### FR-003: Unified investigation workspace (Must; MVP-01)
+**Story:** As an Operations Coordinator, I want the relevant linked shipment, exceptions, tickets and source events together so I can understand context.
+**Rules:** One shipment may have multiple distinct exception episodes; maintain raw values and source-specific events; don't conflate episodes; retain missing relationships as unresolved; inventory evidence only where available/authorised.
+**Acceptance:** Given a shipment with multiple episodes, when opened, then each episode is distinguishable and source events are inspectable. Given missing relationship or source data, then the workspace shows the gap without inventing a link. Given no data, then a clear empty state is shown.
+
+### FR-004: Source and freshness visibility (Must; MVP-02)
+**Story:** As an investigator, I want origin, timestamps and freshness displayed for each material fact so I can judge reliability.
+**Rules:** Display source system and record ID, source event timestamp and retrieval/ingestion timestamp where available; freshness thresholds configurable by source/field and approved; distinguish unavailable timestamp from recent data.
+**Acceptance:** Given a sourced value, when displayed, then its origin and known timestamps can be inspected. Given a value beyond configured freshness limit, then stale state is displayed. Given unknown event time, then freshness is unknown rather than current.
+
+### FR-005: Missing, stale or unavailable information (Must; MVP-02)
+**Story:** As an Inventory Planner, I want gaps labelled so that I do not make a decision using assumptions.
+**Rules:** Missing, stale, unavailable and not applicable are separate states; never impute data or use zero as missing; show last known value and timestamp where available; distinguish connector failure from absent record.
+**Acceptance:** Given a required field is blank, then it is labelled missing rather than populated. Given an unavailable source with existing cached record, then the last known timestamp and stale/unavailable status appear. Given no source record, then no current value is inferred.
+
+### FR-006: Cross-system discrepancy detection (Must; MVP-03)
+**Story:** As an Operations Coordinator, I want material contradictions highlighted so I can investigate them.
+**Rules:** Compare mapped same-field or same-event facts within appropriate time/context; preserve both raw observations; use approved deterministic mapping, tolerances and timestamps; distinguish conflict, stale and incomplete; no automatic correction.
+**Acceptance:** Given comparable contradictory values, when evaluated using an approved rule, then both facts, timestamps and reason are displayed. Given updates at legitimately different stages, then conflict is not asserted solely from inequality. Given insufficient data, then result is unknown.
+
+### FR-007: Field-specific authority rules (Must; MVP-02/03)
+**Story:** As an investigator, I want to know which source is authoritative for a specific fact and why.
+**Rules:** Customer-approved versioned field/event-specific rules only; TMS booking, WMS physical departure, carrier movement, proof of delivery are discovery examples, not universal assumptions; authority never suppresses conflicting evidence; stale source or undefined rule may require human verification.
+**Acceptance:** Given an applicable approved rule and valid data, then preferred source and reason/version are shown. Given no rule or invalid/stale authoritative source, then no verified conclusion is asserted. Given a conflict, then alternatives and uncertainty remain inspectable.
+
+### FR-008: AI-assisted investigation summary (Should; MVP-04)
+**Story:** As an investigator, I want a concise evidence-based summary so I can reduce manual synthesis.
+**Rules:** Permission-checked retrieval, tenant isolation, existing evidence only, distinguish observed facts from hypotheses, identify missing/contradictory data; no claim of root cause or outcome without evidence; no autonomous action. Treat retrieved text as untrusted data; protect instructions from prompt injection. Model and retrieval design TBD.
+**Acceptance:** Given sufficient authorised evidence, then summary includes facts, relevant conflicts, unknowns and evidence references. Given inadequate or conflicting evidence, then it states limitations, not invented conclusions. Given malicious retrieved instructions or inaccessible record, then it ignores instruction and exposes no protected data. Given AI failure, then the deterministic workspace remains usable.
+
+### FR-009: Verifiable AI source references (Must if AI enabled; MVP-04)
+**Story:** As an investigator, I want every material factual AI statement tied to its source so that I can verify it.
+**Rules:** Validate citations against retrieved authorised source records and the claim; source references reveal record/source/timestamps; unsupported material facts are removed or explicitly unknown. No fake citations; do not reveal another tenant or restricted fields.
+**Acceptance:** Given a generated factual statement, then an authorised supporting source is inspectable. Given absent, invalid or contradictory support, then the claim is withheld or uncertainty clearly stated. Given access has been revoked, then reference content is not returned.
+
+### FR-010: Explainable risk detection (Must; MVP-05)
+**Story:** As an Inventory Planner, I want risk signals identified from existing timely data so I can investigate earlier.
+**Rules:** Deterministic approved rules, version and input provenance; distinguish severity (estimated impact/urgency) from confidence (quality of evidence); no predictive model or unsupported probability; missing critical data yields unknown/insufficient evidence; no intervention executed.
+**Acceptance:** Given sufficient evidence meeting an enabled rule, then risk item records triggering facts, rule version, timestamp and severity/confidence separately. Given missing or stale critical inputs, then uncertainty is displayed and no unsupported confirmed risk is asserted. Given a disabled rule or no threshold match, then no corresponding alert is produced.
+
+### FR-011: Alerts and notifications (Must in-app; Should email; MVP-05)
+**Story:** As an Operations Manager, I want actionable risk alerts directed to authorised users so cases can be triaged.
+**Rules:** In-app alerts mandatory; email optional after approval and privacy review; only entitled recipients; duplicate alert control per rule/episode; display evidence, timestamp, severity and confidence; acknowledgement/escalation rules TBD; no automatic source action.
+**Acceptance:** Given a valid risk item and entitled recipient, then an in-app alert is visible and links to evidence. Given repeated equivalent triggers, then duplicate alerts are grouped/suppressed under configured policy. Given unavailable email or AI, then in-app function remains available. Given unauthorised recipient, then alert content is not sent or displayed.
+
+### FR-012: Role-based access and tenant isolation (Must; all MVP)
+**Story:** As a System Administrator, I want users to access only permitted customer information so that tenant data is protected.
+**Rules:** Default deny; tenant and role enforced server-side for search, APIs, connectors, alerts, summaries, logs and caches; least privilege; revoke access promptly; auditable access and configuration changes; no cross-tenant retrieval or disclosure.
+**Acceptance:** Given two tenants with overlapping IDs, when user A requests tenant B's data via any path, then no record or existence information is disclosed. Given revoked permissions, then subsequent requests are denied, including AI and cached retrieval. Given an authorised action, then the relevant audit event is recorded without sensitive payload leakage.
+
+## 6. Non-functional requirements (PRD-006)
+
+All numeric targets are proposed design/pilot targets, not approved SLAs. Validate load profile, measurement boundary, available data and cost before implementation.
+
+| ID | Requirement and proposed acceptance direction |
+|---|---|
+| NFR-001 | Search latency p95 ≤ 2 seconds under agreed representative workload; measure end-to-end response with authorised data. |
+| NFR-002 | Workspace latency p95 ≤ 3 seconds under agreed workload; partial data/failure labelled. |
+| NFR-003 | AI summary latency p95 ≤ 15 seconds if AI enabled; bounded timeout and clear fallback. |
+| NFR-004 | Risk evaluation within 60 seconds after usable source data is available, not after real-world event occurrence; measure event-to-evaluation stages separately. |
+| NFR-005 | Capacity: agree representative tenant volumes and concurrent users; load test at expected peak before pilot. |
+| NFR-006 | Availability target 99.9% across defined service boundary; dependencies and exclusions documented. |
+| NFR-007 | Recovery-point objective ≤ 1 hour for Atlas-owned persistent state, subject to engineering review. |
+| NFR-008 | Recovery-time objective ≤ 4 hours for Atlas-owned services; demonstrate restore in test. |
+| NFR-009 | Graceful connector failure: show source health and last-known data; no silent stale-as-current. |
+| NFR-010 | AI degradation: search, workspace, provenance and deterministic alerts remain usable when AI is unavailable. |
+| NFR-011 | Authentication via approved identity mechanism; invalid/expired sessions denied. |
+| NFR-012 | RBAC and least privilege; permission tests cover all privileged paths. |
+| NFR-013 | Tenant isolation across storage, queries, cache, retrieval, alerts and exports; negative tests required. |
+| NFR-014 | Encrypt data in transit using approved protocols; test insecure connections are rejected. |
+| NFR-015 | Encrypt sensitive persisted data with approved key management and access policy. |
+| NFR-016 | Secure secret handling and rotation; prohibit secrets in code, prompts and logs. |
+| NFR-017 | Audit access, changes, AI/policy use and security decisions with actor, tenant, time and event type; restrict and protect logs. |
+| NFR-018 | Data minimisation and customer-approved retention/deletion; verify deletion and access revocation paths. |
+| NFR-019 | Privacy/residency and vendor processing constraints reviewed by Security before pilot; no assumed permission. |
+| NFR-020 | AI evidence grounding and citation validation; evaluation gate: 100% material factual evidence coverage and valid references on evaluated test cases. |
+| NFR-021 | AI accuracy gate: zero unsupported material factual claims on evaluated test cases; unknown/conflicting evidence disclosed. |
+| NFR-022 | AI security: no unauthorised disclosure on evaluated tests; exercise injection, permission, and cross-tenant challenges. |
+| NFR-023 | Preserve original source records and lineage; no overwritten or fabricated operational data. |
+| NFR-024 | Version and audit rule, threshold, prompt/model and mapping changes where applicable; reproduce evaluated configuration. |
+| NFR-025 | Accessibility target WCAG 2.2 AA; test keyboard access, focus, contrast and semantic labels. |
+| NFR-026 | Usability target: 90% of representative users complete core tasks without help in agreed moderated/unmoderated tests. |
+| NFR-027 | Operational observability for latency, failures, queue/processing delays, source freshness and alert/AI errors. |
+| NFR-028 | Actionable operational alarms and runbooks for critical failures; exercise escalation before pilot. |
+| NFR-029 | Controlled releases and rollback; verify recoverable deployment and configuration change. |
+| NFR-030 | Maintainability: documented integration contracts, versioned interfaces and automated regression tests for core requirements. |
+
+## 7. Success measurement (PRD-007)
+
+See [KPI framework](../../project_workspace/07_KPI_and_Analytics/KPI_DEFINITIONS_AND_BASELINE.md). Northstar lookup 18.9 and reconciliation 31.9 minutes per applicable ticket are preliminary, distinct denominators, not additive. Proposed 50% reduction hypotheses: 9.45 and 15.95 min, respectively. Reopening reference 11.4% in simulation; no approved reduction commitment. Intervention lead time baseline unknown; +25% proposed hypothesis only after definition/baseline. In Meridian no complete denominator exists to validate proactive investigation rate. Measure active time, waiting and elapsed separately. Any monetary benefit requires actual attributable customer/Finance evidence. AI gates assess an evaluated set only and do not guarantee production accuracy.
+
+## 8. Dependencies, risk and rollout (PRD-008)
+
+| Dependency or risk | Owner for proposed validation | Required outcome |
+|---|---|---|
+| Source contracts, integration access, semantics and latency | James Carter / customer system owners | Authorised source inventory, field mapping and feasible connector plan |
+| Field authority, freshness, risk severity and routing rules | Thomas / Rachel / customer operators | Approved policy and adjudication workflow |
+| UX validation | Emily Rodriguez / representative operators | Tested core tasks, journeys and accessible prototypes |
+| AI quality, retrieval and cost | Priya Sharma | Evaluate deterministic alternative and AI grounding/security gates; no model architecture selection yet |
+| Privacy, identity and isolation | David Wilson | Threat model, security review, retention and pilot authorisation |
+| KPI validity and financial attribution | Customer operations / Robert Evans | Denominator, measurement plan, actual records and approved attribution |
+| Capacity, delivery estimates and funding | James Carter / Daniel Brooks | Feasibility estimate and separate executive commitment |
+
+Pilot prerequisites: PM/VP formal PRD review, data owner permission, customer validation of field/risk policies, UX and architecture review, approved security plan, measured baseline, acceptance tests and executive investment approval. Next: UX design, technical discovery, AI evaluation design and engineering backlog development. No deployment authorised.
+
+## 9. Change control and approvals
+
+- MVP scope approved by Awunti Elan and Sarah Mitchell in role-play; no additional scope inferred.
+- PRD v1.0 draft assembled for review, not formally signed off.
+- Delivery, budget, architecture and numerical targets remain unapproved.
+- Scope changes require explicit decision and traceability. Keep original data immutable and use only already available discovery/customer-supplied operational data. Missing facts remain unknown and are requested from the customer.

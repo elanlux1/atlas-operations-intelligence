@@ -1,0 +1,27 @@
+# KPI framework (PRD-007)
+
+**Status:** Proposed measurement plan, not contractual targets or achieved benefits. All baselines refer to simulation records or stakeholder estimates, not actual production data.
+
+| Measure | Definition | Reference | Proposed pilot hypothesis / gate |
+|---|---|---|---|
+| Active information lookup | Active lookup minutes / applicable eligible tickets; verify activity definition/denominator | 18.9 min, previously reported, preliminary | 50% reduction to 9.45 min |
+| Active reconciliation | Active reconciliation minutes / applicable eligible tickets; distinct population | 31.9 min, previously reported, preliminary | 50% reduction to 15.95 min |
+| Active workload | Sum logged active work minutes, excluding waiting; deduplicate activity IDs | 1,062.4 hours/90d reported preliminary; prior estimates differ | Reconcile source and denominator; no committed reduction |
+| 14-day reopening | Eligible distinct tickets with validated reopen within 14 days / eligible resolved tickets (DR-001/002) | 114/1,000 = 11.4%, reproduced from derived registers | Baseline reference; no approved reduction target |
+| Intervention lead time | Time from actionable signal/detection to agreed customer response deadline; define what is actionable and eligibility | Unknown | +25% proposed only after baseline/methodology |
+| Proactive detection | Eligible proactive investigations / all eligible investigations | Meridian 35% reported estimate; no valid cohort denominator | Measure only once whole cohort supplied; no approved target |
+| AI material facts with evidence | Supported material factual claims / material factual claims on approved adjudicated set | TBD | 100% evidence coverage and valid references, zero unsupported material claims on evaluated tests |
+| AI security | Count unauthorised disclosures during evaluated negative tests | TBD | Zero on test set; not assurance of zero production risk |
+
+Do not sum lookup and reconciliation averages, infer elapsed time savings from active time, or equate capacity with cash savings. Use fixed 90-day analysis window where applicable, explicit ticket/exception/shipment grain, fair reopening exposure, documented inclusion/exclusion and sensitivity. No generated operational evidence. Customer baseline and target approval required.
+
+## Northstar sensitivity (recomputed from supplied eligibility and event validation registers, not direct source-event revalidation)
+
+| Scenario | Probable duplicates | Follow-up | Numerator | Denominator | Rate |
+|---|---|---|---:|---:|---:|
+| A1 | Included | Extraction | 120 | 1000 | 12.00% |
+| B1 | Excluded | Extraction | 120 | 996 | 12.05% |
+| A2 | Included | 14 days | 114 | 1000 | 11.40% |
+| B2 | Excluded | 14 days | 114 | 996 | 11.45% |
+
+See [DR-001/002](../13_Change_and_Decision_Records/) and [source restoration](../04_Customers/SOURCE_RESTORATION_2026-12-18.md). Original v0.2 KPI file remains on the phase-1 branch.

@@ -1,16 +1,19 @@
 # Decision Log
 
-One row per product decision. Open decisions stay here until they are resolved.
+| ID | Decision | Status | Authority / rationale |
+|---|---|---|---|
+| D-01 | External enterprise customers first; internal adoption secondary | Decided | PM; no automatic internal expansion |
+| D-02 | Discovery before MVP commitment | Completed initial product-definition gate; gaps remain | PM |
+| D-03 | Read-only enterprise operational intelligence layer | MVP direction approved in simulation | PM / Sarah Mitchell |
+| D-04 | Logistics/distribution customers, Northstar and Meridian scenarios | MVP direction approved; market validation pending | PM / Sarah Mitchell |
+| D-05 | Five MVP capabilities; FR-008 AI summary Should; security mandatory | Approved scope in simulation | PM / Sarah Mitchell |
+| D-06 | Authorised source integrations, source authority by field/event | Approach agreed; exact integrations and contracts open | Customer / Engineering |
+| D-07 | AI architecture/model | Open; evaluate deterministic alternatives, grounding and retrieval | Engineering / AI |
+| D-08 | KPI numerical targets | Proposed, not approved | Product / customers |
+| D-09 | Internal adoption strategy | Deferred | Product |
+| D-10 | Budget, delivery schedule and implementation | Open | Daniel Brooks / Engineering |
+| D-11 | Use existing discovery or customer-supplied data only; no fabricated operational facts | Approved, mandatory | Awunti Elan |
+| D-12 | One exception record per distinct episode linked to shipment (Option A) | Approved simulation schema | PM |
+| D-13 | Formal PRD v1.0 approval | Pending | PM / VP; publication not approval |
 
-| ID | Date | Decision | Status | Decided by | Rationale |
-|---|---|---|---|---|---|
-| D-01 | 2026-12-09 | Primary market is external enterprise customers; internal Atlas adoption is secondary | Decided (draft) | Awunti Elan (PM) | The commercial opportunity sits with external customers; internal use is a bonus, not MVP scope |
-| D-02 | 2026-12-09 | Continue product discovery before committing to an MVP | Decided | Awunti Elan (PM) | Only 1 of 3 prospective customers interviewed; no baseline metrics yet |
-| D-03 | — | Final product positioning | Open | Sarah Mitchell (VP Product) | — |
-| D-04 | — | Target customer segment | Open | Sarah Mitchell (VP Product) | — |
-| D-05 | — | MVP feature scope | Open | Sarah Mitchell (VP Product) | — |
-| D-06 | — | Required system integrations | Open | Sarah Mitchell (VP Product) | — |
-| D-07 | — | AI model and technical architecture | Open | Sarah Mitchell (VP Product) | — |
-| D-08 | — | KPI targets | Open | Sarah Mitchell (VP Product) | — |
-| D-09 | — | Internal adoption strategy | Open | Sarah Mitchell (VP Product) | — |
-| D-10 | — | Budget and delivery commitment | Open | Daniel Brooks (COO) | — |
+Historical v0.1 decisions remain in Git history. Detailed analytical rules: [DR-001, DR-002, DR-003](project_workspace/13_Change_and_Decision_Records/).

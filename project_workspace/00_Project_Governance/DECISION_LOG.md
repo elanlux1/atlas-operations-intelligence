@@ -1,11 +1,16 @@
-# Project Decision Log
+# Project decision log
 
-| ID | Decision / direction | Status | Rationale |
-|---|---|---|---|
-| PD-001 | Prioritise external enterprise customer problems; consider internal reuse secondarily | Working direction | Commercial product discovery should lead; internal needs must not silently expand MVP |
-| PD-002 | Continue discovery before committing to MVP scope | Current direction | One of three prospective customers interviewed; baseline evidence remains incomplete |
-| PD-003 | Treat source-of-truth as field- and event-specific, not one universal system | Discovery principle | Northstar described TMS, WMS, carrier tracking and proof of delivery as authoritative for different facts |
-| PD-004 | Separate active investigation time from elapsed waiting time | Measurement principle | Waiting on third parties may dominate elapsed duration without representing active labour |
-| PD-005 | Label all future generated records as synthetic | Data governance rule | Prevent sample data from being mistaken for customer production data |
+See [canonical decision log](../../DECISIONS.md).
 
-Approval authority for product direction and MVP remains Sarah Mitchell, VP Product, in the simulation.
+| ID | Decision | State |
+|---|---|---|
+| PD-001 | External customer first; internal secondary | Approved direction |
+| PD-002 | Complete initial discovery before MVP commitment | Initial definition gate completed, evidence gaps remain |
+| PD-003 | Source authority is field/event-specific | Agreed principle; customer rules require approval |
+| PD-004 | Separate active, waiting and elapsed time | Required |
+| PD-005 | **No synthetic operational data generation; existing discovery/customer data only** | Mandatory; supersedes prior permission for generated scenarios |
+| PD-006 | Five MVP capabilities and mandatory security/human oversight | Approved in simulation by PM and VP |
+| PD-007 | Publish PRD v1.0 draft; formal approval pending | Draft only |
+| PD-008 | Architecture, investment, numeric targets, delivery | Open |
+
+Preserve original data; do not infer missing facts or approvals.

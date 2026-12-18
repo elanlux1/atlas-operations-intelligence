@@ -288,3 +288,7 @@ If approved, Product Manager owns product value, PRD, prioritization, acceptance
 ## 20. Discovery checkpoint
 
 Reusable methodology: project_workspace/PD-investigation.md. Proceed with customer 002 and 003 interviews and independent datasets while Northstar validation remains open. Outstanding: original communication/contract/ledger evidence, source reconciliation and timestamp sensitivity, repeat-investigation baseline, compensation master links, workload verification. No source CSVs changed in this update.
+
+## 21. December 18 source and register restoration
+
+Restored exact supplied exception master (1,865 rows, unique nonblank exception IDs) and previously missing analytical registers. Compared the 1,169-row eligibility register to exceptions: 1,121 valid references; 45 blank; 3 broken; none of the valid references had a shipment mismatch. Reproduced the four reopening scenarios using the restored derived eligibility and validation registers (A1 120/1,000; B1 120/996; A2 114/1,000; B2 114/996); all 150 validation-log entries marked Valid. This is a register-level check, not an independent rerun against all raw status/event files. Existing original records preserved without repairs. Historical generated source narratives/scenarios are not independent evidence and are barred from factual root-cause/preventability/financial claims. [Verification](../../SOURCE_RESTORATION_2026-12-18.md).

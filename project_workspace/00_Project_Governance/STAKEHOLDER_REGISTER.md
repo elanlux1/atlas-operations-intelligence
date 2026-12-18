@@ -15,3 +15,9 @@
 | Laura Bennett | Enterprise Sales Director | Internal stakeholder | Not yet interviewed | Customer pipeline and commercial validation |
 
 All people and organisations in this project are fictional simulation entities.
+
+## 2026-12-18 checkpoint
+- Sarah Mitchell and Awunti Elan approved the MVP scope in the simulation. Formal consolidated PRD approval remains pending.
+- Rachel (Meridian customer stakeholder, simulated) is a proposed contact for inventory and operational policy validation; role/title to confirm.
+- James, Priya, David and Emily remain proposed technical, AI, security and UX review participants. No actual interview/approval is inferred.
+- Daniel's resource, budget and delivery approval remains pending.

@@ -1,3 +1,3 @@
-# Testing and Pilot
+# Testing and pilot
 
-Store test strategy, synthetic scenarios, evaluation plans, acceptance criteria, pilot readiness and feedback. A pilot is only a scenario ambition; no customer commitment or production deployment is established.
+Pending evaluation and pilot planning. Derive tests from PRD acceptance criteria; use existing available evidence, or authorised customer data only. Do not fabricate operational cases to establish evidence or performance. Numerical targets and pilot timing provisional. [PRD](../../docs/prd/PRD.md) and [next-phase gates](../12_Stakeholder_Reporting/NEXT_PHASE.md).

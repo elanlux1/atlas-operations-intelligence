@@ -1,3 +1,3 @@
-# PRD and Requirements
+# PRD and requirements
 
-The repository-level `docs/prd/PRD.md` is the current living PRD. Use this folder for supporting requirement catalogues, traceability, acceptance criteria and review artefacts. Do not create conflicting parallel PRDs without an explicit decision.
+[Canonical PRD v1.0 draft](../../docs/prd/PRD.md), [frozen versions](../../docs/prd/versions/) and [traceability](REQUIREMENTS_TRACEABILITY.md). The canonical document includes 12 FRs, 30 NFRs, user stories, business rules and acceptance criteria. MVP scope approved in simulation; PRD formal approval pending. No implementation approval inferred.

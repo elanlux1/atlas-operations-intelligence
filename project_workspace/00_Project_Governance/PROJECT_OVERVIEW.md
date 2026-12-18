@@ -1,21 +1,7 @@
-# Project Overview
+# Project overview
 
-## Purpose
-Investigate whether an AI-enabled operational intelligence capability can help enterprise logistics teams understand and investigate shipment exceptions more effectively.
+Atlas Operations Intelligence is a fictional AI Product Management portfolio simulation. The product hypothesis is that a secure read-only intelligence layer consolidating shipment and operational evidence, highlighting source reliability/conflicts, offering optional evidence-grounded summaries and explainable risk alerts can reduce manual investigation and improve intervention readiness.
 
-## Product hypothesis
-Shipment investigation is slowed by fragmented, delayed and conflicting information across TMS, WMS and carrier systems. A capability that consolidates evidence, explains discrepancies and recommends next steps may reduce manual investigation effort.
+External enterprise logistics/distribution is the target; internal Atlas secondary. Northstar and Meridian discovery scenarios covered; third prospect unvalidated. MVP scope approved in simulation; PRD v1.0 draft published pending formal approval. Engineering, UX, AI feasibility, Security and executive investment decisions remain open.
 
-This is a hypothesis, not a validated product-market fit conclusion.
-
-## Target
-External enterprise logistics customers are the primary target. Internal Atlas Operations is a secondary learning/reuse opportunity and is not automatically in MVP scope.
-
-## Current stage
-Discovery in progress. One prospective external customer (Northstar Distribution) and one internal Operations stakeholder have been interviewed in the simulation. Two further prospective customer profiles are placeholders only.
-
-## Planning assumptions
-The original scenario includes an ambition to explore a controlled pilot within 16 weeks, an indicative CAD $450,000 budget, five engineering resources and two AI/ML specialists. These are scenario assumptions, not approved commitments.
-
-## Success principle
-Establish credible baselines and customer value before committing to numerical targets, architecture or MVP scope.
+Indicative 16-week pilot, CAD 450,000 and five engineering/two AI/ML resources are planning assumptions only. Do not present project as real employment, live customer data, deployment or proven financial value. See [PRD](../../docs/prd/PRD.md) and [MVP scope](../01_Product_Strategy/MVP_SCOPE.md).

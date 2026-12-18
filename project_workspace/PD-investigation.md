@@ -20,3 +20,7 @@ Reported fixed 14-day reopening baseline 114/1000 = 11.4%; 150 valid events acro
 
 ## Reuse instruction
 For customer 002 and 003, execute steps 1–9 against their own source files, generate a customer-specific evidence register and decision log, and compare results with Northstar. Never reuse Northstar records as another customer's data.
+
+## 2026-12-18 policy and product-definition checkpoint
+
+The prior discovery-next-step recommendations are historical. The user has now approved strict use of existing discovery/customer-supplied operational data only, superseding any earlier synthetic-support authorisation. No generated source histories or fabricated missing investigations may be used to establish facts, metrics or recoverable costs. If data is missing, document the gap and request customer-provided records. Existing discovery inputs are synthetic because the project is fictional; they are fixed inputs, not actual customer evidence. MVP scope approved in the simulation; PRD v1.0 draft formal review and technical discovery pending. See [data provenance](00_Project_Governance/DATA_PROVENANCE.md).

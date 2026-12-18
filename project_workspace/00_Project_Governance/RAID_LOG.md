@@ -1,11 +1,19 @@
-# RAID Log
+# Risks, assumptions, issues and dependencies
 
-| ID | Type | Item | Impact | Next action | Status |
-|---|---|---|---|---|---|
-| R-01 | Risk | Inconsistent or delayed source-system data | Incorrect interpretation | Define field-level authority, timestamps and freshness | Open |
-| R-02 | Risk | Customer integration complexity | Delivery scope and timeline | Validate exact systems and access constraints | Open |
-| R-03 | Risk | AI-generated unsupported conclusions | Operational trust and safety | Require evidence citations, uncertainty and human review | Open |
-| A-01 | Assumption | Common problem exists across target customers | Product relevance | Interview two more prospective customers | Validate |
-| I-01 | Issue | No verified ticket-level baseline yet | KPI credibility | Request appropriately scoped ticket/event export | Open |
-| D-01 | Dependency | Engineering and AI/ML feasibility review | Architecture and delivery plan | Schedule stakeholder discovery | Open |
-| D-02 | Dependency | Security and privacy review | Data access and pilot approval | Engage Security before design commitments | Open |
+| ID | Type | Item | Owner for proposed validation | Status |
+|---|---|---|---|---|
+| R-01 | Risk | Incomplete, stale, conflicting source evidence | Customer source owners / James Carter | Open; field rules and freshness required |
+| R-02 | Risk | Connector access, contracts and latency | Engineering | Open |
+| R-03 | Risk | AI unsupported conclusions or injection | Priya Sharma | Open; evaluation gates required |
+| R-04 | Risk | Cross-tenant or role leakage | David Wilson | Open; mandatory security review |
+| R-05 | Risk | Alert fatigue and misleading confidence | Product / customers | Open; risk policy validation |
+| R-06 | Risk | Synthetic support contamination | PM | Strict evidence policy approved; enforce every analysis |
+| A-01 | Assumption | Common problem across target customers | PM | Initial simulated discovery, validate broader market |
+| A-02 | Assumption | Pilot timing/budget/capacity | Daniel Brooks / James Carter | Not committed |
+| I-01 | Issue | Production baseline and financial attribution absent | Customer / Finance | Open; no proven savings |
+| I-02 | Issue | Meridian shortage-only data, no whole investigation cohort | Customer | Open; request records, no generation |
+| I-03 | Issue | Northstar blank and broken exception references | Customer/source owner | Retain flags, request authorised clarification |
+| D-01 | Dependency | Engineering/AI feasibility & integration design | James / Priya | Pending |
+| D-02 | Dependency | Security/privacy review | David | Pending |
+| D-03 | Dependency | UX and user testing | Emily Rodriguez | Pending |
+| D-04 | Dependency | Formal PRD approval and sponsor investment decision | PM / Sarah / Daniel | Pending |

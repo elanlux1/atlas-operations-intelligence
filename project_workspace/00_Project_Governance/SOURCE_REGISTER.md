@@ -1,11 +1,14 @@
-# Source Register
+# Source register
 
-| Source ID | Source / evidence | Scope | Classification | Status / limitation |
-|---|---|---|---|---|
-| SRC-001 | Simulated interview with Michael Chen | Atlas internal operations | Internal stakeholder estimates | Not independently verified |
-| SRC-002 | Simulated interview with Thomas Anderson | Northstar operations | Customer-reported | Not a production system export |
-| SRC-003 | Follow-up baseline response attributed to Thomas | Northstar volumes and effort | Simulated customer-reported estimates | Needs ticketing-system validation |
-| SRC-004 | Product discovery calculations | Workload and capacity arithmetic | Derived | Depends on stated inputs and assumptions |
-| SRC-005 | Future generated sample datasets | Test and analysis scenarios | Synthetic | Must be labelled synthetic in every data package |
+| ID | Source | Evidence class / current state |
+|---|---|---|
+| SRC-001 | Simulated Michael Chen interview | Internal estimates; separate |
+| SRC-002/003 | Simulated Thomas Anderson interviews | Customer-reported simulation estimates |
+| SRC-004 | Northstar existing shipment, exception, tickets and event data | Fixed original simulation inputs; exceptions master restored; data-quality gaps retained |
+| SRC-005 | Later synthetic support files/scenarios | Excluded from independent evidence; preserve history only |
+| SRC-006 | Meridian proactive/reactive original shortage records | Fixed existing simulation inputs: 189 + 936 = 1,125; validated row shape and key uniqueness |
+| SRC-007 | Simulated Meridian stakeholder estimates | 3,600 total investigations, 35% proactive; not validated by shortage-only data |
+| SRC-008 | Northstar duplicate, eligibility, event validation and evidence registers | Derived analytical artifacts; original source and independent corroboration limitations apply |
+| SRC-009 | Decision records DR-001/002/003 | Approved simulation analysis methods, not production facts |
 
-No source in this register represents a live customer production system.
+See [source restoration checks](../04_Customers/SOURCE_RESTORATION_2026-12-18.md). No source represents a live production system.

@@ -1,3 +1,9 @@
-# Change and Decision Records
+# Change and decision records
 
-Track change requests, decision history, approvals, version notes and rationale. Keep an auditable record of what changed, who approved it and which evidence supported the change.
+- [DR-001 Duplicate ticket treatment](DR-001_Duplicate_ticket_treatment.md)
+- [DR-002 Reopening-rate methodology](DR-002_Reopening_rate_methodology.md)
+- [DR-003 Reopening reason taxonomy](DR-003_Reopening_reason_taxonomy.md)
+- [DR-003 mapping table](DR-003_reason_mapping_table.csv)
+- [Product decision log](../../DECISIONS.md)
+
+Record source, rationale, decision authority, date, limitations and revision. Historical decision records retained unchanged.

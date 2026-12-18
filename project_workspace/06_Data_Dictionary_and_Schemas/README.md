@@ -1,5 +1,3 @@
-# Data Dictionary and Schemas
+# Data dictionary and schemas
 
-Design the canonical entities and relationships before generating synthetic operational records. Planned entities include shipments, exceptions, tickets, ticket status history, investigation events, reopen events, system updates, customer communications and SLA events.
-
-Each field should define type, meaning, nullability, source, sensitivity, example and provenance. Do not generate full-volume sample data until the schema is reviewed.
+[Northstar data model](NORTHSTAR_DATA_MODEL.md): recovered discovery-stage proposed schema from phase-1 branch; Option A approved in simulation (one separate exception record per distinct episode linked to shipment). Actual source exports, connectors and implementation data model must be validated. No new synthetic operational rows.

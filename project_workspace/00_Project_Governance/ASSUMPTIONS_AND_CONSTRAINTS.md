@@ -28,3 +28,9 @@
 - Do not label synthetic records as observed facts.
 - Do not assume one system is authoritative for every shipment attribute.
 - Preserve human review for consequential operational decisions.
+
+## 2026-12-18 update (supersedes earlier discovery-stage status)
+- Northstar and Meridian have been evaluated in the simulation. Third customer not validated.
+- MVP scope approved in simulation; formal PRD approval, architecture, resources, budget and pilot delivery open.
+- Meridian reported 3,600 investigation volume and 35% proactive rate are stakeholder estimates. Only 1,125 original shortage cases are available; missing 2,475 cases must be requested, never generated.
+- Existing discovery data or customer-supplied data only. Historical generated support scenarios excluded from evidence. No proven operational or financial savings.
