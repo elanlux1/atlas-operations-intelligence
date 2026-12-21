@@ -14,6 +14,6 @@
 | D-10 | Budget, delivery schedule and implementation | Open | Daniel Brooks / Engineering |
 | D-11 | Use existing discovery or customer-supplied data only; no fabricated operational facts | Approved, mandatory | Awunti Elan |
 | D-12 | One exception record per distinct episode linked to shipment (Option A) | Approved simulation schema | PM |
-| D-13 | Formal PRD v1.0 approval | Pending | PM / VP; publication not approval |
+| D-13 | PRD v1.0 conditional design baseline | Approved 2026-12-21 | Awunti Elan; UX and technical discovery only, following simulated VP review. No delivery or funding approval |
 
 Historical v0.1 decisions remain in Git history. Detailed analytical rules: [DR-001, DR-002, DR-003](project_workspace/13_Change_and_Decision_Records/).

@@ -16,4 +16,4 @@
 | D-01 | Dependency | Engineering/AI feasibility & integration design | James / Priya | Pending |
 | D-02 | Dependency | Security/privacy review | David | Pending |
 | D-03 | Dependency | UX and user testing | Emily Rodriguez | Pending |
-| D-04 | Dependency | Formal PRD approval and sponsor investment decision | PM / Sarah / Daniel | Pending |
+| D-04 | Dependency | Sponsor investment and implementation decision | Daniel / Engineering | Pending; PM design-baseline approval completed 2026-12-21 |

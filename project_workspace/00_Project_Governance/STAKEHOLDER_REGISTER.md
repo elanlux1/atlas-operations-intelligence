@@ -21,3 +21,9 @@ All people and organisations in this project are fictional simulation entities.
 - Rachel (Meridian customer stakeholder, simulated) is a proposed contact for inventory and operational policy validation; role/title to confirm.
 - James, Priya, David and Emily remain proposed technical, AI, security and UX review participants. No actual interview/approval is inferred.
 - Daniel's resource, budget and delivery approval remains pending.
+
+
+## 2026-12-21 checkpoint
+- Awunti Elan explicitly approved PRD v1.0 for solution design and technical discovery following the simulated VP review. This does not confer executive approval authority.
+- Emily Rodriguez is the proposed UX lead for design and validation; no real user interviews or UX sign-off have occurred.
+- Architecture, funding, staffing and delivery decisions remain open.

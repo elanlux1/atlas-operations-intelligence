@@ -31,3 +31,9 @@ Open gates: confirm source/system access and field rules, validate personas and 
 6. Product / engineering / executive sponsor: refine acceptance criteria, traceability, backlog, estimates and funding decision after feasibility review.
 
 **PM approval requested:** approve the PRD as a conditional baseline for solution design and discovery, request amendments, or defer. This review records a proposed decision, not an actual PM approval. No implementation gate is released.
+
+## PM decision: 2026-12-21
+
+**Decision:** Approved by Awunti Elan, Product Manager, in the simulation. The explicit approval applies to the conditional baseline for UX design, technical discovery and feasibility assessment proposed above. The previous pending decision is superseded. No design, implementation, deployment, budget, staffing, numeric target or actual customer sign-off is inferred. All discovery and security gates remain open.
+
+Next: UX design and wireframes with Emily Rodriguez as the simulated design lead. The PM and VP review the design before delivery commitments.

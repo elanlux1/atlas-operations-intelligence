@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.0 draft |
-| Date | 2026-12-18 |
+| Version | 1.0 (design baseline) |
+| Date | 2026-12-18 (draft); 2026-12-21 (conditional design approval) |
 | Owner | Awunti Elan, AI Product Manager (simulation) |
 | Product authority | Sarah Mitchell, VP Product (simulation) |
 | Sponsor | Daniel Brooks, COO (simulation) |
-| Status | MVP scope approved in simulation; PRD draft complete, formal PRD approval pending |
-| Decision gate | Technical discovery and UX validation proposed; not authorised for implementation or deployment |
+| Status | MVP scope approved in simulation; PRD approved by PM for solution design and technical discovery only |
+| Decision gate | UX design and technical discovery authorised; not authorised for implementation or deployment |
 
 Atlas, Northstar, Meridian and all named stakeholders are fictional portfolio-simulation entities. All existing operational datasets are synthetic simulation inputs, not production exports. No live customer relationship, commercial commitment, deployed system or proven benefit is represented. This version consolidates the latest in-chat product definition and reconstructs the detailed specifications for review where the exact earlier wording was unavailable.
 
@@ -168,11 +168,11 @@ See [KPI framework](../../project_workspace/07_KPI_and_Analytics/KPI_DEFINITIONS
 | KPI validity and financial attribution | Customer operations / Robert Evans | Denominator, measurement plan, actual records and approved attribution |
 | Capacity, delivery estimates and funding | James Carter / Daniel Brooks | Feasibility estimate and separate executive commitment |
 
-Pilot prerequisites: PM/VP formal PRD review, data owner permission, customer validation of field/risk policies, UX and architecture review, approved security plan, measured baseline, acceptance tests and executive investment approval. Next: UX design, technical discovery, AI evaluation design and engineering backlog development. No deployment authorised.
+Pilot prerequisites: PM/VP design-baseline review (completed in simulation), data owner permission, customer validation of field/risk policies, UX and architecture review, approved security plan, measured baseline, acceptance tests and executive investment approval. Next: UX design, technical discovery, AI evaluation design and engineering backlog development. No deployment authorised.
 
 ## 9. Change control and approvals
 
 - MVP scope approved by Awunti Elan and Sarah Mitchell in role-play; no additional scope inferred.
-- PRD v1.0 draft assembled for review, not formally signed off.
+- 2026-12-21: Awunti Elan explicitly approved PRD v1.0 as the conditional baseline for solution design and technical discovery, following the simulated VP review. No functional scope change. See [formal review](../reviews/prd-v1.0-review.md).
 - Delivery, budget, architecture and numerical targets remain unapproved.
 - Scope changes require explicit decision and traceability. Keep original data immutable and use only already available discovery/customer-supplied operational data. Missing facts remain unknown and are requested from the customer.

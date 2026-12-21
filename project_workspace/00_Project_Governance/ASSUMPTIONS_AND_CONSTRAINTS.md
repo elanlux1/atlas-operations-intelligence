@@ -34,3 +34,7 @@
 - MVP scope approved in simulation; formal PRD approval, architecture, resources, budget and pilot delivery open.
 - Meridian reported 3,600 investigation volume and 35% proactive rate are stakeholder estimates. Only 1,125 original shortage cases are available; missing 2,475 cases must be requested, never generated.
 - Existing discovery data or customer-supplied data only. Historical generated support scenarios excluded from evidence. No proven operational or financial savings.
+
+
+## 2026-12-21 checkpoint
+The PRD v1.0 conditional design baseline was approved by the PM. Architecture, performance commitments, investment and delivery remain unapproved. No change to the evidence restrictions.

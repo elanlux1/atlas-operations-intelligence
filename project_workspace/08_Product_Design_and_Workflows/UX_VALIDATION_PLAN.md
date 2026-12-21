@@ -1,0 +1,28 @@
+# UX-003: Proposed usability and design-validation plan
+
+Date: 2026-12-21. Not executed. No customer/user feedback, test participants, test results or operational records have been fabricated. The fictionally named UX lead is the proposed review role, not an actual approval.
+
+## Goals and method
+
+Review the low-fidelity flows with Operations Coordinators and Inventory Planners first, then Operations Manager, Customer Service Agent and System Administrator. Request customer-provided tasks and existing admissible records; for any unavailable scenario, review generic UI state labels and leave real validation pending. Use moderated task walkthroughs and neutral prompts; do not coach users. Record task result, observed errors, active time and user comments with permission. Propose sample size and recruitment with UX/customer before testing; no sample claims today.
+
+| Task | Persona | Success condition | Traceability |
+|---|---|---|---|
+| Find existing authorised record by ID | Coordinator | Correctly selects record/episode without assistance | FR-002–003 |
+| Interpret missing/stale/unavailable data | Coordinator / Planner | Explains what is known, unknown and how to verify | FR-004–005 |
+| Investigate cross-source conflict | Coordinator | Locates original values, timestamps and authority rule or explains unresolved state | FR-006–007 |
+| Verify optional AI summary | Coordinator | Checks material factual claims against accessible source refs; continues without AI if unavailable | FR-008–009 |
+| Investigate rule-based risk alert | Planner / Manager | Explains rule trigger, severity and confidence separately, opens evidence | FR-010–011 |
+| Inspect permitted data safely | Administrator / all | No unauthorised data or existence disclosed; permissions validated by technical/security tests | FR-012 |
+
+## Proposed measurement and exit criteria
+
+- Record completed without help / eligible attempted core tasks; PRD proposes 90% core-task completion without help, not an approved performance result or statistically established threshold. Define user/task denominator and target feasibility before measurement.
+- Capture active task time, failure points, evidence interpretation accuracy and need for help. Do not claim lookup/reconciliation savings without comparable measurement.
+- Evaluate keyboard focus, contrast, semantics, zoom/reflow and screen reader access against the proposed WCAG 2.2 AA target; technical accessibility review later.
+- User tests alone cannot prove access control, AI grounding, alert correctness or source integration. Route those to engineering/AI/security evaluation.
+- Exit to detailed design: PM and simulated UX lead review task flow, screen structure, labels and scope; representative users validate or identify necessary changes; customer/engineering/security confirm unresolved dependencies or record explicit open gates. Obtain explicit PM approval of the design direction before committing delivery.
+
+## Open decisions
+
+Task vocabulary, desktop/mobile needs, actual fields and source availability; customer-defined authority, freshness and discrepancy rules; role permissions and alert routing/acknowledgement; severity and confidence presentation; optional summary interaction and citation detail. Request actual customer information where required; never create missing data. No user tests performed yet.

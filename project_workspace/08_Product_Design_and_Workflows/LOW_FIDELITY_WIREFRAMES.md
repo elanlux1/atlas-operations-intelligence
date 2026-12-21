@@ -1,0 +1,144 @@
+# UX-002: Low-fidelity wireframes
+
+Status: proposed structure, 2026-12-21. These are schematic text wireframes, not implemented screens. Labels represent UI fields only, not invented operational values, records or alerts. Empty/no-record state is shown when source data is not supplied. No generated operational data, no assumption of customer system access.
+
+## Screen 1: Search
+
+```text
++------------------------------------------------------------------+
+| ATLAS                         Search   Alerts   [Authorised user] |
++------------------------------------------------------------------+
+| Find an operational record                                       |
+| [ Shipment / Exception / Ticket ID                            ]  |
+| [Search]                                                         |
+|                                                                  |
+| Results (authorised records only)                                |
+| +----------------------------------------------------------------+
+| | Record type | Identifier | Linked episode | Open               |
+| | Search to find a record.                                      |
+| +----------------------------------------------------------------+
+| No accessible match? Check identifier or contact your admin.      |
++------------------------------------------------------------------+
+```
+FR-001–003, FR-012. Search does not expose an unauthorised record's existence. User may choose among authorised ambiguous matches. No new record creation.
+
+## Screen 2: Investigation workspace
+
+```text
++------------------------------------------------------------------+
+| ATLAS                Search              Alerts        [User]    |
++------------------------------------------------------------------+
+| < Back to search         Investigation                           |
+| Record ID [from linked record]    Episode [select if applicable] |
+| Source availability [individual source status]                   |
++--------------------------------------------+---------------------+
+| EVIDENCE                                   | INVESTIGATION       |
+| Source | Value | Event time | Freshness    | SUMMARY (optional)  |
+| [Authorised source facts when available]   | [Generate summary]  |
+|                                            | Facts / conflicts   |
+| Linked records / event chronology          | / unknowns          |
+| [Shipment, exception, ticket, events]     | [Evidence links]    |
+|                                            |                     |
+| Missing / stale / conflict indicators      | Available only if   |
+| [Inspect source evidence]                  | enabled/authorised  |
++--------------------------------------------+---------------------+
+| Review evidence and continue in existing operational system.      |
++------------------------------------------------------------------+
+```
+FR-003–009, FR-012. Timestamp semantics explicitly labelled. Missing links remain missing; unavailable sources display last-known evidence if authorised and clearly stale. Summary is Should, can be hidden when disabled. User continues without AI.
+
+## Screen 3: Evidence detail and comparison
+
+```text
++------------------------------------------------------------------+
+| < Back to investigation        Evidence details                  |
++------------------------------------------------------------------+
+| Field / event [from selected observation]                         |
++-------------------------------+----------------------------------+
+| SOURCE OBSERVATION A          | SOURCE OBSERVATION B             |
+| Original value                | Original value                   |
+| Source and record reference   | Source and record reference      |
+| Event time / ingestion time   | Event time / ingestion time      |
+| Freshness / availability      | Freshness / availability         |
++-------------------------------+----------------------------------+
+| Comparison status [rule outcome / insufficient evidence]         |
+| Reason [approved rule if available]                              |
+| Preferred source [applicable rule only; otherwise unresolved]    |
+| Rule version [if available]                                      |
+| Missing evidence [what is unknown]                               |
++------------------------------------------------------------------+
+```
+FR-004–007, FR-009, FR-012. A/B labels are layout placeholders, not actual source facts. Compare only equivalent facts/time context. No automatic overwrite. Retain all visible conflicting evidence, explicit uncertainty and permissions.
+
+## Screen 4: Alert list
+
+```text
++------------------------------------------------------------------+
+| ATLAS                          Search   Alerts   [Authorised user]|
++------------------------------------------------------------------+
+| Risk alerts                                                      |
+| [Filter: severity] [Filter: confidence] [Filter: authorised scope]|
+|                                                                  |
+| [Rule] | [Linked record] | [Detected] | [Severity] | [Confidence]|
+| No authorised alerts to display.                                 |
+| [Open alert when available]                                       |
++------------------------------------------------------------------+
+```
+FR-010–012. Separate filters are proposed interaction design; labels and routing require customer review. No synthetic alert count or prediction. Empty state reflects no authorised visible alerts, not a guarantee of no operational risk.
+
+## Screen 5: Alert detail
+
+```text
++------------------------------------------------------------------+
+| < Back to alerts               Risk alert                        |
++------------------------------------------------------------------+
+| [Rule name and version]              Detected [time if available]|
+| Severity: [assessed impact/urgency]  Confidence: [evidence quality]|
++------------------------------------------------------------------+
+| TRIGGERING EVIDENCE                                              |
+| [Authorised input observations and source references]            |
+| Freshness / missing or conflicting critical inputs               |
+| Why this rule triggered                                          |
+| [Open linked investigation / inspect evidence]                    |
++------------------------------------------------------------------+
+| Decide next steps using existing customer policy and tools.       |
+| Atlas does not perform operational interventions.                 |
++------------------------------------------------------------------+
+```
+FR-004–007, FR-010–012. Rules-based trigger only. No made-up probabilities. Insufficient evidence must not be presented as confirmed risk. Acknowledgement/escalation/email workflow not yet approved.
+
+## Screen 6: Administration / source health (supporting concept)
+
+```text
++------------------------------------------------------------------+
+| ATLAS                   [Permission-scoped administration]       |
++------------------------------------------------------------------+
+| Source health                                                    |
+| Source | Connection status | Last successful retrieval          |
+| [Available authorised connection records only]                   |
+|                                                                  |
+| Access and configuration                                          |
+| Role / tenant boundary and audit context (where authorised)       |
+| [No visible data without permission]                             |
++------------------------------------------------------------------+
+```
+FR-001, FR-004–005, FR-007, FR-012. Requires role and configuration authority review; not a new admin management commitment. No credentials visible or source writes.
+
+## Cross-screen design states
+
+| State | Expected presentation |
+|---|---|
+| Loading | Clear progress with keyboard-friendly focus; do not imply source completeness |
+| No accessible match | Generic message, no record existence leakage |
+| Multiple authorised matches | Distinguish record types and select episode |
+| Missing value or link | Missing / unknown; no guessed value, no zero substitution |
+| Stale value | Last known value with timestamp and stale label |
+| Unavailable connector | Source unavailable, other evidence still accessible |
+| Unknown event timestamp | Unknown freshness; no current status implied |
+| Conflict | Preserve comparable source observations, timestamps and reason |
+| No approved authority rule | Unresolved; do not assert which value is correct |
+| AI disabled / failed | Hide or explain summary unavailability; evidence workflow remains available |
+| Revoked permissions | Generic denial and no restricted references, including cached outputs |
+| Alerts empty | No authorised alerts shown; not confirmation of no risk |
+
+Test keyboard traversal, visible focus, meaningful labels, colour-independent states, accessibility and responsive behaviour. Proposed design is not user-tested and does not establish feasibility. See UX validation plan.

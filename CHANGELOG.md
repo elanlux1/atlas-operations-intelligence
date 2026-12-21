@@ -1,5 +1,11 @@
 # Changelog
 
+## [prd-v1.0-design-approved] - 2026-12-21
+
+- Recorded explicit PM approval of PRD v1.0 for solution design and technical discovery only; preserved the earlier frozen draft and created the approval snapshot.
+- Started UX design: proposed task flows, information architecture, text wireframes and usability review plan. No external UX validation performed, no operational data created and no implementation or funding authorised.
+- Updated governance, status and decisions to reflect the new approval boundary.
+
 ## [prd-v1.0-draft] - 2026-12-18
 
 ### Added

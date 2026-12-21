@@ -1,11 +1,11 @@
 # Product definition checkpoint and next phase
 
-**Status:** Portfolio simulation. MVP scope approved; consolidated PRD draft published for formal review. No implementation, production pilot, funding or achieved result is implied.
+**Status:** Portfolio simulation. MVP scope approved; PRD conditionally approved for solution design and technical discovery on 2026-12-21. No implementation, production pilot, funding or achieved result is implied.
 
 | Step | Proposed owner | Output / gate |
 |---|---|---|
-| 1 | PM / Sarah Mitchell | Review and formally approve consolidated PRD or record changes |
-| 2 | Emily Rodriguez / representative user roles | UX task flow and wireframe validation |
+| 1 | PM / Sarah Mitchell | Completed: conditional PRD approval recorded |
+| 2 | Emily Rodriguez / representative user roles | In progress: proposed UX task flows, wireframes and validation plan; user testing pending |
 | 3 | James Carter / customer source owners | Integration feasibility, data contract, architecture options |
 | 4 | Priya Sharma / David Wilson | AI vs deterministic evaluation plan, grounding/permission tests and threat model |
 | 5 | PM / customer operations | Validate KPI definitions, current baselines and targets; request gaps only |

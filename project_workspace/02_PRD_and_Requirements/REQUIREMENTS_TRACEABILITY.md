@@ -1,6 +1,6 @@
-# Requirements traceability (PRD v1.0 draft)
+# Requirements traceability (PRD v1.0 design baseline)
 
-Replaces the candidate FR-01–FR-10 traceability from discovery. Detailed stories, rules and acceptance criteria are in [the canonical PRD](../../docs/prd/PRD.md). New three-digit IDs distinguish the current scope. Formal requirements approval and readiness pending.
+Replaces the candidate FR-01–FR-10 traceability from discovery. Detailed stories, rules and acceptance criteria are in [the canonical PRD](../../docs/prd/PRD.md). New three-digit IDs distinguish the current scope. PM approval for design/discovery on 2026-12-21; technical implementation readiness pending.
 
 | PRD ID | MVP | Discovery problem / evidence | Validation or measurement |
 |---|---|---|---|

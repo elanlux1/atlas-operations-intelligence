@@ -1,3 +1,10 @@
 # Product Design and Workflows
 
-[PERSONAS_AND_JOURNEYS.md](PERSONAS_AND_JOURNEYS.md): Discovery-derived personas and current/future journeys; UX validation pending.
+**Status:** Solution design started 2026-12-21; proposed designs only, not a built application. No invented operational records or user interviews.
+
+- [Personas and journeys](PERSONAS_AND_JOURNEYS.md): existing discovery-derived hypotheses.
+- [UX design brief and flows](UX_DESIGN_BRIEF.md): objectives, proposed information architecture and task flows.
+- [Low-fidelity wireframes](LOW_FIDELITY_WIREFRAMES.md): text layouts, interaction states and FR traceability.
+- [UX validation plan](UX_VALIDATION_PLAN.md): proposed usability tasks, accessibility checks and review gates.
+
+Canonical requirements: [PRD v1.0](../../docs/prd/PRD.md). Formal design sign-off and representative user validation remain pending.

@@ -24,3 +24,7 @@ For customer 002 and 003, execute steps 1–9 against their own source files, ge
 ## 2026-12-18 policy and product-definition checkpoint
 
 The prior discovery-next-step recommendations are historical. The user has now approved strict use of existing discovery/customer-supplied operational data only, superseding any earlier synthetic-support authorisation. No generated source histories or fabricated missing investigations may be used to establish facts, metrics or recoverable costs. If data is missing, document the gap and request customer-provided records. Existing discovery inputs are synthetic because the project is fictional; they are fixed inputs, not actual customer evidence. MVP scope approved in the simulation; PRD v1.0 draft formal review and technical discovery pending. See [data provenance](00_Project_Governance/DATA_PROVENANCE.md).
+
+
+## 2026-12-21 checkpoint
+PRD v1.0 formally approved by the PM for UX design and technical discovery only. No changes to data admissibility or unresolved discovery findings.

@@ -1,0 +1,59 @@
+# UX-001: Product design brief and task flows
+
+Date: 2026-12-21. Status: first design proposal for review; not validated. Simulated UX lead: Emily Rodriguez. Product owner: Awunti Elan. PRD v1.0 authorised for design/discovery only. No new operational data, no actual user interviews, no build commitment.
+
+## Objective
+
+Help operations staff establish a defensible picture of a shipment/disruption with fewer manual source lookups, recognise conflicting or missing evidence, and decide what to do in the customer's existing system. Improve early risk visibility for inventory planners, without automating consequential decisions.
+
+## Design principles
+
+1. Evidence before interpretation: original value, source, record reference, event/retrieval timestamps and freshness where available.
+2. Missing, stale, unavailable, not applicable and conflicting are different states; never treat unknown as current or zero.
+3. Human decisions stay in existing operational systems. Atlas remains read-only to source systems.
+4. Alerts are rule-based, not predictions. Severity and confidence are separately labelled.
+5. The assistant is optional and subordinate to the evidence; citations inspectable and failure does not block the workflow.
+6. Tenant/role access enforced everywhere; navigation and content are scoped to authorised workspace. User-facing no-access states must not expose record existence.
+7. Design desktop-first as a workflow hypothesis, with keyboard support, readable contrast and reflow; confirm real device needs with users.
+
+## Proposed information architecture
+
+| Entry / screen | Primary persona | Purpose | Requirements |
+|---|---|---|---|
+| Search | Operations Coordinator, Customer Service Agent | Find authorised shipment, exception or ticket by ID | FR-001–003, FR-012 |
+| Investigation workspace | Operations Coordinator | Linked episodes and source evidence; status, freshness and uncertainty | FR-003–007, FR-012 |
+| Evidence detail/comparison | Operations Coordinator, Inventory Planner | Inspect records, compare comparable observations and authority rule | FR-004–007, FR-012 |
+| Optional summary panel | Operations Coordinator | Inspect cited AI synthesis or continue manually | FR-008–009, FR-012 |
+| Alerts | Inventory Planner, Operations Manager | See entitled rule-triggered risk items and prioritise | FR-010–012 |
+| Alert details | Inventory Planner | Understand trigger, rule, severity, confidence and missing inputs, inspect linked evidence | FR-004–007, FR-010–012 |
+| Administration / source health | System Administrator | Inspect permitted source health and access/configuration context | FR-001, FR-004–005, FR-007, FR-012 |
+
+Role-to-screen mapping is a design hypothesis, not a permissions matrix. Authorisation model, user identity, source configuration workflows, rules administration and ownership require customer/engineering/security decisions. Do not design any source-system write or autonomous intervention.
+
+## Flow A: Investigate shipment exception (Operations Coordinator)
+
+1. Search by existing ID and identify record type; if ambiguous, choose the authorised matching record.
+2. Open linked investigation workspace. Select the relevant exception episode if several exist.
+3. Inspect source status and relevant evidence. If missing/unavailable/stale, identify exactly what is unknown and where to verify.
+4. Open comparison panel if there is a material discrepancy. Inspect both values, context/timestamps and applicable versioned authority rule (if one exists); no rule or invalid evidence means unresolved.
+5. If enabled, inspect optional AI summary and its references; if unavailable or unsupported, continue using evidence.
+6. Make a human decision using approved customer policy. Any operational action, ticket closure or contact occurs in the user's existing system, not Atlas.
+
+Alternate paths: no permitted match (generic response); several episode links; missing link; source outage; unknown timestamp; unapproved authority rule; optional summary timeout or revoked reference access.
+
+## Flow B: Investigate proactive risk (Inventory Planner)
+
+1. Open in-app alerts filtered to authorised scope.
+2. Choose a risk item using separate severity and confidence fields. Do not treat confidence as severity or as a prediction probability.
+3. Inspect triggering facts, source freshness, rule name/version, and missing/contradictory inputs.
+4. Open linked investigation/evidence detail; show unknown when there is insufficient evidence.
+5. Decide whether to investigate further or follow approved existing-system policy. No automated replenishment, redirection or cancellation. Alert acknowledgement/routing/escalation policy TBD and not designed as an approved capability.
+
+## Flow C: Supporting users
+- Operations Manager: review authorised alerts, assess evidence and use customer-defined triage process.
+- Customer Service Agent: locate authorised evidence and communicate from existing tools; no automatic messaging.
+- System Administrator: view connector availability, last successful retrieval and permitted configuration/audit context; no cross-tenant access. Configuration actions not committed until role and policies validated.
+
+## Decisions for review
+
+Approve proposed screen structure and design priority before detailed visual design. Need representative users to validate task vocabulary, episode selection, severity/confidence understanding, evidence detail and actual work environment. Confirm source/identity/alert policy with customer and technical teams. All proposed UI decisions can change following review; no PRD scope expansion.

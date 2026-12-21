@@ -10,7 +10,7 @@ See [canonical decision log](../../DECISIONS.md).
 | PD-004 | Separate active, waiting and elapsed time | Required |
 | PD-005 | **No synthetic operational data generation; existing discovery/customer data only** | Mandatory; supersedes prior permission for generated scenarios |
 | PD-006 | Five MVP capabilities and mandatory security/human oversight | Approved in simulation by PM and VP |
-| PD-007 | Publish PRD v1.0 draft; formal approval pending | Draft only |
+| PD-007 | Approve PRD v1.0 as conditional solution-design and technical-discovery baseline | Approved by Awunti Elan on 2026-12-21; no implementation authorisation |
 | PD-008 | Architecture, investment, numeric targets, delivery | Open |
 
 Preserve original data; do not infer missing facts or approvals.

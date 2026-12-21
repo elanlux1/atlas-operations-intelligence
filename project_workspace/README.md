@@ -1,6 +1,6 @@
 # Project workspace
 
-Fictional enterprise AI product simulation. Canonical current document is [PRD v1.0 draft](../docs/prd/PRD.md). MVP scope approved in simulation, PRD formal approval still pending. Original discovery files and derived results are simulation-only, never production evidence. Strict approved policy: use existing or customer-supplied data, never manufacture missing records.
+Fictional enterprise AI product simulation. Canonical current document is [PRD v1.0 design baseline](../docs/prd/PRD.md). MVP scope approved in simulation, PRD conditionally approved for design and technical discovery. Original discovery files and derived results are simulation-only, never production evidence. Strict approved policy: use existing or customer-supplied data, never manufacture missing records.
 
 | Folder | Current content or status |
 |---|---|
@@ -12,7 +12,7 @@ Fictional enterprise AI product simulation. Canonical current document is [PRD v
 | 05_Internal_Atlas_Operations | Separate internal discovery |
 | 06_Data_Dictionary_and_Schemas | Accepted Option A proposed Northstar data model |
 | 07_KPI_and_Analytics | KPI definitions and provisional targets |
-| 08_Product_Design_and_Workflows | Personas and current/future journeys |
+| 08_Product_Design_and_Workflows | Personas, proposed flows, wireframes and UX validation plan |
 | 09_Technical_and_AI_Architecture | Technical discovery pending |
 | 10_Security_and_Compliance | Review pending |
 | 11_Testing_and_Pilot | Evaluation and pilot design pending |
