@@ -1,5 +1,16 @@
 # Changelog
 
+## [UX-saved-progress-proposal] - 2026-12-22
+
+### Added
+- UX-010 recommendation for private draft/save/resume, with minimal references, evidence refresh, access/retention and non-execution safeguards.
+
+### Changed
+- Linked proposal from UX index and next-phase status.
+
+### Removed
+- Nothing. No FR/NFR or dataset change; saved progress remains an unapproved Should candidate.
+
 ## [prd-v1.3] - 2026-12-22
 
 ### Added
