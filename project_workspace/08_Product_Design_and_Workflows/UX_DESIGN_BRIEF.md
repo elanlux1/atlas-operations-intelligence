@@ -1,6 +1,6 @@
 # UX-001: Product design brief and task flows
 
-Date: 2026-12-21. Status: first design proposal for review; not validated. Simulated UX lead: Emily Rodriguez. Product owner: Awunti Elan. PRD v1.3 (CR-001, CR-002, CR-003) authorised for design/discovery only. No new operational data, no actual user interviews, no build commitment.
+Date: 2026-12-21. Status: first design proposal for review; not validated. Simulated UX lead: Emily Rodriguez. Product owner: Awunti Elan. PRD v1.4 (CR-001, CR-002, CR-003, CR-004) authorised for design/discovery only. No new operational data, no actual user interviews, no build commitment.
 
 ## Objective
 
@@ -22,6 +22,7 @@ Help operations staff establish a defensible picture of a shipment/disruption wi
 |---|---|---|---|
 | Search | Operations Coordinator, Inventory Planner, Customer Service Agent | Find authorised shipment, exception, ticket, product/SKU or store/warehouse stock records by ID | FR-001–003, FR-012 |
 | Investigation workspace | Operations Coordinator, Inventory Planner | Linked episodes; TMS transport plan, carrier tracking events and WMS observations; or selected SKU/location inventory evidence; status, freshness and uncertainty | FR-003–007, FR-012 |
+| My investigations / save progress (Should) | Operations Coordinator, Inventory Planner | Save permitted minimal private draft context, resume under current access and refreshed evidence; optional notes per policy | FR-003, FR-004–007, FR-010, FR-012 |
 | Evidence detail/comparison | Operations Coordinator, Inventory Planner | Inspect records, compare comparable observations and authority rule | FR-004–007, FR-012 |
 | Optional summary panel | Operations Coordinator | Inspect cited AI synthesis or continue manually | FR-008–009, FR-012 |
 | Alerts | Inventory Planner, Operations Manager | See entitled rule-triggered risk items, including store shortage, and separately review replacement receipt notifications | FR-010–012 |
@@ -39,6 +40,8 @@ Role-to-screen mapping is a design hypothesis, not a permissions matrix. Authori
 4. Start from the discrepancy-first view (Option B); if a material issue is shown, open detailed source comparison (Option A). All evidence and Timeline remain accessible. Inspect both values, context/timestamps and applicable versioned authority rule (if one exists); no rule or invalid evidence means unresolved.
 5. If enabled, inspect optional AI summary and its references; if unavailable or unsupported, continue using evidence.
 6. Make a human decision using approved customer policy. Any operational action, ticket closure or contact occurs in the user's existing system, not Atlas.
+
+If interrupted and CR-004 enabled, explicitly save a private draft (minimal linked references, selected view, unresolved checks, optional user notes only if permitted). Resume from My investigations after access checks and refresh; saved metadata not current evidence. No source writes or assignment.
 
 Alternate paths: no permitted match (generic response); several episode links; missing link; source outage; unknown timestamp; unapproved authority rule; optional summary timeout or revoked reference access.
 
@@ -62,4 +65,4 @@ Alternate paths: no permitted match (generic response); several episode links; m
 
 ## Decisions for review
 
-CR-001 search amendment approved by PM on 2026-12-22. The PM also requested explicit TMS and carrier tracking details in Screen 2; this layout correction is included under existing FR-001/003–007 and does not change the PRD scope. Awunti Elan approved the revised Screen 2 design direction and selected Option B discrepancy-first for Screen 3, keeping detailed source comparison as a drill-down. Saved investigation progress is not approved. CR-002 approved: explicit rule-based store shortage and separate stock replacement receipt notifications. Screen 4 CR-002 amendments approved (layout review pending); Screen 5 design direction approved by PM. Screen 6 read-only source health, access/audit and authority-rule context approved by PM. Public competitor benchmark completed; revised UX-009 Option B approved by PM as CR-003. Customer rules, source evidence and technical validation pending. Overall design sign-off and detailed visual design still need review. Need representative users to validate task vocabulary, episode selection, severity/confidence understanding, evidence detail and actual work environment. Confirm source/identity/alert policy with customer and technical teams. All proposed UI decisions can change following review; no additional scope beyond PRD v1.3 approved.
+CR-001 search amendment approved by PM on 2026-12-22. The PM also requested explicit TMS and carrier tracking details in Screen 2; this layout correction is included under existing FR-001/003–007 and does not change the PRD scope. Awunti Elan approved the revised Screen 2 design direction and selected Option B discrepancy-first for Screen 3, keeping detailed source comparison as a drill-down. Saved investigation progress approved as CR-004 (FR-003 Should) in PRD v1.4; no shared workflow or source writes. CR-002 approved: explicit rule-based store shortage and separate stock replacement receipt notifications. Screen 4 CR-002 amendments approved (layout review pending); Screen 5 design direction approved by PM. Screen 6 read-only source health, access/audit and authority-rule context approved by PM. Public competitor benchmark completed; revised UX-009 Option B approved by PM as CR-003. Customer rules, source evidence and technical validation pending. Overall design sign-off and detailed visual design still need review. Need representative users to validate task vocabulary, episode selection, severity/confidence understanding, evidence detail and actual work environment. Confirm source/identity/alert policy with customer and technical teams. All proposed UI decisions can change following review; no additional scope beyond PRD v1.4 approved.

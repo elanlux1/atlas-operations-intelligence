@@ -8,7 +8,7 @@ Help an investigator understand exactly which information differs, whether it is
 
 ## Approved design direction
 
-Option B is the default investigation view: surface information requiring attention first (conflicts, missing/stale evidence, unresolved authority), then open the source-level evidence comparison (Option A) on demand. Provide All evidence, Timeline and linked-record navigation so users can inspect any authorised information without relying on issue detection alone. If evaluation is unavailable or incomplete, show Not evaluated/insufficient evidence, not zero issues or verified consistency. The intended reduced cognitive workload is a hypothesis, not a measured benefit. Saved investigation progress was suggested separately but remains unapproved; do not introduce persistent investigation state, workflow writes or any new requirement without change control.
+Option B is the default investigation view: surface information requiring attention first (conflicts, missing/stale evidence, unresolved authority), then open the source-level evidence comparison (Option A) on demand. Provide All evidence, Timeline and linked-record navigation so users can inspect any authorised information without relying on issue detection alone. If evaluation is unavailable or incomplete, show Not evaluated/insufficient evidence, not zero issues or verified consistency. The intended reduced cognitive workload is a hypothesis, not a measured benefit. Saved investigation progress was subsequently approved separately as CR-004 (FR-003 Should, PRD v1.4); minimal private Atlas-owned draft context and fresh evidence on resume only. No source-system workflow writes or shared case management.
 
 ## Detailed evidence view (Option A)
 

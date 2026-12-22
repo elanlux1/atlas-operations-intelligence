@@ -55,7 +55,7 @@ Atlas is a read-only evidence-based investigation layer for logistics and retail
 2. In vendor demos, request side-by-side conflicting TMS/WMS/carrier observations, customer-defined field-specific authority and version traceability, missing/stale conditions, and verified partial/complete store transfers from warehouse and another store. Check whether their equivalent workflow exists, what SKUs/location metadata is available and what subscription is required.
 3. Test whether the optional AI summary can expose authorised evidence for every material claim and withhold unsupported conclusions. Do not equate public AI marketing with tested grounding.
 4. Ask engineering about data contracts and availability, identity, security, cost/effort, and feasibility of a read-only integration before estimating delivery.
-5. Seek PM review before any new UX or PRD scope. Historical benchmark compared PRD v1.2; PM subsequently approved CR-003 in PRD v1.3 on 2026-12-22 (contextual comparison and evidence-backed transferable quantity/source recommendation). Other roadmap candidates are not approved. No implementation, deployment or local VS Code access authorised.
+5. Seek PM review before any new UX or PRD scope. Historical benchmark compared PRD v1.2; PM subsequently approved CR-003 in PRD v1.3 on 2026-12-22 (contextual comparison and evidence-backed transferable quantity/source recommendation). PM also approved CR-004 (private saved investigation progress, Should) in PRD v1.4 on 2026-12-22; saved search/filter and other roadmap candidates remain unapproved. No implementation, deployment or local VS Code access authorised.
 
 ## Source register (official sites, accessed 2026-12-22)
 

@@ -1,6 +1,6 @@
-# UX-010: Saved investigation progress (proposal)
+# UX-010: Saved investigation progress (Option B approved)
 
-Date: 2026-12-22. Emily Rodriguez (simulated UX lead). Current baseline PRD v1.3 / CR-003. This is a recommended design candidate for PM review, not approved scope, real records or implementation.
+Date: 2026-12-22. Emily Rodriguez (simulated UX lead). Awunti Elan approved Option B as CR-004 on 2026-12-22. PRD v1.4 Should sub-feature within FR-003; core workspace remains Must. Conditional design/discovery only; no customer test, real records or implementation.
 
 ## Problem and user story
 
@@ -13,7 +13,7 @@ As an Operations Coordinator or Inventory Planner, I want to save the context of
 | Option | Proposed behaviour | Trade-off |
 |---|---|---|
 | A: Recent/bookmarked investigations | Save a permitted record or alert reference and selected context; resume by reopening it with fresh evidence and current authorisation. | Smaller effort and privacy footprint, but limited information about unfinished checks. |
-| B: Private saved investigation draft (recommended, Should candidate) | Explicit Save progress in workspace; save linked authorised IDs, selected section, evidence references, checklist of unresolved checks, and optional user-entered notes only if customer policy permits. Show permitted private drafts in My investigations. Explicit Resume refreshes evidence and distinguishes prior draft metadata from current facts. | More useful for interrupted work, requires Atlas-owned state, retention, access and concurrency design. Customer/technical/security validation required; no partner assignment, official status changes or shared handoff. |
+| B: Private saved investigation draft (PM-approved, Should) | Explicit Save progress in workspace; save linked authorised IDs, selected section, evidence references, checklist of unresolved checks, and optional user-entered notes only if customer policy permits. Show permitted private drafts in My investigations. Explicit Resume refreshes evidence and distinguishes prior draft metadata from current facts. | More useful for interrupted work, requires Atlas-owned state, retention, access and concurrency design. Customer/technical/security validation required; no partner assignment, official status changes or shared handoff. |
 
 ## Proposed behaviour and fields
 
@@ -33,4 +33,4 @@ As an Operations Coordinator or Inventory Planner, I want to save the context of
 
 ## Validation and scope
 
-FR-003 extension considered as Should candidate, supporting FR-004–007, FR-010, FR-012; NFR-007/008, 012/013, 015, 017/018, 023, 024, 030. No requirement added until PM approves explicit scope change. Engineering to estimate storage, identity, draft model, freshness, concurrency, recovery, security and retention. UX test interrupted-task resumption and repeat active lookup minutes using existing admissible records/customer-supplied tasks; no fabricated inputs or test results. Customer approval of permitted note content, retention/deletion/access and draft privacy needed. Option A is a lower-risk alternative if B's dependencies cannot be met. No implementation/IDE access approval.
+FR-003 extension approved as Should sub-feature, supporting FR-004–007, FR-010, FR-012; NFR-007/008, 012/013, 015, 017/018, 023, 024, 030. CR-004 explicitly approved by PM and reflected in PRD v1.4; no new FR ID. Engineering to estimate storage, identity, draft model, freshness, concurrency, recovery, security and retention. UX test interrupted-task resumption and repeat active lookup minutes using existing admissible records/customer-supplied tasks; no fabricated inputs or test results. Customer approval of permitted note content, retention/deletion/access and draft privacy needed. Option A is a lower-risk alternative if B's dependencies cannot be met. No implementation/IDE access approval.

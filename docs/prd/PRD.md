@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.3 (design baseline; inventory search, shortage and receipt notifications, alternative stock comparison and transfer recommendations) |
-| Date | 2026-12-18 (draft); 2026-12-21 (conditional design approval); 2026-12-22 (CR-001, CR-002 and CR-003 approved by PM) |
+| Version | 1.4 (conditional design baseline; CR-001–004 including private saved investigation progress) |
+| Date | 2026-12-18 (draft); 2026-12-21 (conditional design approval); 2026-12-22 (CR-001, CR-002, CR-003 and CR-004 approved by PM) |
 | Owner | Awunti Elan, AI Product Manager (simulation) |
 | Product authority | Sarah Mitchell, VP Product (simulation) |
 | Sponsor | Daniel Brooks, COO (simulation) |
@@ -14,7 +14,7 @@ Atlas, Northstar, Meridian and all named stakeholders are fictional portfolio-si
 
 ## 1. Problem and product objective
 
-Logistics teams spend active work time searching for and reconciling shipment, warehouse, carrier and inventory evidence. Delayed, missing or contradictory updates can also postpone intervention and generate rework. Atlas will be a read-only operational intelligence layer over authorised customer systems, helping people find, trust, understand and act on evidence while protecting their data. It is not a replacement for the TMS, WMS, carrier portal, ticket system or inventory system.
+Logistics teams spend active work time searching for and reconciling shipment, warehouse, carrier and inventory evidence. Delayed, missing or contradictory updates can also postpone intervention and generate rework. Atlas will be a read-only operational intelligence layer over authorised customer systems, helping people find, trust, understand and act on evidence while protecting their data. Source integrations remain read-only; optional CR-004 saves private investigation draft metadata in Atlas-owned state only. It is not a replacement for the TMS, WMS, carrier portal, ticket system or inventory system.
 
 External enterprise logistics and distribution customers come first. Internal Atlas Operations is a separate secondary reuse opportunity, not automatically in scope. Initial scenario planning assumptions (16-week pilot, CAD 450,000, five engineers and two AI/ML specialists) remain unapproved. No third customer validation or willingness-to-pay commitment is established.
 
@@ -42,7 +42,7 @@ Future: detect or search → open unified workspace → inspect source, freshnes
 
 | ID | Capability | Priority |
 |---|---|---|
-| MVP-01 | Unified operational information, including inventory search and contextual stock comparison | Must |
+| MVP-01 | Unified operational information, including inventory search and contextual stock comparison; private saved investigation drafts (Should sub-feature) | Must core |
 | MVP-02 | Source and freshness visibility | Must |
 | MVP-03 | Cross-system discrepancy detection | Must |
 | MVP-04 | AI-assisted investigation summaries | Should |
@@ -82,6 +82,19 @@ Each requirement includes persona, story, business rules and measurable acceptan
 **Story:** As an Operations Coordinator, I want the relevant linked shipment, exceptions, tickets and source events together so I can understand context.
 **Rules:** One shipment may have multiple distinct exception episodes; maintain raw values and source-specific events; don't conflate episodes; retain missing relationships as unresolved; inventory evidence only where available/authorised; inventory search results may open a read-only SKU/location evidence view in the workspace, without assuming a shipment or exception link. For shortage alerts, retain context in the comparison sub-view, enable original evidence review and return to alert without modifying it (CR-003); no unsupported transfer recommendation.
 **Acceptance:** Given a shipment with multiple episodes, when opened, then each episode is distinguishable and source events are inspectable. Given missing relationship or source data, then the workspace shows the gap without inventing a link. Given an authorised SKU/location result, then the workspace displays the available inventory evidence and its provenance; absent shipment/exception links remain unknown or not applicable. Given a permitted shortage alert, the comparison view retains the alert context, displays permitted comparison and recommendation evidence, and returns without acknowledgement or closure. Given no data, then a clear empty state is shown.
+
+**CR-004: Private saved investigation progress (Should sub-feature; MVP-01).** Core FR-003 remains Must; saved drafts are independently Should and may be deferred, without blocking the core workspace. All security, privacy, audit and data integrity rules apply if enabled.
+
+**Story:** As an Operations Coordinator or Inventory Planner, I want to explicitly save and resume an interrupted investigation, so I can continue verification without repeating earlier searches or mistaking older observations for current facts.
+
+**Rules:** Atlas-owned private draft state only, not a source-system edit. With customer-approved policy, store minimal permitted linked record/episode/alert references, owner/tenant, selected workspace view, unresolved check state, last saved time/version and optionally permitted user-entered notes explicitly labelled unverified. No copied source payloads or credentials; do not generate notes, cases, timestamps representing operational events, or missing evidence; user notes are not verified facts or automatically used as AI evidence. Privately list appropriately authorised drafts in My investigations. Require owner/tenant/location authorisation at save/list/resume/delete and each evidence access; protect notes and references including revoked or expired access, hidden counts and caches. Re-authorise and refresh source evidence on resume, separately label saved draft metadata vs current evidence, disclose changed/missing/stale observations and re-evaluate or suppress affected FR-010 shortage/transfer recommendations using current approved rules. No unsupported cached recommendation. Explicit save, truthful success/failure/unsaved state, concurrency/version conflict handling without silent overwrite, policy-governed deletion/retention, encrypted state and appropriate audit/restore. Customer note/privacy/retention policy, storage, identity, concurrency and feasibility pending. No sharing, handover/assignment, official ticket state, acknowledgement, closure, automated communication, stock reservation/transfer or source write.
+
+**CR-004 acceptance criteria (when enabled):**
+- Given an authorised existing workspace and approved draft policy, when Save progress is used, then minimal permitted private draft context, version and recorded save time are stored to Atlas-owned state and shown with truthful save status; no customer source system changes.
+- Given a valid accessible saved draft, when resumed, re-check current access, retrieve latest permitted evidence, distinguish saved metadata from current facts, identify new/stale/unavailable data and re-evaluate or withhold affected recommendations; user sees unresolved personal checks rather than an inferred official case status.
+- Given another owner/tenant or revoked access/expired/deleted draft, do not return restricted draft, notes, reference content or existence; reject unauthorised actions across API/cache.
+- Given failure/interrupted save or concurrent version conflict, disclose actual status without false success or silent overwrite; policy-permitted delete/retention and audit events work without sensitive payload leakage.
+- Given customer-authorised notes, display user provenance/unverified label and do not treat them as verified operational evidence or automatically ingest into AI. Given disabled or deferred saved-progress feature, the core investigation workspace remains usable.
 
 ### FR-004: Source and freshness visibility (Must; MVP-02)
 **Story:** As an investigator, I want origin, timestamps and freshness displayed for each material fact so I can judge reliability.
@@ -157,8 +170,8 @@ Recommend an eligible source and quantity only when the destination shortage est
 
 ### FR-012: Role-based access and tenant isolation (Must; all MVP)
 **Story:** As a System Administrator, I want users to access only permitted customer information so that tenant data is protected.
-**Rules:** Default deny; tenant and role enforced server-side for search, APIs, connectors, alerts, summaries, comparison/recommendation views, source references, logs and caches; least privilege; revoke access promptly; auditable access and configuration changes; no cross-tenant retrieval or disclosure.
-**Acceptance:** Given two tenants with overlapping IDs, when user A requests tenant B's data via any path, then no record or existence information is disclosed. Given revoked permissions, then subsequent requests are denied, including AI and cached retrieval. Given an authorised action, then the relevant audit event is recorded without sensitive payload leakage.
+**Rules:** Default deny; tenant and role enforced server-side for search, APIs, connectors, alerts, summaries, comparison/recommendation views, private drafts/notes when enabled, source references, logs and caches; least privilege; revoke access promptly; auditable access and configuration changes; no cross-tenant retrieval or disclosure.
+**Acceptance:** Given two tenants with overlapping IDs, when user A requests tenant B's data via any path, then no record or existence information is disclosed. Given revoked permissions, then subsequent requests are denied, including AI and cached retrieval. Given an authorised action, then the relevant audit event is recorded without sensitive payload leakage. If CR-004 enabled, private drafts have owner-level as well as tenant/role/location authorisation and revocation enforcement.
 
 ## 6. Non-functional requirements (PRD-006)
 
@@ -199,7 +212,7 @@ All numeric targets are proposed design/pilot targets, not approved SLAs. Valida
 
 ## 7. Success measurement (PRD-007)
 
-See [KPI framework](../../project_workspace/07_KPI_and_Analytics/KPI_DEFINITIONS_AND_BASELINE.md). Northstar lookup 18.9 and reconciliation 31.9 minutes per applicable ticket are preliminary, distinct denominators, not additive. Proposed 50% reduction hypotheses: 9.45 and 15.95 min, respectively. Reopening reference 11.4% in simulation; no approved reduction commitment. Intervention lead time baseline unknown; +25% proposed hypothesis only after definition/baseline. In Meridian no complete denominator exists to validate proactive investigation rate. Measure active time, waiting and elapsed separately. CR-003 measurement hypotheses: compare alternative-source lookup active time, manual store-manager verification/call count per eligible shortage investigation, recommendation eligibility/coverage and correct donor-stock protection against customer-verified evidence. Define denominators, timestamps, baseline and investigation outcome before evaluation; no numerical improvement commitment or validated baseline. Any monetary benefit requires actual attributable customer/Finance evidence. AI gates assess an evaluated set only and do not guarantee production accuracy.
+See [KPI framework](../../project_workspace/07_KPI_and_Analytics/KPI_DEFINITIONS_AND_BASELINE.md). Northstar lookup 18.9 and reconciliation 31.9 minutes per applicable ticket are preliminary, distinct denominators, not additive. Proposed 50% reduction hypotheses: 9.45 and 15.95 min, respectively. Reopening reference 11.4% in simulation; no approved reduction commitment. Intervention lead time baseline unknown; +25% proposed hypothesis only after definition/baseline. In Meridian no complete denominator exists to validate proactive investigation rate. Measure active time, waiting and elapsed separately. CR-003 measurement hypotheses: compare alternative-source lookup active time, manual store-manager verification/call count per eligible shortage investigation, recommendation eligibility/coverage and correct donor-stock protection against customer-verified evidence. Define denominators, timestamps, baseline and investigation outcome before evaluation; no numerical improvement commitment or validated baseline. CR-004 Should measurement: compare repeat active lookup minutes and successful resume of eligible interrupted investigations using current authorised evidence; distinguish elapsed waiting; baseline unknown and no target committed. Any monetary benefit requires actual attributable customer/Finance evidence. AI gates assess an evaluated set only and do not guarantee production accuracy.
 
 ## 8. Dependencies, risk and rollout (PRD-008)
 
@@ -208,6 +221,7 @@ See [KPI framework](../../project_workspace/07_KPI_and_Analytics/KPI_DEFINITIONS
 | Source contracts, integration access, semantics and latency | James Carter / customer system owners | Authorised source inventory, field mapping and feasible connector plan |
 | Field authority, freshness, risk severity and routing rules | Thomas / Rachel / customer operators | Approved policy and adjudication workflow |
 | Transferability, donor protection, eligibility and recommendation policy (CR-003) | Customer inventory/transport owners / James Carter | Approved stock and obligation semantics, time/units, eligibility, capacity, prioritisation/quantity and arrival constraints; fresh authorised evidence and feasibility; no assumptions or fabricated inputs |
+| Private draft persistence, refresh, ownership, retention and concurrency (CR-004 Should) | James Carter / David Wilson / customer data owners | Customer-approved note/content, privacy/retention policy; access tests, conflict/save recovery, re-authorisation and refresh; estimate before delivery commitment |
 | UX validation | Emily Rodriguez / representative operators | Tested core tasks, journeys and accessible prototypes |
 | AI quality, retrieval and cost | Priya Sharma | Evaluate deterministic alternative and AI grounding/security gates; no model architecture selection yet |
 | Privacy, identity and isolation | David Wilson | Threat model, security review, retention and pilot authorisation |
@@ -223,5 +237,6 @@ Pilot prerequisites: PM/VP design-baseline review (completed in simulation), dat
 - 2026-12-22: Awunti Elan approved change CR-001 (D-14) extending FR-002 to explicitly include read-only product/SKU and store/warehouse inventory search. FR-001 and FR-003 have limited consequential clarifications; the five MVP capabilities and 12 FR / 30 NFR totals remain unchanged. See [CR-001](../../project_workspace/13_Change_and_Decision_Records/CR-001_Inventory_Search.md). VP/technical/customer review is not inferred.
 - 2026-12-22: Awunti Elan approved CR-002 (D-18): FR-010 deterministic store/SKU stock-shortage estimation and FR-011 evidence-backed successful replacement receipt notifications from warehouse or alternative store. These are additions within MVP-05; no predictive model, source writes or autonomous action. See [CR-002](../../project_workspace/13_Change_and_Decision_Records/CR-002_Store_Shortage_and_Replacement_Notifications.md). No customer/VP/engineering sign-off inferred.
 - 2026-12-22: Awunti Elan approved CR-003 (D-21), revised UX-009 Option B: contextual alternative stock comparison, as-of transferable quantities and evidence-backed deterministic source/quantity recommendations (FR-002/003/010; supporting FR-001/004–007/012). Human execution only; no automation, reservation or guaranteed availability. Exact policy, data access, customer/VP/engineering/security validation pending. See [CR-003](../../project_workspace/13_Change_and_Decision_Records/CR-003_Alternative_Stock_Transfer_Recommendations.md). Five MVP capabilities, 12 FRs and 30 NFRs retained; conditional design/discovery only.
+- 2026-12-22: Awunti Elan approved CR-004 (D-22), UX-010 Option B private saved investigation progress as a Should sub-feature of FR-003; core workspace remains Must. Atlas-owned minimal private state only; no source writes, shared case management or automated action. Customer/privacy/security/engineering validation and implementation priority/feasibility pending. See [CR-004](../../project_workspace/13_Change_and_Decision_Records/CR-004_Saved_Investigation_Progress.md). Five MVP capabilities, 12 FRs and 30 NFRs retained; conditional design/discovery only.
 - Delivery, budget, architecture and numerical targets remain unapproved.
 - Scope changes require explicit decision and traceability. Keep original data immutable and use only already available discovery/customer-supplied operational data. Missing facts remain unknown and are requested from the customer.

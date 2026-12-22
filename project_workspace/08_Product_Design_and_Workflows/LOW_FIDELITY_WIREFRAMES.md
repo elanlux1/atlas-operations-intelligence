@@ -1,6 +1,6 @@
 # UX-002: Low-fidelity wireframes
 
-Status: design directions and proposals, updated 2026-12-22 for PM-approved CR-001, CR-002, CR-003 and Screen 5/6 direction. These are schematic text wireframes, not implemented screens. Labels represent UI fields only, not invented operational values, records or alerts. Empty/no-record state is shown when source data is not supplied. No generated operational data, no assumption of customer system access.
+Status: design directions and proposals, updated 2026-12-22 for PM-approved CR-001–004 and Screen 5/6 direction. These are schematic text wireframes, not implemented screens. Labels represent UI fields only, not invented operational values, records or alerts. Empty/no-record state is shown when source data is not supplied. No generated operational data, no assumption of customer system access.
 
 ## Screen 1: Search
 
@@ -57,9 +57,27 @@ FR-001–003, FR-012. Search does not expose an unauthorised record's existence.
 ```
 FR-001–009, FR-012. PM correction: explicitly display TMS plan and carrier portal/feed tracking evidence, not just source availability. Show original references, timestamps and freshness where supplied; planned and reported times remain separate; no inferred movement or fabricated tracking. Timestamp semantics explicitly labelled. Missing links remain missing; SKU/location result may have no shipment or exception link. Display only source-defined stock quantities/units; do not treat on-hand, available and reserved as equivalent. Unavailable sources display last-known evidence if authorised and clearly stale. Summary is Should, can be hidden when disabled. User continues without AI.
 
+### Screen 2 sub-view: My investigations / Save progress (CR-004 Should)
+
+```text
++------------------------------------------------------------------+
+| < Back to workspace          Save progress (private draft)        |
+| Linked record/episode/alert [authorised reference]                |
+| Selected view and unresolved checks [when supplied]               |
+| Optional user notes [only if policy permits; unverified]          |
+| [Save progress]  [Actual save/unsaved/failure state]              |
++------------------------------------------------------------------+
+| My investigations                                                |
+| [Authorised own drafts] | Last saved | [Resume] [Delete if allowed]|
+| Resume: re-authorise and refresh evidence; show changed/gaps      |
++------------------------------------------------------------------+
+```
+
+No source writes, shared assignment or case creation; draft state distinct from official status. Revalidate permission on list/resume/delete and revoke access; stale recommendations invalidated. Core workspace usable without saved drafts. [UX-010](SAVED_INVESTIGATION_PROGRESS_PROPOSAL.md).
+
 ## Screen 3: Discrepancy-first with detailed evidence comparison (Option B approved)
 
-Default: information requiring attention (conflicts, missing/stale data, unresolved authority). Select an available issue to open the full source comparison below; All evidence and Timeline remain accessible. No evaluated source inputs means Not evaluated, not a confirmed issue-free state. Saved investigation progress is not approved.
+Default: information requiring attention (conflicts, missing/stale data, unresolved authority). Select an available issue to open the full source comparison below; All evidence and Timeline remain accessible. No evaluated source inputs means Not evaluated, not a confirmed issue-free state. Private saved investigation progress is approved as FR-003 Should sub-feature (CR-004), with customer/security policy and feasibility pending.
 
 
 ```text

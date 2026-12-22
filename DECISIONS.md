@@ -27,4 +27,6 @@
 
 | D-21 | CR-003: revised UX-009 alternative stock comparison, as-of transferable quantity and evidence-backed source/quantity recommendation | PM approved 2026-12-22 | Awunti Elan; FR-002/003/010, read-only deterministic decision support; no stock writes; rule/data/technical validation pending |
 
+| D-22 | CR-004: UX-010 Option B private saved investigation progress as FR-003 Should sub-feature | PM approved 2026-12-22 | Awunti Elan; core workspace Must, minimal Atlas-owned private draft, customer privacy/technical/security validation pending; no source writes |
+
 Historical v0.1 decisions remain in Git history. Detailed analytical rules: [DR-001, DR-002, DR-003](project_workspace/13_Change_and_Decision_Records/).

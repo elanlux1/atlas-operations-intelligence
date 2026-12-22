@@ -28,7 +28,7 @@ Risk alerts include a deterministic estimated store/SKU shortage based on actual
 
 Stock replacement updates are a separate positive notification view, not a risk queue. Display source warehouse or alternative store, destination store, SKU, requested/received quantity and units, actual receipt timestamp, status (confirmed complete, partial or unconfirmed) and source evidence. Confirm complete only with matching destination receipt and quantity under an approved rule. No complete delivery claim from carrier status alone; no automatic closure or stock adjustment. Link to Screen 5 receipt details.
 
-In-app alerts and receipt notifications mandatory; email is Should, subject to privacy review and later decision. Acknowledgement, assignment, escalation, notification routing and saved investigation progress are not silently committed; remain customer policy/requirements decisions. Atlas is read-only to source systems. No automated replenishment, redirection or cancellation.
+In-app alerts and receipt notifications mandatory; email is Should, subject to privacy review and later decision. Acknowledgement, assignment, escalation and notification routing remain customer policy/requirements decisions. Private saved investigation progress was separately approved as CR-004 (Should) in PRD v1.4; it does not acknowledge, assign or close alerts. Atlas is read-only to source systems. No automated replenishment, redirection or cancellation.
 
 ## Review criteria
 

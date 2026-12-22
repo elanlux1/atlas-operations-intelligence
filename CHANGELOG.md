@@ -1,5 +1,16 @@
 # Changelog
 
+## [prd-v1.4] - 2026-12-22
+
+### Added
+- CR-004 (D-22), private explicit saved investigation progress and resume as Should sub-feature of FR-003; frozen PRD v1.4 and consolidated UX design review.
+
+### Changed
+- Aligned UX flow, draft-related access/retention/refresh safeguards, acceptance criteria, traceability, roadmap and validation plans. Core workspace remains Must; source systems remain read-only.
+
+### Removed
+- Nothing. No datasets, prior frozen snapshots or FR/NFR counts changed. No shared case management, source-system updates, implementation, funding or overall UX sign-off inferred.
+
 ## [UX-saved-progress-proposal] - 2026-12-22
 
 ### Added

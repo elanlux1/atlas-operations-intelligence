@@ -15,5 +15,6 @@ See [canonical decision log](../../DECISIONS.md).
 | PD-009 | Amend FR-002 for SKU and store/warehouse inventory search (CR-001) | Approved by Awunti Elan 2026-12-22; technical feasibility and data access pending | 
 | PD-010 | Amend FR-010 and FR-011 for store shortage estimate and stock replacement receipt notifications (CR-002) | Approved by Awunti Elan; customer rule, source and technical validation pending |
 | PD-011 | CR-003 contextual alternative stock comparison and as-of transferable quantity/recommendation (FR-002/003/010) | Approved by Awunti Elan 2026-12-22 for design/discovery; rule and feasibility validation pending |
+| PD-012 | CR-004 private saved investigation progress (FR-003 Should) | Approved by Awunti Elan 2026-12-22 for design/discovery; privacy, security and feasibility pending |
 
 Preserve original data; do not infer missing facts or approvals.
