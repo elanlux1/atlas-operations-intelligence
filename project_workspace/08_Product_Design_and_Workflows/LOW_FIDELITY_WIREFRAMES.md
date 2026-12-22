@@ -32,7 +32,8 @@ FR-001–003, FR-012. Search does not expose an unauthorised record's existence.
 | < Back to search         Investigation                           |
 | Record ID / SKU and location     Episode [select if applicable]  |
 | Source availability [individual source status]                   |
-| Overview | Shipment tracking | Inventory | Evidence | Links      |
+| Discrepancies (default) | All evidence | Timeline | Tracking     |
+| Inventory (where applicable) | Linked records                   |
 +--------------------------------------------+---------------------+
 | EVIDENCE                                   | INVESTIGATION       |
 | Source | Value | Event time | Freshness    | SUMMARY (optional)  |
@@ -56,7 +57,10 @@ FR-001–003, FR-012. Search does not expose an unauthorised record's existence.
 ```
 FR-001–009, FR-012. PM correction: explicitly display TMS plan and carrier portal/feed tracking evidence, not just source availability. Show original references, timestamps and freshness where supplied; planned and reported times remain separate; no inferred movement or fabricated tracking. Timestamp semantics explicitly labelled. Missing links remain missing; SKU/location result may have no shipment or exception link. Display only source-defined stock quantities/units; do not treat on-hand, available and reserved as equivalent. Unavailable sources display last-known evidence if authorised and clearly stale. Summary is Should, can be hidden when disabled. User continues without AI.
 
-## Screen 3: Evidence detail and comparison
+## Screen 3: Discrepancy-first with detailed evidence comparison (Option B approved)
+
+Default: information requiring attention (conflicts, missing/stale data, unresolved authority). Select an available issue to open the full source comparison below; All evidence and Timeline remain accessible. No evaluated source inputs means Not evaluated, not a confirmed issue-free state. Saved investigation progress is not approved.
+
 
 ```text
 +------------------------------------------------------------------+

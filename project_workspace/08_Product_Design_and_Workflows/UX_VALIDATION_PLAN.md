@@ -12,7 +12,7 @@ Review the low-fidelity flows with Operations Coordinators and Inventory Planner
 | Locate stock by SKU or store/warehouse ID | Inventory Planner | Selects authorised SKU/location stock records; distinguishes units, measure, provenance, freshness and unknown without inferring quantities | FR-002–005, FR-012 |
 | Inspect shipment tracking | Coordinator / Customer Service Agent | Locates TMS plan and carrier-reported reference/status/location/last event/ETA where supplied, distinguishes planned vs reported timestamps, identifies missing/stale evidence, verifies source | FR-001, FR-003–007, FR-012 |
 | Interpret missing/stale/unavailable data | Coordinator / Planner | Explains what is known, unknown and how to verify | FR-004–005 |
-| Investigate cross-source conflict | Coordinator | Locates original values, timestamps and authority rule or explains unresolved state | FR-006–007 |
+| Investigate cross-source conflict | Coordinator / Planner | Finds information needing attention from Option B, opens full evidence, locates original values, timestamps and authority rule or explains unresolved state; can inspect all evidence when no issues are evaluated | FR-006–007 |
 | Verify optional AI summary | Coordinator | Checks material factual claims against accessible source refs; continues without AI if unavailable | FR-008–009 |
 | Investigate rule-based risk alert | Planner / Manager | Explains rule trigger, severity and confidence separately, opens evidence | FR-010–011 |
 | Inspect permitted data safely | Administrator / all | No unauthorised data or existence disclosed; permissions validated by technical/security tests | FR-012 |
@@ -20,7 +20,7 @@ Review the low-fidelity flows with Operations Coordinators and Inventory Planner
 ## Proposed measurement and exit criteria
 
 - Record completed without help / eligible attempted core tasks; PRD proposes 90% core-task completion without help, not an approved performance result or statistically established threshold. Define user/task denominator and target feasibility before measurement.
-- Capture active task time, failure points, evidence interpretation accuracy and need for help. Do not claim lookup/reconciliation savings without comparable measurement.
+- Compare discrepancy-first and source-first task flow during user validation; assess active time, missed issues, evidence interpretation accuracy, and need for help. Capture failure points and accessibility issues. Do not claim lookup/reconciliation savings without comparable measurement.
 - Evaluate keyboard focus, contrast, semantics, zoom/reflow and screen reader access against the proposed WCAG 2.2 AA target; technical accessibility review later.
 - User tests alone cannot prove access control, AI grounding, alert correctness or source integration. Route those to engineering/AI/security evaluation.
 - Exit to detailed design: PM and simulated UX lead review task flow, screen structure, labels and scope; representative users validate or identify necessary changes; customer/engineering/security confirm unresolved dependencies or record explicit open gates. Obtain explicit PM approval of the design direction before committing delivery.

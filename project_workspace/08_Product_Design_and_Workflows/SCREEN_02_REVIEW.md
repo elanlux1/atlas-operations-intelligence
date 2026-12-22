@@ -6,7 +6,7 @@ Status: Awunti Elan approved the revised Screen 2 design direction, including th
 
 Header: authorised record type and ID; shipment/exception/ticket or SKU/location context. Episode selector only where meaningful; no assumed link to an exception.
 
-Evidence navigation: Overview / Shipment tracking / Inventory (where applicable) / Evidence / Linked records. Inventory result shows SKU, location, stock measure, units and timestamps where available. Shipment results show linked shipment, distinct exception episodes, ticket references and source evidence where available. User can inspect original source record and see event and ingestion times; no combined authoritative status unless customer-approved field rule supports it.
+Evidence navigation: Discrepancies (default) / All evidence / Timeline / Shipment tracking / Inventory (where applicable) / Linked records. Option B selected by PM during Screen 3 review; underlying source-first comparison remains inspectable. Inventory result shows SKU, location, stock measure, units and timestamps where available. Shipment results show linked shipment, distinct exception episodes, ticket references and source evidence where available. User can inspect original source record and see event and ingestion times; no combined authoritative status unless customer-approved field rule supports it.
 
 ## Shipment tracking (explicit design correction requested by PM)
 
@@ -21,7 +21,7 @@ TMS and carrier portal were named as information sources in the earlier design, 
 
 TMS planned ETA and carrier-reported ETA stay separate; compare equivalent field semantics/time contexts only. Display approved field authority if applicable, never treat a stale last location as current. An authorised source-record link may be displayed only if actually supplied and permission-checked; no assumed carrier portal URL or independent web scraping. Exact field availability, connector access, time zones, event semantics and link permissions must be validated with customers and engineering. All labels above are design fields, not fabricated facts. No live tracking connection exists.
 
-Primary evidence area: source values, individual source availability and freshness, missing/unknown/discrepancy indicators, link quality. Evidence comparison opens screen 3, preserving both original observations. Missing quantity never treated as zero; on-hand/available/reserved keep distinct meanings.
+Primary evidence area: information requiring attention first (conflicts, missing/stale, unresolved authority), with all source values, individual source availability and freshness, and link quality inspectable. Not evaluated is not equivalent to no issues. Evidence comparison opens screen 3, preserving both original observations. Missing quantity never treated as zero; on-hand/available/reserved keep distinct meanings.
 
 Side panel: Optional AI summary (FR-008 Should, FR-009 mandatory if enabled). Concise confirmed facts, conflicts and unknowns with inspectable references. No suggestion or claim of root cause without evidence; no unsupported conclusion. If unavailable, the evidence workspace continues.
 

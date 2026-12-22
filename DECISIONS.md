@@ -17,6 +17,7 @@
 | D-13 | PRD v1.0 conditional design baseline | Approved 2026-12-21 | Awunti Elan; UX and technical discovery only, following simulated VP review. No delivery or funding approval | 
 | D-14 | CR-001: Explicit SKU and location-based inventory/stock search in FR-002 | Approved 2026-12-22 | Awunti Elan; read-only, authorised sources only, design and discovery boundary retained | 
 | D-15 | Local VS Code preferred for implementation; obtain explicit permission before access or build | Instruction recorded; access/implementation not approved | Awunti Elan; continue design and technical planning first | 
-| D-16 | Screen 2 investigation workspace revised layout, including explicit TMS/carrier tracking | PM design direction approved | Awunti Elan; existing PRD scope, user/technical validation still pending |
+| D-16 | Screen 2 investigation workspace revised layout, including explicit TMS/carrier tracking | PM design direction approved | Awunti Elan; existing PRD scope, user/technical validation still pending | 
+| D-17 | Option B: discrepancy-first workspace with source-first detailed evidence view | PM design direction approved | Awunti Elan; no additional FR or saved-progress approval; usability and technical validation pending |
 
 Historical v0.1 decisions remain in Git history. Detailed analytical rules: [DR-001, DR-002, DR-003](project_workspace/13_Change_and_Decision_Records/).

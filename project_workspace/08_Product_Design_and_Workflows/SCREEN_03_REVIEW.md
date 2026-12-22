@@ -1,12 +1,16 @@
 # UX-005: Screen 3 evidence comparison review
 
-Status: Emily Rodriguez (simulated UX lead) proposes the layout for PM review. Screen 2 revised design approved by Awunti Elan. No source records, results, metrics, rule configurations or customer evidence fabricated. User testing and technical feasibility pending. PRD v1.1, FR-004–007, FR-009 and FR-012.
+Status: Awunti Elan selected Option B (discrepancy-first) as the design direction; retain Option A as the detailed evidence view. Not user validated. Screen 2 revised design approved by Awunti Elan. No source records, results, metrics, rule configurations or customer evidence fabricated. User testing and technical feasibility pending. PRD v1.1, FR-004–007, FR-009 and FR-012.
 
 ## Goal
 
 Help an investigator understand exactly which information differs, whether it is genuinely comparable, and which observation may be relied upon under the customer's approved field-specific rule. Do not select one source universally or hide its alternatives.
 
-## Proposed layout
+## Approved design direction
+
+Option B is the default investigation view: surface information requiring attention first (conflicts, missing/stale evidence, unresolved authority), then open the source-level evidence comparison (Option A) on demand. Provide All evidence, Timeline and linked-record navigation so users can inspect any authorised information without relying on issue detection alone. If evaluation is unavailable or incomplete, show Not evaluated/insufficient evidence, not zero issues or verified consistency. The intended reduced cognitive workload is a hypothesis, not a measured benefit. Saved investigation progress was suggested separately but remains unapproved; do not introduce persistent investigation state, workflow writes or any new requirement without change control.
+
+## Detailed evidence view (Option A)
 
 Header: authorised entity (shipment/episode or SKU/location), selected field/event, and context. Provide a return to the investigation workspace. For inventory, specify source-defined quantity type, units, SKU, location and snapshot/event time before comparison.
 
@@ -30,4 +34,4 @@ Next step: human reviews the evidence and follows existing operational policy. N
 - Tenant and role access applies to every source value, rule and reference; no unauthorised existence disclosure.
 - A user can continue investigating without AI or an approved authority rule.
 
-Proposed layout and labels require PM review, then representative user validation. No real evaluation performed. Screen 4 risk alerts follows PM review.
+PM selected Option B with the detailed comparison retained. Representative user validation, exact labels, technical feasibility and customer-approved policies remain pending. No real evaluation performed. Screen 4 risk alerts proposed next.
