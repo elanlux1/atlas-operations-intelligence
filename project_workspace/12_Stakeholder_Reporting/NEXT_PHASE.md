@@ -5,7 +5,7 @@
 | Step | Proposed owner | Output / gate |
 |---|---|---|
 | 1 | PM / Sarah Mitchell | Completed: conditional PRD approval recorded |
-| 2 | Emily Rodriguez / representative user roles | In progress: proposed UX task flows, wireframes and validation plan; approved inventory-search amendment incorporated; user testing pending |
+| 2 | Emily Rodriguez / representative user roles | In progress: proposed UX task flows, wireframes and validation plan; approved inventory-search amendment incorporated; revised Screen 2 approved by PM, Screen 3 proposed for review; user testing pending |
 | 3 | James Carter / customer source owners | Integration feasibility, data contract, architecture options |
 | 4 | Priya Sharma / David Wilson | AI vs deterministic evaluation plan, grounding/permission tests and threat model |
 | 5 | PM / customer operations | Validate KPI definitions, current baselines and targets; request gaps only |

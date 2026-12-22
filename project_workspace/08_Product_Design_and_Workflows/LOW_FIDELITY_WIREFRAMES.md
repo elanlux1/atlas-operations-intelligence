@@ -23,7 +23,7 @@ Status: proposed structure, updated 2026-12-22 for PM-approved CR-001. These are
 ```
 FR-001–003, FR-012. Search does not expose an unauthorised record's existence. User may choose among authorised ambiguous matches. SKU ID and store/warehouse ID search return permitted existing stock records, with source-defined stock measure, units, source, timestamp and freshness where supplied. Missing stock is unknown, not zero. No new record creation.
 
-## Screen 2: Investigation workspace
+## Screen 2: Investigation workspace (revised direction approved by PM)
 
 ```text
 +------------------------------------------------------------------+
@@ -77,7 +77,7 @@ FR-001–009, FR-012. PM correction: explicitly display TMS plan and carrier por
 | Missing evidence [what is unknown]                               |
 +------------------------------------------------------------------+
 ```
-FR-004–007, FR-009, FR-012. A/B labels are layout placeholders, not actual source facts. Compare only equivalent facts/time context. No automatic overwrite. Retain all visible conflicting evidence, explicit uncertainty and permissions.
+FR-004–007, FR-009, FR-012. A/B labels are layout placeholders, not actual source facts. Display all relevant authorised observations (TMS/WMS/carrier portal or inventory sources). Compare only equivalent fields, event meanings, units, entity/location and time context. Distinguish consistent, conflict, not comparable and insufficient evidence; field-specific approved rule/version or unresolved. No automatic overwrite. Retain all visible conflicting evidence, explicit uncertainty and permissions. [Screen 3 review](SCREEN_03_REVIEW.md).
 
 ## Screen 4: Alert list
 

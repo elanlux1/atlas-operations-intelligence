@@ -1,6 +1,6 @@
 # UX-004: Screen 2 investigation workspace review
 
-Status: Emily Rodriguez (simulated UX lead) proposes design for PM review. Not approved or user tested. PRD v1.1 design baseline (FR-001–009, FR-012). No fabricated records, metrics or customer data. No implementation.
+Status: Awunti Elan approved the revised Screen 2 design direction, including the explicit TMS and carrier tracking details. Not user tested. PRD v1.1 design baseline (FR-001–009, FR-012). No fabricated records, metrics or customer data. No implementation.
 
 ## Proposed layout
 
@@ -37,4 +37,4 @@ Footer: user makes operational decisions using existing authorised systems and p
 
 Proposed tabs and page layout are design decisions to review. Engineering feasibility, source access, user testing and customer-confirmed rules remain open. No user test has been executed.
 
-**PM review requested:** accept layout as design direction, or identify omissions/changes. Screen 3 evidence comparison next.
+**PM decision:** Revised Screen 2 design direction approved in the simulation. No implementation approval or customer validation inferred. Screen 3 evidence comparison next.
