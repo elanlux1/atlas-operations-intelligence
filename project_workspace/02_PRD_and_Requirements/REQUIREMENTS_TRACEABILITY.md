@@ -1,4 +1,4 @@
-# Requirements traceability (PRD v1.1 design baseline)
+# Requirements traceability (PRD v1.2 design baseline)
 
 Replaces the candidate FR-01–FR-10 traceability from discovery. Detailed stories, rules and acceptance criteria are in [the canonical PRD](../../docs/prd/PRD.md). New three-digit IDs distinguish the current scope. PM approval for design/discovery on 2026-12-21; technical implementation readiness pending.
 
@@ -13,8 +13,8 @@ Replaces the candidate FR-01–FR-10 traceability from discovery. Detailed stori
 | FR-007 | 02/03 | Field-specific authoritative sources | Authority-rule review and conflict tests |
 | FR-008 | 04 | Repetitive synthesis and evidence review | AI vs deterministic workflow; quality and latency |
 | FR-009 | 04 | Unreliable status/unsupported certainty | Citation integrity and permission checks |
-| FR-010 | 05 | Late detection and limited intervention window | Rule quality, time to evaluation and alert lead time |
-| FR-011 | 05 | Need timely triage and prioritisation | Alert delivery, recipient permissions and duplicate control |
+| FR-010 | 05 | Late detection, limited intervention window and store shortage risk (CR-002) | Rule quality, explicit store/SKU inputs/horizon, unknown when insufficient evidence; time to evaluation and alert lead time |
+| FR-011 | 05 | Need timely triage and confirmation of replacement stock receipt (CR-002) | Alert delivery; verify source/destination/SKU/requested vs received quantity and receipt authority, complete vs partial/unknown, duplicate control and permissions |
 | FR-012 | All | Enterprise data confidentiality | Negative cross-tenant/access tests |
 
 All links between pain and capability are hypotheses pending pilot measurement. Review evidence, requirement acceptance, dependencies and measurable technical test before declaring ready.

@@ -12,6 +12,7 @@ See [canonical decision log](../../DECISIONS.md).
 | PD-006 | Five MVP capabilities and mandatory security/human oversight | Approved in simulation by PM and VP |
 | PD-007 | Approve PRD v1.0 as conditional solution-design and technical-discovery baseline | Approved by Awunti Elan on 2026-12-21; no implementation authorisation |
 | PD-008 | Architecture, investment, numeric targets, delivery | Open | 
-| PD-009 | Amend FR-002 for SKU and store/warehouse inventory search (CR-001) | Approved by Awunti Elan 2026-12-22; technical feasibility and data access pending |
+| PD-009 | Amend FR-002 for SKU and store/warehouse inventory search (CR-001) | Approved by Awunti Elan 2026-12-22; technical feasibility and data access pending | 
+| PD-010 | Amend FR-010 and FR-011 for store shortage estimate and stock replacement receipt notifications (CR-002) | Approved by Awunti Elan; customer rule, source and technical validation pending |
 
 Preserve original data; do not infer missing facts or approvals.

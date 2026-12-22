@@ -5,7 +5,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | Item | Status |
 |---|---|
 | Phase | Solution design and technical discovery; UX first |
-| Living PRD | v1.1 (conditional design baseline; inventory search amendment approved) |
+| Living PRD | v1.2 (conditional design baseline; inventory search and store shortage/receipt amendments approved) |
 | MVP | Approved in simulation; architecture, funding, delivery and targets not approved |
 | Data | Existing discovery files only; no fabricated operational evidence |
 | Last updated | 2026-12-22 |
@@ -15,7 +15,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | Path | Contents |
 |---|---|
 | [PRD](docs/prd/PRD.md) | 12 functional requirements, 30 provisional NFRs, stories, rules and acceptance criteria |
-| [PRD versions](docs/prd/versions/) | Historical drafts and immutable approved-design snapshots (v1.0, v1.1) |
+| [PRD versions](docs/prd/versions/) | Historical drafts and immutable approved-design snapshots (v1.0, v1.1, v1.2) |
 | [Reviews](docs/reviews/) | PRD review and approval gates |
 | [MVP scope](project_workspace/01_Product_Strategy/MVP_SCOPE.md) | Approved simulation scope and non-goals |
 | [Discovery synthesis](project_workspace/03_Customer_Discovery/DISCOVERY_SYNTHESIS.md) | Northstar, Meridian and internal evidence separated |

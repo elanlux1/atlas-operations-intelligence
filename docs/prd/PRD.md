@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.1 (design baseline; inventory search amendment) |
-| Date | 2026-12-18 (draft); 2026-12-21 (conditional design approval); 2026-12-22 (FR-002 change approved by PM) |
+| Version | 1.2 (design baseline; inventory search, store shortage and replacement notifications) |
+| Date | 2026-12-18 (draft); 2026-12-21 (conditional design approval); 2026-12-22 (CR-001 FR-002 and CR-002 FR-010/011 approved by PM) |
 | Owner | Awunti Elan, AI Product Manager (simulation) |
 | Product authority | Sarah Mitchell, VP Product (simulation) |
 | Sponsor | Daniel Brooks, COO (simulation) |
@@ -46,7 +46,7 @@ Future: detect or search → open unified workspace → inspect source, freshnes
 | MVP-02 | Source and freshness visibility | Must |
 | MVP-03 | Cross-system discrepancy detection | Must |
 | MVP-04 | AI-assisted investigation summaries | Should |
-| MVP-05 | Proactive risk alerts based on explainable rules | Must |
+| MVP-05 | Explainable proactive risk alerts, including store stock shortage estimates, and evidence-backed stock replacement receipt notifications | Must |
 | Cross-cutting | Security, tenant isolation, source traceability and human control | Must |
 
 Non-goals: predictive shortage model, automated replenishment/cancellation/redirection, autonomous operational actions, automated ticket closure or contact with customers, replacement of operational platforms, universal source-of-truth, speculative financial savings. Internal adoption and advanced analytics not automatic MVP scope.
@@ -111,15 +111,35 @@ Each requirement includes persona, story, business rules and measurable acceptan
 **Rules:** Validate citations against retrieved authorised source records and the claim; source references reveal record/source/timestamps; unsupported material facts are removed or explicitly unknown. No fake citations; do not reveal another tenant or restricted fields.
 **Acceptance:** Given a generated factual statement, then an authorised supporting source is inspectable. Given absent, invalid or contradictory support, then the claim is withheld or uncertainty clearly stated. Given access has been revoked, then reference content is not returned.
 
-### FR-010: Explainable risk detection (Must; MVP-05)
-**Story:** As an Inventory Planner, I want risk signals identified from existing timely data so I can investigate earlier.
-**Rules:** Deterministic approved rules, version and input provenance; distinguish severity (estimated impact/urgency) from confidence (quality of evidence); no predictive model or unsupported probability; missing critical data yields unknown/insufficient evidence; no intervention executed.
-**Acceptance:** Given sufficient evidence meeting an enabled rule, then risk item records triggering facts, rule version, timestamp and severity/confidence separately. Given missing or stale critical inputs, then uncertainty is displayed and no unsupported confirmed risk is asserted. Given a disabled rule or no threshold match, then no corresponding alert is produced.
+### FR-010: Explainable risk detection and estimated store shortage (Must; MVP-05)
 
-### FR-011: Alerts and notifications (Must in-app; Should email; MVP-05)
-**Story:** As an Operations Manager, I want actionable risk alerts directed to authorised users so cases can be triaged.
-**Rules:** In-app alerts mandatory; email optional after approval and privacy review; only entitled recipients; duplicate alert control per rule/episode; display evidence, timestamp, severity and confidence; acknowledgement/escalation rules TBD; no automatic source action.
-**Acceptance:** Given a valid risk item and entitled recipient, then an in-app alert is visible and links to evidence. Given repeated equivalent triggers, then duplicate alerts are grouped/suppressed under configured policy. Given unavailable email or AI, then in-app function remains available. Given unauthorised recipient, then alert content is not sent or displayed.
+**Stories:**
+- As an Inventory Planner, I want risk signals identified from existing timely data so I can investigate earlier.
+- As an Inventory Planner, I want an alert when a customer-approved deterministic rule estimates a store/SKU stock shortage using store inventory and demand information so I can assess whether to intervene.
+
+**Rules:** Use deterministic customer-approved rules, versions and input provenance. Distinguish severity (estimated impact/urgency) from confidence (quality of evidence). Store-shortage estimates use only authorised existing store/SKU inventory measures, demand/requirements for a customer-defined time horizon, and relevant supply/receipt observations where provided and approved. Exact formula, units, thresholds, horizon, treatment of committed or incoming stock and freshness criteria require customer and engineering validation; expected supply must not be represented as received stock. Preserve source values and units, identify the estimate as rule-derived, and explain inputs, rule/version, evaluation time and assumptions specified by the approved rule. Missing/stale/conflicting critical inputs yield unknown/insufficient evidence; never infer demand, stock or a risk probability, or fabricate an input. No predictive ML model and no autonomous intervention.
+
+**Acceptance criteria:**
+- Given sufficient authorised evidence meeting an enabled rule, then the risk item records triggering facts, rule version, timestamp and severity/confidence separately.
+- Given authorised timely inventory and demand information for the same store/SKU, compatible units and an approved rule/horizon, when the rule determines a shortage risk, then the in-app risk alert identifies store, SKU, rule-derived estimate, horizon, input values, source references and evaluation time; it does not assert an observed stockout without evidence.
+- Given insufficient, stale or incompatible critical inputs, then uncertainty is displayed and no unsupported shortage or confirmed risk is asserted.
+- Given a disabled rule or no threshold match, then no corresponding risk alert is produced; distinguish evaluated no-match from not evaluated.
+
+### FR-011: Alerts and operational notifications (Must in-app; Should email; MVP-05)
+
+**Stories:**
+- As an Operations Manager, I want actionable risk alerts directed to authorised users so cases can be triaged.
+- As an Inventory Planner, I want confirmation when replacement stock sent from a warehouse or alternative store has been received at its destination store, so I can verify the delivery outcome.
+
+**Rules:** In-app risk alerts and stock replacement receipt notifications are mandatory; email remains optional after approval and privacy review. Separate risk alerts from operational success notifications. For a replacement, use existing authorised and reliably linked replacement/transfer, source and destination location, product/SKU, requested quantity, actual received quantity, units and destination receipt evidence/time where supplied. A successful complete delivery notification requires affirmative destination receipt evidence and sufficient matching quantity information, under a customer-approved completion rule. Carrier transit/delivery status alone, missing quantities, ambiguous linkage or unknown receipt does not establish a successful complete stock replacement. Distinguish partial receipt, completion unknown and confirmed complete receipt; do not silently infer remaining quantity or current stock. Show proof/source reference and timestamp; do not mark a shortage resolved solely because receipt is confirmed. Only entitled recipients; duplicate alert control per rule/episode or verified replacement/receipt identity under approved policy. No automated replenishment, record edits, escalation, closure or source-system action; acknowledgement/routing requirements remain TBD.
+
+**Acceptance criteria:**
+- Given a valid risk item and entitled recipient, then an in-app alert is visible and links to evidence.
+- Given a reliably linked authorised stock replacement from a warehouse or alternative store and verified destination receipt meeting the approved completion rule, then a distinct successful replacement notification displays SKU, origin, destination, requested and received quantities/units, actual receipt timestamp and supporting source reference.
+- Given recorded partial receipt, then show partial status and verified quantity, not complete success. Given ambiguous linkage, missing quantity, receipt or other critical evidence, then show the relevant unknown/unconfirmed state without a success claim.
+- Given repeated equivalent triggers/receipt events, then duplicate notifications are grouped or suppressed under the configured policy without merging distinct transfers.
+- Given unavailable email or AI, then in-app function remains available. Given unauthorised recipient, then notification content or existence is not sent or displayed.
+- Given any notification, no source record, ticket or stock quantity is changed automatically.
 
 ### FR-012: Role-based access and tenant isolation (Must; all MVP)
 **Story:** As a System Administrator, I want users to access only permitted customer information so that tenant data is protected.
@@ -186,5 +206,6 @@ Pilot prerequisites: PM/VP design-baseline review (completed in simulation), dat
 - MVP scope approved by Awunti Elan and Sarah Mitchell in role-play; no additional scope inferred.
 - 2026-12-21: Awunti Elan explicitly approved PRD v1.0 as the conditional baseline for solution design and technical discovery, following the simulated VP review. No functional scope change. See [formal review](../reviews/prd-v1.0-review.md).
 - 2026-12-22: Awunti Elan approved change CR-001 (D-14) extending FR-002 to explicitly include read-only product/SKU and store/warehouse inventory search. FR-001 and FR-003 have limited consequential clarifications; the five MVP capabilities and 12 FR / 30 NFR totals remain unchanged. See [CR-001](../../project_workspace/13_Change_and_Decision_Records/CR-001_Inventory_Search.md). VP/technical/customer review is not inferred.
+- 2026-12-22: Awunti Elan approved CR-002 (D-18): FR-010 deterministic store/SKU stock-shortage estimation and FR-011 evidence-backed successful replacement receipt notifications from warehouse or alternative store. These are additions within MVP-05; no predictive model, source writes or autonomous action. See [CR-002](../../project_workspace/13_Change_and_Decision_Records/CR-002_Store_Shortage_and_Replacement_Notifications.md). No customer/VP/engineering sign-off inferred.
 - Delivery, budget, architecture and numerical targets remain unapproved.
 - Scope changes require explicit decision and traceability. Keep original data immutable and use only already available discovery/customer-supplied operational data. Missing facts remain unknown and are requested from the customer.

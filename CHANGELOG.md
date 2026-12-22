@@ -1,5 +1,17 @@
 # Changelog
 
+## [prd-v1.2] - 2026-12-22
+
+### Added
+- CR-002: PM-approved deterministic store/SKU shortage estimates and evidence-backed replacement stock receipt notifications (warehouse or alternative store).
+- Frozen v1.2 design baseline and Screen 5 proposed detail design.
+
+### Changed
+- FR-010/011 and MVP-05 description updated; Screen 4 separates risk alerts from operational updates; workflow, criteria and traceability aligned. Complete and partial receipt, unconfirmed receipt and not evaluated remain distinct.
+ 
+### Status
+- Conditional design and discovery only. No predictive model, data creation, autonomous actions, deployment or implementation approval. Five MVP capabilities, 12 FRs and 30 NFRs retained.
+
 ## [prd-v1.1] - 2026-12-22
 
 ### Added

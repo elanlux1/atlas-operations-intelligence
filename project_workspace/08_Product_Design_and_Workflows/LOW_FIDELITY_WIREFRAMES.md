@@ -83,13 +83,13 @@ Default: information requiring attention (conflicts, missing/stale data, unresol
 ```
 FR-004–007, FR-009, FR-012. A/B labels are layout placeholders, not actual source facts. Display all relevant authorised observations (TMS/WMS/carrier portal or inventory sources). Compare only equivalent fields, event meanings, units, entity/location and time context. Distinguish consistent, conflict, not comparable and insufficient evidence; field-specific approved rule/version or unresolved. No automatic overwrite. Retain all visible conflicting evidence, explicit uncertainty and permissions. [Screen 3 review](SCREEN_03_REVIEW.md).
 
-## Screen 4: Alert list
+## Screen 4: Alerts and operational updates (CR-002 approved)
 
 ```text
 +------------------------------------------------------------------+
 | ATLAS                          Search   Alerts   [Authorised user]|
 +------------------------------------------------------------------+
-| Risk alerts                                                      |
+| [Risk alerts] [Stock replacement updates]                        |
 | [Filter: severity] [Filter: confidence] [Filter: authorised scope]|
 |                                                                  |
 | [Rule] | [Linked record] | [Detected] | [Severity] | [Confidence]|
@@ -97,9 +97,9 @@ FR-004–007, FR-009, FR-012. A/B labels are layout placeholders, not actual sou
 | [Open alert when available]                                       |
 +------------------------------------------------------------------+
 ```
-FR-010–012. Separate filters are proposed interaction design; labels and routing require customer review. No synthetic alert count or prediction. Empty state reflects no authorised visible alerts, not a guarantee of no operational risk.
+FR-010–012. Separate filters are proposed interaction design; labels and routing require customer review. No synthetic alert count or prediction. Estimated store shortage uses authorised store/SKU stock and demand/requirements with approved deterministic horizon/rule; no inferred data. A separate stock replacement update view shows SKU, source warehouse/alternative store, destination, requested/received quantity, destination receipt time/status and evidence where supplied. Confirmed complete, partial and unconfirmed are distinct. Empty state is not a guarantee of no operational risk.
 
-## Screen 5: Alert detail
+## Screen 5: Risk alert and replacement detail
 
 ```text
 +------------------------------------------------------------------+
@@ -118,7 +118,7 @@ FR-010–012. Separate filters are proposed interaction design; labels and routi
 | Atlas does not perform operational interventions.                 |
 +------------------------------------------------------------------+
 ```
-FR-004–007, FR-010–012. Rules-based trigger only. No made-up probabilities. Insufficient evidence must not be presented as confirmed risk. Acknowledgement/escalation/email workflow not yet approved.
+For store shortage, include eligible input facts, units, estimate and rule-defined horizon, not invented or observed shortage. Stock replacement detail: origin and destination, SKU, requested and received quantities/units, actual destination receipt evidence/time and completion status. Carrier delivery alone does not establish complete stock receipt. FR-004–007, FR-010–012. Rules-based trigger only. No made-up probabilities. Insufficient evidence must not be presented as confirmed risk. Acknowledgement/escalation/email workflow not yet approved.
 
 ## Screen 6: Administration / source health (supporting concept)
 

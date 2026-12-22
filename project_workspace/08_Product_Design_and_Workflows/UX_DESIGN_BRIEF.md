@@ -1,6 +1,6 @@
 # UX-001: Product design brief and task flows
 
-Date: 2026-12-21. Status: first design proposal for review; not validated. Simulated UX lead: Emily Rodriguez. Product owner: Awunti Elan. PRD v1.1 (CR-001) authorised for design/discovery only. No new operational data, no actual user interviews, no build commitment.
+Date: 2026-12-21. Status: first design proposal for review; not validated. Simulated UX lead: Emily Rodriguez. Product owner: Awunti Elan. PRD v1.2 (CR-001, CR-002) authorised for design/discovery only. No new operational data, no actual user interviews, no build commitment.
 
 ## Objective
 
@@ -11,7 +11,7 @@ Help operations staff establish a defensible picture of a shipment/disruption wi
 1. Evidence before interpretation: original value, source, record reference, event/retrieval timestamps and freshness where available.
 2. Missing, stale, unavailable, not applicable and conflicting are different states; never treat unknown as current or zero.
 3. Human decisions stay in existing operational systems. Atlas remains read-only to source systems.
-4. Alerts are rule-based, not predictions. Severity and confidence are separately labelled.
+4. Risk alerts are rule-based estimates, not predictive ML; confirmed replacement receipt notifications are separate operational updates. Severity and confidence are separately labelled.
 5. The assistant is optional and subordinate to the evidence; citations inspectable and failure does not block the workflow.
 6. Tenant/role access enforced everywhere; navigation and content are scoped to authorised workspace. User-facing no-access states must not expose record existence.
 7. Design desktop-first as a workflow hypothesis, with keyboard support, readable contrast and reflow; confirm real device needs with users.
@@ -24,8 +24,8 @@ Help operations staff establish a defensible picture of a shipment/disruption wi
 | Investigation workspace | Operations Coordinator, Inventory Planner | Linked episodes; TMS transport plan, carrier tracking events and WMS observations; or selected SKU/location inventory evidence; status, freshness and uncertainty | FR-003–007, FR-012 |
 | Evidence detail/comparison | Operations Coordinator, Inventory Planner | Inspect records, compare comparable observations and authority rule | FR-004–007, FR-012 |
 | Optional summary panel | Operations Coordinator | Inspect cited AI synthesis or continue manually | FR-008–009, FR-012 |
-| Alerts | Inventory Planner, Operations Manager | See entitled rule-triggered risk items and prioritise | FR-010–012 |
-| Alert details | Inventory Planner | Understand trigger, rule, severity, confidence and missing inputs, inspect linked evidence | FR-004–007, FR-010–012 |
+| Alerts | Inventory Planner, Operations Manager | See entitled rule-triggered risk items, including store shortage, and separately review replacement receipt notifications | FR-010–012 |
+| Alert details | Inventory Planner | Understand trigger, rule, severity, confidence and missing inputs, or verify replacement origin/destination, requested vs received quantities and receipt evidence | FR-004–007, FR-010–012 |
 | Administration / source health | System Administrator | Inspect permitted source health and access/configuration context | FR-001, FR-004–005, FR-007, FR-012 |
 
 Role-to-screen mapping is a design hypothesis, not a permissions matrix. Authorisation model, user identity, source configuration workflows, rules administration and ownership require customer/engineering/security decisions. Do not design any source-system write or autonomous intervention.
@@ -51,7 +51,7 @@ Alternate paths: no permitted match (generic response); several episode links; m
 2. Choose a risk item using separate severity and confidence fields. Do not treat confidence as severity or as a prediction probability.
 3. Inspect triggering facts, source freshness, rule name/version, and missing/contradictory inputs.
 4. Open linked investigation/evidence detail; show unknown when there is insufficient evidence.
-5. Decide whether to investigate further or follow approved existing-system policy. No automated replenishment, redirection or cancellation. Alert acknowledgement/routing/escalation policy TBD and not designed as an approved capability.
+5. Decide whether to investigate further or follow approved existing-system policy. For a replacement receipt notification, inspect actual destination receipt and quantities; partial or unconfirmed does not equal successful completion, and success does not automatically resolve the shortage. No automated replenishment, redirection or cancellation. Alert acknowledgement/routing/escalation policy TBD and not designed as an approved capability.
 
 ## Flow C: Supporting users
 - Operations Manager: review authorised alerts, assess evidence and use customer-defined triage process.
@@ -60,4 +60,4 @@ Alternate paths: no permitted match (generic response); several episode links; m
 
 ## Decisions for review
 
-CR-001 search amendment approved by PM on 2026-12-22. The PM also requested explicit TMS and carrier tracking details in Screen 2; this layout correction is included under existing FR-001/003–007 and does not change the PRD scope. Awunti Elan approved the revised Screen 2 design direction and selected Option B discrepancy-first for Screen 3, keeping detailed source comparison as a drill-down. Saved investigation progress is not approved. Screen 4 risk alert list is proposed for review. Remaining screen structure and detailed visual design still need review. Need representative users to validate task vocabulary, episode selection, severity/confidence understanding, evidence detail and actual work environment. Confirm source/identity/alert policy with customer and technical teams. All proposed UI decisions can change following review; no PRD scope expansion.
+CR-001 search amendment approved by PM on 2026-12-22. The PM also requested explicit TMS and carrier tracking details in Screen 2; this layout correction is included under existing FR-001/003–007 and does not change the PRD scope. Awunti Elan approved the revised Screen 2 design direction and selected Option B discrepancy-first for Screen 3, keeping detailed source comparison as a drill-down. Saved investigation progress is not approved. CR-002 approved: explicit rule-based store shortage and separate stock replacement receipt notifications. Screen 4 revised and Screen 5 proposed for review. Remaining screen structure and detailed visual design still need review. Need representative users to validate task vocabulary, episode selection, severity/confidence understanding, evidence detail and actual work environment. Confirm source/identity/alert policy with customer and technical teams. All proposed UI decisions can change following review; no PRD scope expansion.
