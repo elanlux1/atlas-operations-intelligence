@@ -1,5 +1,16 @@
 # Changelog
 
+## [UX-screen-6-and-competitive-review] - 2026-12-22
+
+### Added
+- Public product benchmark of project44, FourKites, Shippeo and Blue Yonder with source URLs and recommended validation questions.
+
+### Changed
+- Recorded PM approval of Screen 6 design direction (D-20); updated UX documents and next-phase status.
+
+### Removed
+- Nothing. No datasets, PRD requirements or frozen versions changed; recommendations are not approved additions, and implementation remains gated.
+
 ## [prd-v1.2] - 2026-12-22
 
 ### Added

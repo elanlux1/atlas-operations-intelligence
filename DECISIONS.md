@@ -23,4 +23,6 @@
 
 | D-19 | Screen 5 risk alert and stock replacement detail design | PM design direction approved 2026-12-22 | Awunti Elan; existing FR-004–007, FR-010–012, no added scope, customer/user/technical validation pending |
 
+| D-20 | Screen 6 read-only administration and source health design | PM design direction approved 2026-12-22 | Awunti Elan; FR-001, FR-004–005, FR-007, FR-012; no configuration writes or expanded admin scope; overall UX/user/technical validation pending |
+
 Historical v0.1 decisions remain in Git history. Detailed analytical rules: [DR-001, DR-002, DR-003](project_workspace/13_Change_and_Decision_Records/).

@@ -1,6 +1,6 @@
 # UX-008: Screen 6 administration and source health
 
-Status: Emily Rodriguez (simulated UX lead) proposes supporting design for PM review on 2026-12-22 under PRD v1.2. Screen 5 direction approved. No operational telemetry, configuration, access records, credentials or customer rules generated. This design does not establish that any source is connected, that any user has a particular permission, or that administration implementation is approved.
+Status: PM Awunti Elan approved the Screen 6 supporting design direction on 2026-12-22 under PRD v1.2, proposed by Emily Rodriguez (simulated UX lead). Screen 5 direction approved. No operational telemetry, configuration, access records, credentials or customer rules generated. This design does not establish that any source is connected, that any user has a particular permission, or that administration implementation is approved.
 
 ## Purpose
 
@@ -24,4 +24,4 @@ These are conceptual groups, not an actual connector inventory, policy or audit 
 - Customer, engineering and security must validate source contracts, telemetry, freshness and role policies, audit redaction/retention, rule ownership and support process.
 - Connection settings, credential rotation actions, user provisioning, rule editing and any additional management workflows are not approved UX scope. No source writes or autonomous interventions.
 
-Traceability: FR-001, FR-004–005, FR-007, FR-012; NFR-011–019, NFR-024, NFR-027. Existing reliability and security scope only. PM review requested; representative user validation, formal design sign-off and technical feasibility remain pending.
+Traceability: FR-001, FR-004–005, FR-007, FR-012; NFR-011–019, NFR-024, NFR-027. Existing reliability and security scope only. PM design direction approved; representative user validation, overall formal design sign-off and technical feasibility remain pending.

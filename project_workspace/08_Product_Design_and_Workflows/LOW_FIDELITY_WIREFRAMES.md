@@ -120,7 +120,7 @@ FR-010–012. Separate filters are proposed interaction design; labels and routi
 ```
 For store shortage, include eligible input facts, units, estimate and rule-defined horizon, not invented or observed shortage. Stock replacement detail: origin and destination, SKU, requested and received quantities/units, actual destination receipt evidence/time and completion status. Carrier delivery alone does not establish complete stock receipt. FR-004–007, FR-010–012. Rules-based trigger only. No made-up probabilities. Insufficient evidence must not be presented as confirmed risk. Acknowledgement/escalation/email workflow not yet approved.
 
-## Screen 6: Administration / source health (proposed supporting design)
+## Screen 6: Administration / source health (PM design direction approved)
 
 ```text
 +------------------------------------------------------------------+

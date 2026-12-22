@@ -4,7 +4,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 
 | Item | Status |
 |---|---|
-| Phase | Solution design and technical discovery; UX first |
+| Phase | Solution design and technical discovery; Screen 6 direction approved, competitive review completed, overall UX sign-off pending |
 | Living PRD | v1.2 (conditional design baseline; inventory search and store shortage/receipt amendments approved) |
 | MVP | Approved in simulation; architecture, funding, delivery and targets not approved |
 | Data | Existing discovery files only; no fabricated operational evidence |
@@ -22,6 +22,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | [Customer datasets](project_workspace/04_Customers/) | Existing inputs and analytical registers; no production data |
 | [Personas and journeys](project_workspace/08_Product_Design_and_Workflows/PERSONAS_AND_JOURNEYS.md) | User hypotheses and workflow maps |
 | [UX design and wireframes](project_workspace/08_Product_Design_and_Workflows/) | Proposed task flows, low-fidelity screens and validation plan |
+| [Competitive benchmark](docs/competitive-analysis/COMPETITIVE_BENCHMARK.md) | Public product comparison, differentiation hypotheses and proposed roadmap opportunities |
 | [KPI framework](project_workspace/07_KPI_and_Analytics/KPI_DEFINITIONS_AND_BASELINE.md) | Definitions, simulation references and proposed targets |
 | [Governance](project_workspace/00_Project_Governance/) | Data provenance, decisions, risks and stakeholders |
 | [Next phase](project_workspace/12_Stakeholder_Reporting/NEXT_PHASE.md) | Readiness gates and outstanding tasks |
