@@ -1,6 +1,6 @@
 # UX-002: Low-fidelity wireframes
 
-Status: proposed structure, updated 2026-12-22 for PM-approved CR-001. These are schematic text wireframes, not implemented screens. Labels represent UI fields only, not invented operational values, records or alerts. Empty/no-record state is shown when source data is not supplied. No generated operational data, no assumption of customer system access.
+Status: design directions and proposals, updated 2026-12-22 for PM-approved CR-001, CR-002 and Screen 5 direction. These are schematic text wireframes, not implemented screens. Labels represent UI fields only, not invented operational values, records or alerts. Empty/no-record state is shown when source data is not supplied. No generated operational data, no assumption of customer system access.
 
 ## Screen 1: Search
 
@@ -99,7 +99,7 @@ FR-004–007, FR-009, FR-012. A/B labels are layout placeholders, not actual sou
 ```
 FR-010–012. Separate filters are proposed interaction design; labels and routing require customer review. No synthetic alert count or prediction. Estimated store shortage uses authorised store/SKU stock and demand/requirements with approved deterministic horizon/rule; no inferred data. A separate stock replacement update view shows SKU, source warehouse/alternative store, destination, requested/received quantity, destination receipt time/status and evidence where supplied. Confirmed complete, partial and unconfirmed are distinct. Empty state is not a guarantee of no operational risk.
 
-## Screen 5: Risk alert and replacement detail
+## Screen 5: Risk alert and replacement detail (PM design direction approved)
 
 ```text
 +------------------------------------------------------------------+
@@ -120,22 +120,25 @@ FR-010–012. Separate filters are proposed interaction design; labels and routi
 ```
 For store shortage, include eligible input facts, units, estimate and rule-defined horizon, not invented or observed shortage. Stock replacement detail: origin and destination, SKU, requested and received quantities/units, actual destination receipt evidence/time and completion status. Carrier delivery alone does not establish complete stock receipt. FR-004–007, FR-010–012. Rules-based trigger only. No made-up probabilities. Insufficient evidence must not be presented as confirmed risk. Acknowledgement/escalation/email workflow not yet approved.
 
-## Screen 6: Administration / source health (supporting concept)
+## Screen 6: Administration / source health (proposed supporting design)
 
 ```text
 +------------------------------------------------------------------+
-| ATLAS                   [Permission-scoped administration]       |
+| ATLAS                    [Permission-scoped administration]      |
 +------------------------------------------------------------------+
-| Source health                                                    |
-| Source | Connection status | Last successful retrieval          |
-| [Available authorised connection records only]                   |
-|                                                                  |
-| Access and configuration                                          |
-| Role / tenant boundary and audit context (where authorised)       |
-| [No visible data without permission]                             |
+| Source health | Access and audit | Authority rules               |
++------------------------------------------------------------------+
+| Source | Retrieval state | Last success | Event time | Freshness |
+| [Authorised configured source health, when available]            |
+| Missing telemetry: not evaluated                                 |
+| [Permitted sanitised issue context, when available]               |
++------------------------------------------------------------------+
+| Access/audit: permitted role, tenant and audit context            |
+| Authority rules: applicable rule, version and freshness policy    |
+| [Only authorised evidence, no editable settings or secrets]      |
 +------------------------------------------------------------------+
 ```
-FR-001, FR-004–005, FR-007, FR-012. Requires role and configuration authority review; not a new admin management commitment. No credentials visible or source writes.
+FR-001, FR-004–005, FR-007, FR-012; NFR-011–019, NFR-024, NFR-027. Connection/retrieval status and event freshness are separate. No inferred source inventory, health, rules or permissions; missing telemetry is unknown. Show only authorised metadata and redacted errors. No credential display, cross-tenant access or new configuration management commitment. [Screen 6 review](SCREEN_06_REVIEW.md).
 
 ## Cross-screen design states
 

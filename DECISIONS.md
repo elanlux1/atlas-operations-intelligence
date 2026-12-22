@@ -21,4 +21,6 @@
 | D-17 | Option B: discrepancy-first workspace with source-first detailed evidence view | PM design direction approved | Awunti Elan; no additional FR or saved-progress approval; usability and technical validation pending | 
 | D-18 | CR-002: Store shortage estimate alerts and distinct complete stock replacement receipt notifications | Approved by PM | Awunti Elan; FR-010/011, rule-based and evidence-backed only; technical/customer/VP validation pending |
 
+| D-19 | Screen 5 risk alert and stock replacement detail design | PM design direction approved 2026-12-22 | Awunti Elan; existing FR-004–007, FR-010–012, no added scope, customer/user/technical validation pending |
+
 Historical v0.1 decisions remain in Git history. Detailed analytical rules: [DR-001, DR-002, DR-003](project_workspace/13_Change_and_Decision_Records/).

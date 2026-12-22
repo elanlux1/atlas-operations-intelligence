@@ -17,6 +17,8 @@ Review the low-fidelity flows with Operations Coordinators and Inventory Planner
 | Investigate rule-based risk alert | Planner / Manager | Explains rule trigger, severity and confidence separately, opens evidence | FR-010–011 |
 | Interpret store shortage estimate | Inventory Planner | Identifies store/SKU inputs, quantities/units, horizon and rule estimate; distinguishes estimated shortage from observed stockout and unknown inputs | FR-010, FR-004–005 |
 | Verify replacement receipt update | Inventory Planner / Manager | Checks warehouse/alternative store and destination, SKU, requested vs received quantities, actual receipt evidence; distinguishes complete, partial and unconfirmed | FR-011, FR-004–005, FR-012 |
+| Diagnose source availability and freshness | Administrator | Distinguishes connection/retrieval state from event freshness and unknown telemetry; can inspect permitted issue context without secrets | FR-001, FR-004–005, NFR-027 |
+| Inspect rule and audit context | Administrator | Identifies applicable approved rule/version or unresolved state; inspects only authorised audit metadata with no sensitive or cross-tenant information | FR-007, FR-012, NFR-017, NFR-024 |
 | Inspect permitted data safely | Administrator / all | No unauthorised data or existence disclosed; permissions validated by technical/security tests | FR-012 |
 
 ## Proposed measurement and exit criteria

@@ -1,6 +1,6 @@
 # UX-007: Screen 5 alert and replacement detail
 
-Status: Emily Rodriguez (simulated UX lead) proposes layout for review under PRD v1.2. CR-002 approved by PM; no technical/customer validation or implementation approval. No operational records created.
+Status: PM Awunti Elan approved the Screen 5 design direction on 2026-12-22, proposed by Emily Rodriguez (simulated UX lead) under PRD v1.2. CR-002 approved by PM; no technical/customer validation or implementation approval. No operational records created.
 
 ## Risk alert detail
 
@@ -28,4 +28,4 @@ Carrier-reported delivery is not by itself proof of stock receipt. No manufactur
 - Confirmed success requires customer-approved destination receipt and quantity semantics; no unsupported confirmation or autonomous action.
 - Links, record values and notifications remain tenant/role scoped; missing fields remain unknown.
 
-PM layout review requested. Exact customer source contracts, event linkage, rules and permission policy TBD. Screen 6 administration/source health follows review.
+PM layout direction approved. Exact customer source contracts, event linkage, rules and permission policy TBD. [Screen 6 administration/source health](SCREEN_06_REVIEW.md) is proposed for review. No overall design sign-off or implementation approval.
