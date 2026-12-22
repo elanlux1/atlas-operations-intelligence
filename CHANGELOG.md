@@ -1,5 +1,16 @@
 # Changelog
 
+## [UX-alternative-stock-comparison-proposal] - 2026-12-22
+
+### Added
+- UX-009: two options for alternative stock lookup/comparison linked to a shortage alert; recommended read-only contextual view, proposed criteria and feasibility/security gates.
+
+### Changed
+- Linked proposal from UX and phase status. Corrected stale Screen 5 cross-reference to approved Screen 6 design direction.
+
+### Removed
+- Nothing. No PRD, frozen versions or datasets changed; proposal not approved for MVP or implementation.
+
 ## [UX-screen-6-and-competitive-review] - 2026-12-22
 
 ### Added

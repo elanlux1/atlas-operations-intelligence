@@ -4,7 +4,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 
 | Item | Status |
 |---|---|
-| Phase | Solution design and technical discovery; Screen 6 direction approved, competitive review completed, overall UX sign-off pending |
+| Phase | Solution design and technical discovery; Screen 6 direction approved, competitive review completed, stock comparison design proposed, overall UX sign-off pending |
 | Living PRD | v1.2 (conditional design baseline; inventory search and store shortage/receipt amendments approved) |
 | MVP | Approved in simulation; architecture, funding, delivery and targets not approved |
 | Data | Existing discovery files only; no fabricated operational evidence |

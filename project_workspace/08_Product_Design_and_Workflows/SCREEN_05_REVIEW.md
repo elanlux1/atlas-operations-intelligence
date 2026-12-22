@@ -28,4 +28,4 @@ Carrier-reported delivery is not by itself proof of stock receipt. No manufactur
 - Confirmed success requires customer-approved destination receipt and quantity semantics; no unsupported confirmation or autonomous action.
 - Links, record values and notifications remain tenant/role scoped; missing fields remain unknown.
 
-PM layout direction approved. Exact customer source contracts, event linkage, rules and permission policy TBD. [Screen 6 administration/source health](SCREEN_06_REVIEW.md) is proposed for review. No overall design sign-off or implementation approval.
+PM layout direction approved. Exact customer source contracts, event linkage, rules and permission policy TBD. [Screen 6 administration/source health](SCREEN_06_REVIEW.md) has PM design-direction approval. No overall design sign-off or implementation approval.
