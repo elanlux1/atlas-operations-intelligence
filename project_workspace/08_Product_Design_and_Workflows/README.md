@@ -5,6 +5,7 @@
 - [Personas and journeys](PERSONAS_AND_JOURNEYS.md): existing discovery-derived hypotheses.
 - [UX design brief and flows](UX_DESIGN_BRIEF.md): objectives, proposed information architecture and task flows.
 - [Low-fidelity wireframes](LOW_FIDELITY_WIREFRAMES.md): text layouts, interaction states and FR traceability.
+- [Screen 2 review](SCREEN_02_REVIEW.md): explicit TMS and carrier tracking details, WMS observations and inventory evidence; design pending PM review.
 - [UX validation plan](UX_VALIDATION_PLAN.md): proposed usability tasks, accessibility checks and review gates.
 
 Canonical requirements: [PRD v1.1](../../docs/prd/PRD.md). CR-001 inventory/stock search was approved by the PM on 2026-12-22 and incorporated into search, workspace, user flows and validation. Formal design sign-off and representative user validation remain pending.

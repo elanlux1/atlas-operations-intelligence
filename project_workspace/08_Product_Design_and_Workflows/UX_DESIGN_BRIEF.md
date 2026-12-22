@@ -21,7 +21,7 @@ Help operations staff establish a defensible picture of a shipment/disruption wi
 | Entry / screen | Primary persona | Purpose | Requirements |
 |---|---|---|---|
 | Search | Operations Coordinator, Inventory Planner, Customer Service Agent | Find authorised shipment, exception, ticket, product/SKU or store/warehouse stock records by ID | FR-001–003, FR-012 |
-| Investigation workspace | Operations Coordinator, Inventory Planner | Linked episodes or selected SKU/location inventory evidence; status, freshness and uncertainty | FR-003–007, FR-012 |
+| Investigation workspace | Operations Coordinator, Inventory Planner | Linked episodes; TMS transport plan, carrier tracking events and WMS observations; or selected SKU/location inventory evidence; status, freshness and uncertainty | FR-003–007, FR-012 |
 | Evidence detail/comparison | Operations Coordinator, Inventory Planner | Inspect records, compare comparable observations and authority rule | FR-004–007, FR-012 |
 | Optional summary panel | Operations Coordinator | Inspect cited AI synthesis or continue manually | FR-008–009, FR-012 |
 | Alerts | Inventory Planner, Operations Manager | See entitled rule-triggered risk items and prioritise | FR-010–012 |
@@ -34,7 +34,7 @@ Role-to-screen mapping is a design hypothesis, not a permissions matrix. Authori
 
 1. Search by existing ID and identify record type; if ambiguous, choose the authorised matching record.
 2. Open linked investigation workspace. Select the relevant exception episode if several exist.
-3. Inspect source status and relevant evidence. If missing/unavailable/stale, identify exactly what is unknown and where to verify.
+3. Open Shipment tracking to inspect TMS plan, carrier portal/feed status, tracking reference, last reported location, scan events, reported ETA and relevant warehouse events where supplied. Inspect source freshness and relevant evidence. If missing/unavailable/stale, identify exactly what is unknown and where to verify.
 4. Open comparison panel if there is a material discrepancy. Inspect both values, context/timestamps and applicable versioned authority rule (if one exists); no rule or invalid evidence means unresolved.
 5. If enabled, inspect optional AI summary and its references; if unavailable or unsupported, continue using evidence.
 6. Make a human decision using approved customer policy. Any operational action, ticket closure or contact occurs in the user's existing system, not Atlas.
@@ -60,4 +60,4 @@ Alternate paths: no permitted match (generic response); several episode links; m
 
 ## Decisions for review
 
-CR-001 search amendment approved by PM on 2026-12-22. Remaining screen structure and detailed visual design still need review. Need representative users to validate task vocabulary, episode selection, severity/confidence understanding, evidence detail and actual work environment. Confirm source/identity/alert policy with customer and technical teams. All proposed UI decisions can change following review; no PRD scope expansion.
+CR-001 search amendment approved by PM on 2026-12-22. The PM also requested explicit TMS and carrier tracking details in Screen 2; this layout correction is included under existing FR-001/003–007 and does not change the PRD scope. Remaining screen structure and detailed visual design still need review. Need representative users to validate task vocabulary, episode selection, severity/confidence understanding, evidence detail and actual work environment. Confirm source/identity/alert policy with customer and technical teams. All proposed UI decisions can change following review; no PRD scope expansion.

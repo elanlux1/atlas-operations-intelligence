@@ -32,12 +32,19 @@ FR-001–003, FR-012. Search does not expose an unauthorised record's existence.
 | < Back to search         Investigation                           |
 | Record ID / SKU and location     Episode [select if applicable]  |
 | Source availability [individual source status]                   |
+| Overview | Shipment tracking | Inventory | Evidence | Links      |
 +--------------------------------------------+---------------------+
 | EVIDENCE                                   | INVESTIGATION       |
 | Source | Value | Event time | Freshness    | SUMMARY (optional)  |
 | [Authorised source facts when available]   | [Generate summary]  |
 |                                            | Facts / conflicts   |
-| Linked records / event chronology          | / unknowns          |
+| Shipment tracking (authorised fields)      | / unknowns          |
+| TMS: booking, route, planned dates, ETA     |                     |
+| Carrier: tracking ref, status, last scan   |                     |
+| Carrier: last reported location, ETA      |                     |
+| WMS: dispatch/receipt observation         |                     |
+| Timeline: source, event, time, location   |                     |
+| Linked records / event chronology         |                     |
 | [Shipment, exception, ticket, events]     | [Evidence links]    |
 | [Inventory quantity/units if supplied]    |                     |
 |                                            |                     |
@@ -47,7 +54,7 @@ FR-001–003, FR-012. Search does not expose an unauthorised record's existence.
 | Review evidence and continue in existing operational system.      |
 +------------------------------------------------------------------+
 ```
-FR-003–009, FR-012. Timestamp semantics explicitly labelled. Missing links remain missing; SKU/location result may have no shipment or exception link. Display only source-defined stock quantities/units; do not treat on-hand, available and reserved as equivalent. Unavailable sources display last-known evidence if authorised and clearly stale. Summary is Should, can be hidden when disabled. User continues without AI.
+FR-001–009, FR-012. PM correction: explicitly display TMS plan and carrier portal/feed tracking evidence, not just source availability. Show original references, timestamps and freshness where supplied; planned and reported times remain separate; no inferred movement or fabricated tracking. Timestamp semantics explicitly labelled. Missing links remain missing; SKU/location result may have no shipment or exception link. Display only source-defined stock quantities/units; do not treat on-hand, available and reserved as equivalent. Unavailable sources display last-known evidence if authorised and clearly stale. Summary is Should, can be hidden when disabled. User continues without AI.
 
 ## Screen 3: Evidence detail and comparison
 
