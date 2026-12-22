@@ -16,7 +16,7 @@
 | D-12 | One exception record per distinct episode linked to shipment (Option A) | Approved simulation schema | PM |
 | D-13 | PRD v1.0 conditional design baseline | Approved 2026-12-21 | Awunti Elan; UX and technical discovery only, following simulated VP review. No delivery or funding approval | 
 | D-14 | CR-001: Explicit SKU and location-based inventory/stock search in FR-002 | Approved 2026-12-22 | Awunti Elan; read-only, authorised sources only, design and discovery boundary retained | 
-| D-15 | Local VS Code preferred for implementation; obtain explicit permission before access or build | Instruction recorded; access/implementation not approved | Awunti Elan; continue design and technical planning first | 
+| D-15 | Local VS Code preferred for implementation; obtain explicit permission before access or build | Local access permission granted; see D-25; implementation not approved | Awunti Elan; continue technical planning first | 
 | D-16 | Screen 2 investigation workspace revised layout, including explicit TMS/carrier tracking | PM design direction approved | Awunti Elan; existing PRD scope, user/technical validation still pending | 
 | D-17 | Option B: discrepancy-first workspace with source-first detailed evidence view | PM design direction approved | Awunti Elan; no additional FR or saved-progress approval; usability and technical validation pending | 
 | D-18 | CR-002: Store shortage estimate alerts and distinct complete stock replacement receipt notifications | Approved by PM | Awunti Elan; FR-010/011, rule-based and evidence-backed only; technical/customer/VP validation pending |
@@ -32,5 +32,7 @@
 | D-23 | Keep six functional views with three operational navigation entries (Search, Investigations, Alerts), separate permission-scoped Administration and contextual evidence/recommendation details | PM approved 2026-12-22 | Awunti Elan; UX simplification within existing PRD v1.4, no new scope or measured benefits; overall layout sign-off and user validation pending |
 
 | D-24 | Overall UX six-screen direction and simplified navigation approved for technical discovery | PM approved and simulated VP conditionally verified 2026-12-22 | Awunti Elan / simulated Sarah Mitchell review; PRD v1.4 unchanged; usability, source access, customer rules, technical/security and funding gates open; no implementation or deployment |
+
+| D-25 | Local VS Code permission and reported Git setup verification | Local access permitted; clean Atlas `main` verified against upstream at `dee3538`; direct cloud-to-IDE access not established | Awunti Elan, 2026-12-22; terminal output supplied by PM; no build/deployment approval; do not touch parent portfolio or other projects |
 
 Historical v0.1 decisions remain in Git history. Detailed analytical rules: [DR-001, DR-002, DR-003](project_workspace/13_Change_and_Decision_Records/).

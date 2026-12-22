@@ -1,5 +1,17 @@
 # Changelog
 
+## [engineering-handover-plan] - 2026-12-22
+
+### Added
+- D-25 PM permission for local VS Code and reported clean standalone repository verification against upstream `dee3538`.
+- Proposed technical discovery plan covering candidate architecture, evidence/source contracts, deterministic rules, security, optional AI, QA and delivery gating.
+
+### Changed
+- Updated local access and phase status in governance, README and next-phase handover. Direct cloud-to-local control not established; implementation and deployment remain separate gates.
+
+### Removed
+- Nothing. No code, PRD, data, frozen versions or target commitments changed.
+
 ## [UX-direction-signoff] - 2026-12-22
 
 ### Added
