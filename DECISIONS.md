@@ -15,6 +15,7 @@
 | D-11 | Use existing discovery or customer-supplied data only; no fabricated operational facts | Approved, mandatory | Awunti Elan |
 | D-12 | One exception record per distinct episode linked to shipment (Option A) | Approved simulation schema | PM |
 | D-13 | PRD v1.0 conditional design baseline | Approved 2026-12-21 | Awunti Elan; UX and technical discovery only, following simulated VP review. No delivery or funding approval | 
-| D-14 | CR-001: Explicit SKU and location-based inventory/stock search in FR-002 | Approved 2026-12-22 | Awunti Elan; read-only, authorised sources only, design and discovery boundary retained |
+| D-14 | CR-001: Explicit SKU and location-based inventory/stock search in FR-002 | Approved 2026-12-22 | Awunti Elan; read-only, authorised sources only, design and discovery boundary retained | 
+| D-15 | Local VS Code preferred for implementation; obtain explicit permission before access or build | Instruction recorded; access/implementation not approved | Awunti Elan; continue design and technical planning first |
 
 Historical v0.1 decisions remain in Git history. Detailed analytical rules: [DR-001, DR-002, DR-003](project_workspace/13_Change_and_Decision_Records/).
