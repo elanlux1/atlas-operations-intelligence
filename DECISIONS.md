@@ -25,4 +25,6 @@
 
 | D-20 | Screen 6 read-only administration and source health design | PM design direction approved 2026-12-22 | Awunti Elan; FR-001, FR-004–005, FR-007, FR-012; no configuration writes or expanded admin scope; overall UX/user/technical validation pending |
 
+| D-21 | CR-003: revised UX-009 alternative stock comparison, as-of transferable quantity and evidence-backed source/quantity recommendation | PM approved 2026-12-22 | Awunti Elan; FR-002/003/010, read-only deterministic decision support; no stock writes; rule/data/technical validation pending |
+
 Historical v0.1 decisions remain in Git history. Detailed analytical rules: [DR-001, DR-002, DR-003](project_workspace/13_Change_and_Decision_Records/).

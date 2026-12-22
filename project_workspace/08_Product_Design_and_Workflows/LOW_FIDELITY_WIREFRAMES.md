@@ -1,6 +1,6 @@
 # UX-002: Low-fidelity wireframes
 
-Status: design directions and proposals, updated 2026-12-22 for PM-approved CR-001, CR-002 and Screen 5 direction. These are schematic text wireframes, not implemented screens. Labels represent UI fields only, not invented operational values, records or alerts. Empty/no-record state is shown when source data is not supplied. No generated operational data, no assumption of customer system access.
+Status: design directions and proposals, updated 2026-12-22 for PM-approved CR-001, CR-002, CR-003 and Screen 5/6 direction. These are schematic text wireframes, not implemented screens. Labels represent UI fields only, not invented operational values, records or alerts. Empty/no-record state is shown when source data is not supplied. No generated operational data, no assumption of customer system access.
 
 ## Screen 1: Search
 
@@ -119,6 +119,25 @@ FR-010–012. Separate filters are proposed interaction design; labels and routi
 +------------------------------------------------------------------+
 ```
 For store shortage, include eligible input facts, units, estimate and rule-defined horizon, not invented or observed shortage. Stock replacement detail: origin and destination, SKU, requested and received quantities/units, actual destination receipt evidence/time and completion status. Carrier delivery alone does not establish complete stock receipt. FR-004–007, FR-010–012. Rules-based trigger only. No made-up probabilities. Insufficient evidence must not be presented as confirmed risk. Acknowledgement/escalation/email workflow not yet approved.
+
+### Screen 5 sub-view: Alternative stock comparison (UX-009 / CR-003 approved)
+
+```text
++------------------------------------------------------------------+
+| < Back to shortage     Compare stock                              |
+| [Destination/SKU] [Shortage units/horizon] [Evaluation time]       |
+| Recommended source/quantity/coverage [if verified]                |
+| [Rule/version, reason, evidence, as-of]                            |
+| [Unknown/no verified recommendation when evidence insufficient]   |
+| Filter: All permitted locations | Warehouse | Store               |
+| Location | Measure/units | Transferable | Freshness | Evidence   |
+| [Existing authorised records only]                               |
++------------------------------------------------------------------+
+| Inspect inputs and recheck before acting in existing customer tool |
++------------------------------------------------------------------+
+```
+
+Show source-reported or approved-rule calculated transferable quantity and compatible recommendation only when evidence supports it. Keep donor protection/commitments, eligibility, dispatch constraints, quantity caps and timestamps inspectable; suppress stale/conflicting suggestions. No source writes, reservations, transfer or guaranteed delivery. See [UX-009](ALTERNATIVE_STOCK_COMPARISON_PROPOSAL.md).
 
 ## Screen 6: Administration / source health (PM design direction approved)
 

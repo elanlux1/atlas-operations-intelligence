@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.2 (design baseline; inventory search, store shortage and replacement notifications) |
-| Date | 2026-12-18 (draft); 2026-12-21 (conditional design approval); 2026-12-22 (CR-001 FR-002 and CR-002 FR-010/011 approved by PM) |
+| Version | 1.3 (design baseline; inventory search, shortage and receipt notifications, alternative stock comparison and transfer recommendations) |
+| Date | 2026-12-18 (draft); 2026-12-21 (conditional design approval); 2026-12-22 (CR-001, CR-002 and CR-003 approved by PM) |
 | Owner | Awunti Elan, AI Product Manager (simulation) |
 | Product authority | Sarah Mitchell, VP Product (simulation) |
 | Sponsor | Daniel Brooks, COO (simulation) |
@@ -36,17 +36,17 @@ Existing original discovery files may be analysed within the simulation; fabrica
 Primary: Operations Coordinator (shipment investigation) and Inventory Planner (disruption risk and stock availability). Secondary: Operations Manager (triage, oversight) and Customer Service Agent (verified status for communication). Supporting: System Administrator (tenant access, configuration and source health). Personas are derived hypotheses, not direct validation with individual end users. See [personas and journeys](../../project_workspace/08_Product_Design_and_Workflows/PERSONAS_AND_JOURNEYS.md).
 
 Current: detect/report → assign → search multiple sources → reconcile or wait for confirmation → decide/escalate → document/communicate.
-Future: detect or search → open unified workspace → inspect source, freshness, missing/conflicting data → review evidence/optional AI summary → human decision and existing-system action → record outcome in existing workflow. Atlas does not execute operational actions.
+Future: detect or search → open unified workspace → inspect source, freshness, missing/conflicting data → review evidence/optional AI summary or evidence-backed transfer recommendation for shortage → human decision and existing-system action → record outcome in existing workflow. Atlas does not execute operational actions.
 
 ## 4. Approved MVP scope
 
 | ID | Capability | Priority |
 |---|---|---|
-| MVP-01 | Unified operational information | Must |
+| MVP-01 | Unified operational information, including inventory search and contextual stock comparison | Must |
 | MVP-02 | Source and freshness visibility | Must |
 | MVP-03 | Cross-system discrepancy detection | Must |
 | MVP-04 | AI-assisted investigation summaries | Should |
-| MVP-05 | Explainable proactive risk alerts, including store stock shortage estimates, and evidence-backed stock replacement receipt notifications | Must |
+| MVP-05 | Explainable proactive risk alerts, including store stock shortage estimates, evidence-backed transferability and source/quantity recommendations, and stock replacement receipt notifications | Must |
 | Cross-cutting | Security, tenant isolation, source traceability and human control | Must |
 
 Non-goals: predictive shortage model, automated replenishment/cancellation/redirection, autonomous operational actions, automated ticket closure or contact with customers, replacement of operational platforms, universal source-of-truth, speculative financial savings. Internal adoption and advanced analytics not automatic MVP scope.
@@ -57,7 +57,7 @@ Each requirement includes persona, story, business rules and measurable acceptan
 
 ### FR-001: Read-only source integration (Must; MVP-01)
 **Story:** As an Operations Coordinator, I want authorised TMS, WMS and carrier evidence accessible in one place so I can avoid repeated manual lookups.
-**Business rules:** Tenant-scoped authorised read-only connectors; retain immutable source records/IDs, event and ingestion times; no writes to source systems; failures leave last-known evidence visibly stale; exact connectors and field mapping TBD; for the approved FR-002 inventory lookup, assess authorised inventory/stock sources (including relevant WMS data) without assuming a new connector or production access.
+**Business rules:** Tenant-scoped authorised read-only connectors; retain immutable source records/IDs, event and ingestion times; no writes to source systems; failures leave last-known evidence visibly stale; exact connectors and field mapping TBD; for the approved FR-002 inventory lookup, assess authorised inventory/stock sources (including relevant WMS data) without assuming a new connector or production access. CR-003 additionally requires feasibility assessment of donor stock, commitments, protected demand/safety stock, transfer eligibility and dispatch/arrival inputs for deterministic recommendations; no new source access assumed.
 **Acceptance:** Given an authorised source and valid record, when retrieved, then its source ID, value, timestamps and tenant are retained. Given an unavailable source, when a workspace is requested, then available data remains accessible with the unavailable source identified. Given a write request, then it is rejected and no upstream record changes.
 
 ### FR-002: Search by operational and inventory identifiers (Must; MVP-01)
@@ -65,8 +65,9 @@ Each requirement includes persona, story, business rules and measurable acceptan
 **Stories:**
 - As an Operations Coordinator, I want to find an authorised shipment, exception or ticket by identifier so I can open the correct investigation.
 - As an Inventory Planner, I want to search by product/SKU ID or store/warehouse ID, and optionally combine product and location, so I can find available inventory and stock records without manually searching multiple systems.
+- As an Inventory Planner assessing a shortage, I want to compare existing observations for its SKU across authorised stores and warehouses, retaining the shortage context (CR-003).
 
-**Business rules:** Search only within the user's authorised customer/tenant and location scope. Match exact identifiers first; distinguish shipment, exception, ticket, product/SKU and location types; allow selection among permitted matches. For inventory results, preserve the SKU and location reference and source-defined stock measure, units, source record, timestamps and freshness where supplied. Do not equate on-hand, available or reserved stock, invent a value, infer current stock from an old record or treat missing data as zero. Show only authorised existing data; distinguish missing, stale and unavailable information where it is safe to do so. No operational writes, inventory adjustments or replenishment. Customer inventory source, schemas, permitted locations and exact quantity definitions remain subject to technical discovery.
+**Business rules:** Search only within the user's authorised customer/tenant and location scope. Match exact identifiers first; distinguish shipment, exception, ticket, product/SKU and location types; allow selection among permitted matches. For inventory results, preserve the SKU and location reference and source-defined stock measure, units, source record, timestamps and freshness where supplied. Do not equate on-hand, available or reserved stock, invent a value, infer current stock from an old record or treat missing data as zero. Show only authorised existing data; distinguish missing, stale and unavailable information where it is safe to do so. No operational writes, inventory adjustments or replenishment. Customer inventory source, schemas, permitted locations and exact quantity definitions remain subject to technical discovery. Contextual comparison preserves the alert SKU, destination, shortage estimate, rule horizon and evaluation time; filter by authorised location type. Display distinct stock measures, units, provenance and freshness; transferability/recommendation governed by FR-010. Do not equate on-hand with transferable stock, reveal unauthorised locations or aggregate incompatible observations.
 
 **Acceptance criteria:**
 - Given a valid accessible shipment, exception or ticket ID, when searched, then the correct record type and available links appear.
@@ -74,12 +75,13 @@ Each requirement includes persona, story, business rules and measurable acceptan
 - Given a valid accessible store or warehouse ID, when searched, then existing authorised stock records at that location are returned; with a SKU filter, only matching authorised records are shown.
 - Given ambiguous accessible matches, then the user can distinguish the record types or SKU/location combinations and select the intended record.
 - Given a missing quantity, timestamp or source record, then the result shows the relevant gap as unknown/missing; stale or unavailable information is labelled and no current quantity is inferred.
+- Given an authorised shortage alert, when stock comparison is opened, then its existing SKU/context is preserved and only accessible matching store/warehouse observations appear, with distinct source measures, units, provenance and known times; a no-accessible-observations state does not imply zero stock.
 - Given a nonexistent or unauthorised identifier, then a generic no-accessible-match response is shown without disclosing record existence, location, stock or another tenant's data.
 
 ### FR-003: Unified investigation workspace (Must; MVP-01)
 **Story:** As an Operations Coordinator, I want the relevant linked shipment, exceptions, tickets and source events together so I can understand context.
-**Rules:** One shipment may have multiple distinct exception episodes; maintain raw values and source-specific events; don't conflate episodes; retain missing relationships as unresolved; inventory evidence only where available/authorised; inventory search results may open a read-only SKU/location evidence view in the workspace, without assuming a shipment or exception link.
-**Acceptance:** Given a shipment with multiple episodes, when opened, then each episode is distinguishable and source events are inspectable. Given missing relationship or source data, then the workspace shows the gap without inventing a link. Given an authorised SKU/location result, then the workspace displays the available inventory evidence and its provenance; absent shipment/exception links remain unknown or not applicable. Given no data, then a clear empty state is shown.
+**Rules:** One shipment may have multiple distinct exception episodes; maintain raw values and source-specific events; don't conflate episodes; retain missing relationships as unresolved; inventory evidence only where available/authorised; inventory search results may open a read-only SKU/location evidence view in the workspace, without assuming a shipment or exception link. For shortage alerts, retain context in the comparison sub-view, enable original evidence review and return to alert without modifying it (CR-003); no unsupported transfer recommendation.
+**Acceptance:** Given a shipment with multiple episodes, when opened, then each episode is distinguishable and source events are inspectable. Given missing relationship or source data, then the workspace shows the gap without inventing a link. Given an authorised SKU/location result, then the workspace displays the available inventory evidence and its provenance; absent shipment/exception links remain unknown or not applicable. Given a permitted shortage alert, the comparison view retains the alert context, displays permitted comparison and recommendation evidence, and returns without acknowledgement or closure. Given no data, then a clear empty state is shown.
 
 ### FR-004: Source and freshness visibility (Must; MVP-02)
 **Story:** As an investigator, I want origin, timestamps and freshness displayed for each material fact so I can judge reliability.
@@ -111,11 +113,12 @@ Each requirement includes persona, story, business rules and measurable acceptan
 **Rules:** Validate citations against retrieved authorised source records and the claim; source references reveal record/source/timestamps; unsupported material facts are removed or explicitly unknown. No fake citations; do not reveal another tenant or restricted fields.
 **Acceptance:** Given a generated factual statement, then an authorised supporting source is inspectable. Given absent, invalid or contradictory support, then the claim is withheld or uncertainty clearly stated. Given access has been revoked, then reference content is not returned.
 
-### FR-010: Explainable risk detection and estimated store shortage (Must; MVP-05)
+### FR-010: Explainable risk detection, estimated store shortage and transfer recommendations (Must; MVP-05)
 
 **Stories:**
 - As an Inventory Planner, I want risk signals identified from existing timely data so I can investigate earlier.
 - As an Inventory Planner, I want an alert when a customer-approved deterministic rule estimates a store/SKU stock shortage using store inventory and demand information so I can assess whether to intervene.
+- As an Inventory Planner, I want to see how much each eligible alternative store/warehouse can transfer as of the latest valid data and an evidence-backed recommended source/quantity, so I can reduce manual manager calls and make a human decision (CR-003).
 
 **Rules:** Use deterministic customer-approved rules, versions and input provenance. Distinguish severity (estimated impact/urgency) from confidence (quality of evidence). Store-shortage estimates use only authorised existing store/SKU inventory measures, demand/requirements for a customer-defined time horizon, and relevant supply/receipt observations where provided and approved. Exact formula, units, thresholds, horizon, treatment of committed or incoming stock and freshness criteria require customer and engineering validation; expected supply must not be represented as received stock. Preserve source values and units, identify the estimate as rule-derived, and explain inputs, rule/version, evaluation time and assumptions specified by the approved rule. Missing/stale/conflicting critical inputs yield unknown/insufficient evidence; never infer demand, stock or a risk probability, or fabricate an input. No predictive ML model and no autonomous intervention.
 
@@ -124,6 +127,17 @@ Each requirement includes persona, story, business rules and measurable acceptan
 - Given authorised timely inventory and demand information for the same store/SKU, compatible units and an approved rule/horizon, when the rule determines a shortage risk, then the in-app risk alert identifies store, SKU, rule-derived estimate, horizon, input values, source references and evaluation time; it does not assert an observed stockout without evidence.
 - Given insufficient, stale or incompatible critical inputs, then uncertainty is displayed and no unsupported shortage or confirmed risk is asserted.
 - Given a disabled rule or no threshold match, then no corresponding risk alert is produced; distinguish evaluated no-match from not evaluated.
+
+**CR-003 transferability and recommendation rules:** Use valid authoritative available-to-transfer quantity if the customer supplies one and its context covers the SKU, source, destination and applicable time; otherwise derive only from sufficient authorised, compatible, fresh inputs under an approved versioned rule. Respect relevant donor stock, commitments/reservations, outstanding movements, local demand, protected safety/minimum stock, product/location movement eligibility, units/pack limits and dispatch limits. Deduct only non-overlapping obligations not already reflected in the source measure; never infer or treat missing inputs as zero, or assume incoming stock is physically available before verified receipt. Label source-reported vs rule-derived quantity, as-of timestamps, freshness, rule/version where applicable and original source references. An empty or unevaluated result is not a verified zero.
+
+Recommend an eligible source and quantity only when the destination shortage estimate and horizon are valid, compatible SKU/units, donor transferable quantity, destination eligibility and relevant dispatch/arrival constraints are verified, and customer-approved prioritisation/quantity rules apply. Suggested quantities must not exceed the documented remaining shortage or verified transferability, respect movement and package limits, and must protect donor requirements. If multiple sources later permitted under customer rules, cap combined suggestions to shortage and avoid double counting stock; no optimisation engine committed. Show shortage coverage, rationale, supporting evidence and timestamps. Display source-provided arrival information if available and authorised; do not invent transit time, costs, geography, or promise arrival. If critical inputs or applicable rule absent/stale/conflicting, withhold affected recommendation, explain evidence gaps, distinguish unverified from evaluated no eligible stock, and permit existing manual verification process. Re-evaluate on opening/refresh and source updates where supported; invalidate old recommendation after stale, changed, contradictory or revoked evidence, and recheck before action. Quantity is as-of information, not reserved or guaranteed availability. Human decides and executes only in existing customer system. No automatic transfer, allocation, reservation, replenishment, record edits or alert closure; FR-011 actual receipt verification remains independent. Exact formulas, source contracts, freshness/refresh limits, priority/eligibility and shipment constraints and technical feasibility require customer and engineering validation.
+
+**CR-003 acceptance criteria:**
+- Given an authorised valid available-to-transfer source observation or sufficient inputs and approved rule, show transferable quantity/units for eligible location, source-reported or rule-derived label, input references, as-of/evaluation times and freshness, applicable rule/version and reason.
+- Given mismatched stock measures, unknown protected stock or obligations, stale or conflicting critical inputs, or inappropriate source/rule, preserve original observations and mark transferability unknown/unverified; do not double count commitments, assume zero deductions, or imply receiving/transferability from carrier tracking alone.
+- Given a valid shortage and verified eligible source under approved rule, display recommended origin and quantity, coverage and rationale with evidence; quantity remains within shortage, donor transferable cap, pack/movement and donor protection constraints. A verified positive donor quantity but missing recommendation input does not establish a viable transfer.
+- Given no approved recommendation policy, unknown arrival/eligibility where required, missing evidence, or invalidated/revoked access, withhold recommendation and display permitted reason/unknown state without existence leakage. Distinguish evaluated zero from unverified quantity and no verified recommendation; do not show outdated quantity as current.
+- Given changed evidence and a refresh, re-evaluate or suppress affected suggestion; no stock is reserved, guaranteed, changed or transferred, no source-system action occurs, and no alert is automatically resolved. Actual receipt still requires FR-011 proof.
 
 ### FR-011: Alerts and operational notifications (Must in-app; Should email; MVP-05)
 
@@ -143,7 +157,7 @@ Each requirement includes persona, story, business rules and measurable acceptan
 
 ### FR-012: Role-based access and tenant isolation (Must; all MVP)
 **Story:** As a System Administrator, I want users to access only permitted customer information so that tenant data is protected.
-**Rules:** Default deny; tenant and role enforced server-side for search, APIs, connectors, alerts, summaries, logs and caches; least privilege; revoke access promptly; auditable access and configuration changes; no cross-tenant retrieval or disclosure.
+**Rules:** Default deny; tenant and role enforced server-side for search, APIs, connectors, alerts, summaries, comparison/recommendation views, source references, logs and caches; least privilege; revoke access promptly; auditable access and configuration changes; no cross-tenant retrieval or disclosure.
 **Acceptance:** Given two tenants with overlapping IDs, when user A requests tenant B's data via any path, then no record or existence information is disclosed. Given revoked permissions, then subsequent requests are denied, including AI and cached retrieval. Given an authorised action, then the relevant audit event is recorded without sensitive payload leakage.
 
 ## 6. Non-functional requirements (PRD-006)
@@ -185,7 +199,7 @@ All numeric targets are proposed design/pilot targets, not approved SLAs. Valida
 
 ## 7. Success measurement (PRD-007)
 
-See [KPI framework](../../project_workspace/07_KPI_and_Analytics/KPI_DEFINITIONS_AND_BASELINE.md). Northstar lookup 18.9 and reconciliation 31.9 minutes per applicable ticket are preliminary, distinct denominators, not additive. Proposed 50% reduction hypotheses: 9.45 and 15.95 min, respectively. Reopening reference 11.4% in simulation; no approved reduction commitment. Intervention lead time baseline unknown; +25% proposed hypothesis only after definition/baseline. In Meridian no complete denominator exists to validate proactive investigation rate. Measure active time, waiting and elapsed separately. Any monetary benefit requires actual attributable customer/Finance evidence. AI gates assess an evaluated set only and do not guarantee production accuracy.
+See [KPI framework](../../project_workspace/07_KPI_and_Analytics/KPI_DEFINITIONS_AND_BASELINE.md). Northstar lookup 18.9 and reconciliation 31.9 minutes per applicable ticket are preliminary, distinct denominators, not additive. Proposed 50% reduction hypotheses: 9.45 and 15.95 min, respectively. Reopening reference 11.4% in simulation; no approved reduction commitment. Intervention lead time baseline unknown; +25% proposed hypothesis only after definition/baseline. In Meridian no complete denominator exists to validate proactive investigation rate. Measure active time, waiting and elapsed separately. CR-003 measurement hypotheses: compare alternative-source lookup active time, manual store-manager verification/call count per eligible shortage investigation, recommendation eligibility/coverage and correct donor-stock protection against customer-verified evidence. Define denominators, timestamps, baseline and investigation outcome before evaluation; no numerical improvement commitment or validated baseline. Any monetary benefit requires actual attributable customer/Finance evidence. AI gates assess an evaluated set only and do not guarantee production accuracy.
 
 ## 8. Dependencies, risk and rollout (PRD-008)
 
@@ -193,6 +207,7 @@ See [KPI framework](../../project_workspace/07_KPI_and_Analytics/KPI_DEFINITIONS
 |---|---|---|
 | Source contracts, integration access, semantics and latency | James Carter / customer system owners | Authorised source inventory, field mapping and feasible connector plan |
 | Field authority, freshness, risk severity and routing rules | Thomas / Rachel / customer operators | Approved policy and adjudication workflow |
+| Transferability, donor protection, eligibility and recommendation policy (CR-003) | Customer inventory/transport owners / James Carter | Approved stock and obligation semantics, time/units, eligibility, capacity, prioritisation/quantity and arrival constraints; fresh authorised evidence and feasibility; no assumptions or fabricated inputs |
 | UX validation | Emily Rodriguez / representative operators | Tested core tasks, journeys and accessible prototypes |
 | AI quality, retrieval and cost | Priya Sharma | Evaluate deterministic alternative and AI grounding/security gates; no model architecture selection yet |
 | Privacy, identity and isolation | David Wilson | Threat model, security review, retention and pilot authorisation |
@@ -207,5 +222,6 @@ Pilot prerequisites: PM/VP design-baseline review (completed in simulation), dat
 - 2026-12-21: Awunti Elan explicitly approved PRD v1.0 as the conditional baseline for solution design and technical discovery, following the simulated VP review. No functional scope change. See [formal review](../reviews/prd-v1.0-review.md).
 - 2026-12-22: Awunti Elan approved change CR-001 (D-14) extending FR-002 to explicitly include read-only product/SKU and store/warehouse inventory search. FR-001 and FR-003 have limited consequential clarifications; the five MVP capabilities and 12 FR / 30 NFR totals remain unchanged. See [CR-001](../../project_workspace/13_Change_and_Decision_Records/CR-001_Inventory_Search.md). VP/technical/customer review is not inferred.
 - 2026-12-22: Awunti Elan approved CR-002 (D-18): FR-010 deterministic store/SKU stock-shortage estimation and FR-011 evidence-backed successful replacement receipt notifications from warehouse or alternative store. These are additions within MVP-05; no predictive model, source writes or autonomous action. See [CR-002](../../project_workspace/13_Change_and_Decision_Records/CR-002_Store_Shortage_and_Replacement_Notifications.md). No customer/VP/engineering sign-off inferred.
+- 2026-12-22: Awunti Elan approved CR-003 (D-21), revised UX-009 Option B: contextual alternative stock comparison, as-of transferable quantities and evidence-backed deterministic source/quantity recommendations (FR-002/003/010; supporting FR-001/004–007/012). Human execution only; no automation, reservation or guaranteed availability. Exact policy, data access, customer/VP/engineering/security validation pending. See [CR-003](../../project_workspace/13_Change_and_Decision_Records/CR-003_Alternative_Stock_Transfer_Recommendations.md). Five MVP capabilities, 12 FRs and 30 NFRs retained; conditional design/discovery only.
 - Delivery, budget, architecture and numerical targets remain unapproved.
 - Scope changes require explicit decision and traceability. Keep original data immutable and use only already available discovery/customer-supplied operational data. Missing facts remain unknown and are requested from the customer.

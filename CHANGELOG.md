@@ -1,5 +1,16 @@
 # Changelog
 
+## [prd-v1.3] - 2026-12-22
+
+### Added
+- CR-003 (D-21) PM-approved alternative stock comparison, as-of transferable quantities and evidence-backed deterministic source/quantity recommendations; frozen v1.3 design baseline.
+
+### Changed
+- FR-002/003/010, supporting FR-001/012, MVP descriptions, workflow, comparison wireframe, traceability, risk/dependencies and evaluation plans aligned. Keep stock constraints, provenance, timestamps, invalidation and human execution explicit.
+
+### Removed
+- Nothing. No operational datasets, prior frozen snapshots or FR/NFR counts changed. No guaranteed stock/arrival, reservations, transfer execution, customer/VP/engineering validation or implementation approval.
+
 ## [UX-transferability-recommendation-proposal] - 2026-12-22
 
 ### Added

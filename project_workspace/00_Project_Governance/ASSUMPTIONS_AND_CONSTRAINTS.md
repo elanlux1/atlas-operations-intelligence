@@ -38,3 +38,6 @@
 
 ## 2026-12-21 checkpoint
 The PRD v1.0 conditional design baseline was approved by the PM. Architecture, performance commitments, investment and delivery remain unapproved. No change to the evidence restrictions.
+
+## 2026-12-22 checkpoint (CR-003)
+PM approved PRD v1.3 transferability and recommendation design scope. Actual transferable inventory fields, donor stock protection, commitments, eligibility, dispatch/arrival constraints, freshness and prioritisation policy are unknown until customer validation. No guarantee of stock availability, transfer action or proven manager-call/time savings.
