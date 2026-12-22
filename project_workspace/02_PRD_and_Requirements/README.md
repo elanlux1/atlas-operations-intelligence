@@ -1,3 +1,3 @@
 # PRD and requirements
 
-[Canonical PRD v1.0 design baseline](../../docs/prd/PRD.md), [frozen versions](../../docs/prd/versions/) and [traceability](REQUIREMENTS_TRACEABILITY.md). The canonical document includes 12 FRs, 30 NFRs, user stories, business rules and acceptance criteria. MVP scope approved in simulation; PRD conditionally approved for design and technical discovery. No implementation approval inferred.
+[Canonical PRD v1.1 design baseline](../../docs/prd/PRD.md), [frozen versions](../../docs/prd/versions/) and [traceability](REQUIREMENTS_TRACEABILITY.md). The canonical document includes 12 FRs, 30 NFRs, user stories, business rules and acceptance criteria. MVP scope approved in simulation; PRD conditionally approved for design and technical discovery. No implementation approval inferred.

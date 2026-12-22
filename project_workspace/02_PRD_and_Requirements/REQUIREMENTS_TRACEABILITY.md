@@ -1,12 +1,12 @@
-# Requirements traceability (PRD v1.0 design baseline)
+# Requirements traceability (PRD v1.1 design baseline)
 
 Replaces the candidate FR-01–FR-10 traceability from discovery. Detailed stories, rules and acceptance criteria are in [the canonical PRD](../../docs/prd/PRD.md). New three-digit IDs distinguish the current scope. PM approval for design/discovery on 2026-12-21; technical implementation readiness pending.
 
 | PRD ID | MVP | Discovery problem / evidence | Validation or measurement |
 |---|---|---|---|
 | FR-001 | 01 | Fragmented TMS/WMS/carrier records reported by Northstar; Meridian fragmented inventory and tracking | Connector authorisation, evidence integrity |
-| FR-002 | 01 | Manual lookup, inconsistent links | Correct ID search; lookup active time |
-| FR-003 | 01 | Separate operational systems and multiple exception episodes | Link accuracy and workspace task completion |
+| FR-002 | 01 | Manual lookup, inconsistent links; Meridian inventory/stock visibility and Inventory Planner need (CR-001) | Shipment/exception/ticket ID and SKU/location search; correct authorised results, stock provenance, no inferred quantity; lookup active time |
+| FR-003 | 01 | Separate operational systems, multiple exception episodes, SKU/location inventory evidence | Link accuracy and workspace task completion; no inferred shipment/exception relationship |
 | FR-004 | 02 | Delayed updates and uncertain status | Provenance/freshness display and audit |
 | FR-005 | 02 | Missing signals and incomplete links | Missing vs stale vs unavailable tests |
 | FR-006 | 03 | Conflicting system evidence | Rule precision/recall against adjudicated cases |

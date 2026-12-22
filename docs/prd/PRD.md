@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.0 (design baseline) |
-| Date | 2026-12-18 (draft); 2026-12-21 (conditional design approval) |
+| Version | 1.1 (design baseline; inventory search amendment) |
+| Date | 2026-12-18 (draft); 2026-12-21 (conditional design approval); 2026-12-22 (FR-002 change approved by PM) |
 | Owner | Awunti Elan, AI Product Manager (simulation) |
 | Product authority | Sarah Mitchell, VP Product (simulation) |
 | Sponsor | Daniel Brooks, COO (simulation) |
@@ -57,18 +57,29 @@ Each requirement includes persona, story, business rules and measurable acceptan
 
 ### FR-001: Read-only source integration (Must; MVP-01)
 **Story:** As an Operations Coordinator, I want authorised TMS, WMS and carrier evidence accessible in one place so I can avoid repeated manual lookups.
-**Business rules:** Tenant-scoped authorised read-only connectors; retain immutable source records/IDs, event and ingestion times; no writes to source systems; failures leave last-known evidence visibly stale; exact connectors and field mapping TBD.
+**Business rules:** Tenant-scoped authorised read-only connectors; retain immutable source records/IDs, event and ingestion times; no writes to source systems; failures leave last-known evidence visibly stale; exact connectors and field mapping TBD; for the approved FR-002 inventory lookup, assess authorised inventory/stock sources (including relevant WMS data) without assuming a new connector or production access.
 **Acceptance:** Given an authorised source and valid record, when retrieved, then its source ID, value, timestamps and tenant are retained. Given an unavailable source, when a workspace is requested, then available data remains accessible with the unavailable source identified. Given a write request, then it is rejected and no upstream record changes.
 
-### FR-002: Search by operational identifier (Must; MVP-01)
-**Story:** As an Operations Coordinator, I want to find an authorised shipment or related exception/ticket by identifier so I can open the correct investigation.
-**Rules:** Search only in authorised tenant; exact identifiers first; distinguish shipment, exception episode and ticket; ambiguity and missing links surfaced; no fabricated result.
-**Acceptance:** Given a valid accessible ID, when searched, then the correct record and available links appear. Given multiple matches, then user selects the correct type/record. Given nonexistent or unauthorised ID, then no data or existence information is leaked.
+### FR-002: Search by operational and inventory identifiers (Must; MVP-01)
+
+**Stories:**
+- As an Operations Coordinator, I want to find an authorised shipment, exception or ticket by identifier so I can open the correct investigation.
+- As an Inventory Planner, I want to search by product/SKU ID or store/warehouse ID, and optionally combine product and location, so I can find available inventory and stock records without manually searching multiple systems.
+
+**Business rules:** Search only within the user's authorised customer/tenant and location scope. Match exact identifiers first; distinguish shipment, exception, ticket, product/SKU and location types; allow selection among permitted matches. For inventory results, preserve the SKU and location reference and source-defined stock measure, units, source record, timestamps and freshness where supplied. Do not equate on-hand, available or reserved stock, invent a value, infer current stock from an old record or treat missing data as zero. Show only authorised existing data; distinguish missing, stale and unavailable information where it is safe to do so. No operational writes, inventory adjustments or replenishment. Customer inventory source, schemas, permitted locations and exact quantity definitions remain subject to technical discovery.
+
+**Acceptance criteria:**
+- Given a valid accessible shipment, exception or ticket ID, when searched, then the correct record type and available links appear.
+- Given a valid accessible product/SKU ID, when searched, then existing authorised stock records are returned with their product and location context, source-defined quantity and units where supplied, and provenance/freshness.
+- Given a valid accessible store or warehouse ID, when searched, then existing authorised stock records at that location are returned; with a SKU filter, only matching authorised records are shown.
+- Given ambiguous accessible matches, then the user can distinguish the record types or SKU/location combinations and select the intended record.
+- Given a missing quantity, timestamp or source record, then the result shows the relevant gap as unknown/missing; stale or unavailable information is labelled and no current quantity is inferred.
+- Given a nonexistent or unauthorised identifier, then a generic no-accessible-match response is shown without disclosing record existence, location, stock or another tenant's data.
 
 ### FR-003: Unified investigation workspace (Must; MVP-01)
 **Story:** As an Operations Coordinator, I want the relevant linked shipment, exceptions, tickets and source events together so I can understand context.
-**Rules:** One shipment may have multiple distinct exception episodes; maintain raw values and source-specific events; don't conflate episodes; retain missing relationships as unresolved; inventory evidence only where available/authorised.
-**Acceptance:** Given a shipment with multiple episodes, when opened, then each episode is distinguishable and source events are inspectable. Given missing relationship or source data, then the workspace shows the gap without inventing a link. Given no data, then a clear empty state is shown.
+**Rules:** One shipment may have multiple distinct exception episodes; maintain raw values and source-specific events; don't conflate episodes; retain missing relationships as unresolved; inventory evidence only where available/authorised; inventory search results may open a read-only SKU/location evidence view in the workspace, without assuming a shipment or exception link.
+**Acceptance:** Given a shipment with multiple episodes, when opened, then each episode is distinguishable and source events are inspectable. Given missing relationship or source data, then the workspace shows the gap without inventing a link. Given an authorised SKU/location result, then the workspace displays the available inventory evidence and its provenance; absent shipment/exception links remain unknown or not applicable. Given no data, then a clear empty state is shown.
 
 ### FR-004: Source and freshness visibility (Must; MVP-02)
 **Story:** As an investigator, I want origin, timestamps and freshness displayed for each material fact so I can judge reliability.
@@ -174,5 +185,6 @@ Pilot prerequisites: PM/VP design-baseline review (completed in simulation), dat
 
 - MVP scope approved by Awunti Elan and Sarah Mitchell in role-play; no additional scope inferred.
 - 2026-12-21: Awunti Elan explicitly approved PRD v1.0 as the conditional baseline for solution design and technical discovery, following the simulated VP review. No functional scope change. See [formal review](../reviews/prd-v1.0-review.md).
+- 2026-12-22: Awunti Elan approved change CR-001 (D-14) extending FR-002 to explicitly include read-only product/SKU and store/warehouse inventory search. FR-001 and FR-003 have limited consequential clarifications; the five MVP capabilities and 12 FR / 30 NFR totals remain unchanged. See [CR-001](../../project_workspace/13_Change_and_Decision_Records/CR-001_Inventory_Search.md). VP/technical/customer review is not inferred.
 - Delivery, budget, architecture and numerical targets remain unapproved.
 - Scope changes require explicit decision and traceability. Keep original data immutable and use only already available discovery/customer-supplied operational data. Missing facts remain unknown and are requested from the customer.

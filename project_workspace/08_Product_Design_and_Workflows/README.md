@@ -7,4 +7,4 @@
 - [Low-fidelity wireframes](LOW_FIDELITY_WIREFRAMES.md): text layouts, interaction states and FR traceability.
 - [UX validation plan](UX_VALIDATION_PLAN.md): proposed usability tasks, accessibility checks and review gates.
 
-Canonical requirements: [PRD v1.0](../../docs/prd/PRD.md). Formal design sign-off and representative user validation remain pending.
+Canonical requirements: [PRD v1.1](../../docs/prd/PRD.md). CR-001 inventory/stock search was approved by the PM on 2026-12-22 and incorporated into search, workspace, user flows and validation. Formal design sign-off and representative user validation remain pending.

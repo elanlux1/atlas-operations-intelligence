@@ -9,6 +9,7 @@ Review the low-fidelity flows with Operations Coordinators and Inventory Planner
 | Task | Persona | Success condition | Traceability |
 |---|---|---|---|
 | Find existing authorised record by ID | Coordinator | Correctly selects record/episode without assistance | FR-002–003 |
+| Locate stock by SKU or store/warehouse ID | Inventory Planner | Selects authorised SKU/location stock records; distinguishes units, measure, provenance, freshness and unknown without inferring quantities | FR-002–005, FR-012 |
 | Interpret missing/stale/unavailable data | Coordinator / Planner | Explains what is known, unknown and how to verify | FR-004–005 |
 | Investigate cross-source conflict | Coordinator | Locates original values, timestamps and authority rule or explains unresolved state | FR-006–007 |
 | Verify optional AI summary | Coordinator | Checks material factual claims against accessible source refs; continues without AI if unavailable | FR-008–009 |

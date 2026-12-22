@@ -1,5 +1,17 @@
 # Changelog
 
+## [prd-v1.1] - 2026-12-22
+
+### Added
+- CR-001 and D-14: PM-approved inventory search amendment, with SKU and store/warehouse identifier searches, optional combined filtering, and associated acceptance criteria.
+- Frozen v1.1 design baseline; preserved the original v1.0 snapshots and review.
+
+### Changed
+- FR-002 is explicit; FR-001/FR-003 aligned only where necessary for authorised inventory sources and result display. Updated UX flow, search/workspace wireframes, persona, traceability and validation plan.
+
+### Status
+- Conditional design and discovery approval only. Five MVP capabilities, 12 FRs and 30 NFRs retained; no operational data created or changed. Technical, source access, user and security validation remain open.
+
 ## [prd-v1.0-design-approved] - 2026-12-21
 
 - Recorded explicit PM approval of PRD v1.0 for solution design and technical discovery only; preserved the earlier frozen draft and created the approval snapshot.

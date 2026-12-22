@@ -1,6 +1,6 @@
 # UX-002: Low-fidelity wireframes
 
-Status: proposed structure, 2026-12-21. These are schematic text wireframes, not implemented screens. Labels represent UI fields only, not invented operational values, records or alerts. Empty/no-record state is shown when source data is not supplied. No generated operational data, no assumption of customer system access.
+Status: proposed structure, updated 2026-12-22 for PM-approved CR-001. These are schematic text wireframes, not implemented screens. Labels represent UI fields only, not invented operational values, records or alerts. Empty/no-record state is shown when source data is not supplied. No generated operational data, no assumption of customer system access.
 
 ## Screen 1: Search
 
@@ -9,18 +9,19 @@ Status: proposed structure, 2026-12-21. These are schematic text wireframes, not
 | ATLAS                         Search   Alerts   [Authorised user] |
 +------------------------------------------------------------------+
 | Find an operational record                                       |
-| [ Shipment / Exception / Ticket ID                            ]  |
+| [Record type: Shipment / Exception / Ticket / SKU / Location]    |
+| [Identifier]       [Optional SKU or store/warehouse filter]     |
 | [Search]                                                         |
 |                                                                  |
 | Results (authorised records only)                                |
 | +----------------------------------------------------------------+
-| | Record type | Identifier | Linked episode | Open               |
+| | Record type | Identifier | Episode or SKU/location | Open     |
 | | Search to find a record.                                      |
 | +----------------------------------------------------------------+
 | No accessible match? Check identifier or contact your admin.      |
 +------------------------------------------------------------------+
 ```
-FR-001–003, FR-012. Search does not expose an unauthorised record's existence. User may choose among authorised ambiguous matches. No new record creation.
+FR-001–003, FR-012. Search does not expose an unauthorised record's existence. User may choose among authorised ambiguous matches. SKU ID and store/warehouse ID search return permitted existing stock records, with source-defined stock measure, units, source, timestamp and freshness where supplied. Missing stock is unknown, not zero. No new record creation.
 
 ## Screen 2: Investigation workspace
 
@@ -29,7 +30,7 @@ FR-001–003, FR-012. Search does not expose an unauthorised record's existence.
 | ATLAS                Search              Alerts        [User]    |
 +------------------------------------------------------------------+
 | < Back to search         Investigation                           |
-| Record ID [from linked record]    Episode [select if applicable] |
+| Record ID / SKU and location     Episode [select if applicable]  |
 | Source availability [individual source status]                   |
 +--------------------------------------------+---------------------+
 | EVIDENCE                                   | INVESTIGATION       |
@@ -38,6 +39,7 @@ FR-001–003, FR-012. Search does not expose an unauthorised record's existence.
 |                                            | Facts / conflicts   |
 | Linked records / event chronology          | / unknowns          |
 | [Shipment, exception, ticket, events]     | [Evidence links]    |
+| [Inventory quantity/units if supplied]    |                     |
 |                                            |                     |
 | Missing / stale / conflict indicators      | Available only if   |
 | [Inspect source evidence]                  | enabled/authorised  |
@@ -45,7 +47,7 @@ FR-001–003, FR-012. Search does not expose an unauthorised record's existence.
 | Review evidence and continue in existing operational system.      |
 +------------------------------------------------------------------+
 ```
-FR-003–009, FR-012. Timestamp semantics explicitly labelled. Missing links remain missing; unavailable sources display last-known evidence if authorised and clearly stale. Summary is Should, can be hidden when disabled. User continues without AI.
+FR-003–009, FR-012. Timestamp semantics explicitly labelled. Missing links remain missing; SKU/location result may have no shipment or exception link. Display only source-defined stock quantities/units; do not treat on-hand, available and reserved as equivalent. Unavailable sources display last-known evidence if authorised and clearly stale. Summary is Should, can be hidden when disabled. User continues without AI.
 
 ## Screen 3: Evidence detail and comparison
 

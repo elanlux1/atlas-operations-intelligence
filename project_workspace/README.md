@@ -1,6 +1,6 @@
 # Project workspace
 
-Fictional enterprise AI product simulation. Canonical current document is [PRD v1.0 design baseline](../docs/prd/PRD.md). MVP scope approved in simulation, PRD conditionally approved for design and technical discovery. Original discovery files and derived results are simulation-only, never production evidence. Strict approved policy: use existing or customer-supplied data, never manufacture missing records.
+Fictional enterprise AI product simulation. Canonical current document is [PRD v1.1 design baseline](../docs/prd/PRD.md). MVP scope approved in simulation, PRD conditionally approved for design and technical discovery. Original discovery files and derived results are simulation-only, never production evidence. Strict approved policy: use existing or customer-supplied data, never manufacture missing records.
 
 | Folder | Current content or status |
 |---|---|

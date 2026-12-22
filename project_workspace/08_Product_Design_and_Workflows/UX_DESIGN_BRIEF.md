@@ -1,6 +1,6 @@
 # UX-001: Product design brief and task flows
 
-Date: 2026-12-21. Status: first design proposal for review; not validated. Simulated UX lead: Emily Rodriguez. Product owner: Awunti Elan. PRD v1.0 authorised for design/discovery only. No new operational data, no actual user interviews, no build commitment.
+Date: 2026-12-21. Status: first design proposal for review; not validated. Simulated UX lead: Emily Rodriguez. Product owner: Awunti Elan. PRD v1.1 (CR-001) authorised for design/discovery only. No new operational data, no actual user interviews, no build commitment.
 
 ## Objective
 
@@ -20,8 +20,8 @@ Help operations staff establish a defensible picture of a shipment/disruption wi
 
 | Entry / screen | Primary persona | Purpose | Requirements |
 |---|---|---|---|
-| Search | Operations Coordinator, Customer Service Agent | Find authorised shipment, exception or ticket by ID | FR-001–003, FR-012 |
-| Investigation workspace | Operations Coordinator | Linked episodes and source evidence; status, freshness and uncertainty | FR-003–007, FR-012 |
+| Search | Operations Coordinator, Inventory Planner, Customer Service Agent | Find authorised shipment, exception, ticket, product/SKU or store/warehouse stock records by ID | FR-001–003, FR-012 |
+| Investigation workspace | Operations Coordinator | Linked episodes or selected SKU/location inventory evidence; status, freshness and uncertainty | FR-003–007, FR-012 |
 | Evidence detail/comparison | Operations Coordinator, Inventory Planner | Inspect records, compare comparable observations and authority rule | FR-004–007, FR-012 |
 | Optional summary panel | Operations Coordinator | Inspect cited AI synthesis or continue manually | FR-008–009, FR-012 |
 | Alerts | Inventory Planner, Operations Manager | See entitled rule-triggered risk items and prioritise | FR-010–012 |
@@ -41,7 +41,11 @@ Role-to-screen mapping is a design hypothesis, not a permissions matrix. Authori
 
 Alternate paths: no permitted match (generic response); several episode links; missing link; source outage; unknown timestamp; unapproved authority rule; optional summary timeout or revoked reference access.
 
-## Flow B: Investigate proactive risk (Inventory Planner)
+## Flow B: Search inventory and investigate proactive risk (Inventory Planner)
+
+**Search entry:** Select Product/SKU or Store/Warehouse search, enter the authorised identifier, optionally refine by SKU/location, and open the permitted inventory evidence in the investigation workspace. Display source-defined stock quantity/units, location, timestamp and freshness where actually supplied. Distinguish missing, stale and unavailable without treating unknown as zero. No required shipment or exception link. The user can also enter from an in-app alert.
+
+**Alert entry:**
 
 1. Open in-app alerts filtered to authorised scope.
 2. Choose a risk item using separate severity and confidence fields. Do not treat confidence as severity or as a prediction probability.
@@ -56,4 +60,4 @@ Alternate paths: no permitted match (generic response); several episode links; m
 
 ## Decisions for review
 
-Approve proposed screen structure and design priority before detailed visual design. Need representative users to validate task vocabulary, episode selection, severity/confidence understanding, evidence detail and actual work environment. Confirm source/identity/alert policy with customer and technical teams. All proposed UI decisions can change following review; no PRD scope expansion.
+CR-001 search amendment approved by PM on 2026-12-22. Remaining screen structure and detailed visual design still need review. Need representative users to validate task vocabulary, episode selection, severity/confidence understanding, evidence detail and actual work environment. Confirm source/identity/alert policy with customer and technical teams. All proposed UI decisions can change following review; no PRD scope expansion.
