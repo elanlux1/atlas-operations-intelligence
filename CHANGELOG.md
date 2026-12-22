@@ -1,5 +1,16 @@
 # Changelog
 
+## [UX-direction-signoff] - 2026-12-22
+
+### Added
+- D-24 explicit PM overall layout approval and simulated VP Sarah Mitchell document review against PRD v1.4, six functional views and PX-001; conditional technical-discovery handover.
+
+### Changed
+- Clarified stock search result evidence, origin-aware workspace return path, separate alert/receipt and no-evidence states, and existing optional email priority in low-fidelity designs. Updated phase/gates and governance.
+
+### Removed
+- Nothing. No PRD, frozen versions or operational data changed. User, customer, engineering/security feasibility, funding, delivery and local IDE or deployment access not approved.
+
 ## [UX-navigation-and-risk-trace] - 2026-12-22
 
 ### Added

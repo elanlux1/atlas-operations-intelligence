@@ -32,7 +32,7 @@ Review the low-fidelity flows with Operations Coordinators and Inventory Planner
 - Review D-23 simplified navigation using comparable current-workflow and proposed task walkthroughs. Count meaningful transitions, active time and unassisted completions for eligible attempted tasks, distinguish incomplete/unknown, capture accessibility/help and rework. Evaluate real permitted adoption only if pilot authorised, accounting for eligible task opportunity. See [PX-001](../07_KPI_and_Analytics/PRODUCT_RISK_EVALUATION_TRACE_REGISTER.md) for risks, metrics and review cadence.
 - Evaluate keyboard focus, contrast, semantics, zoom/reflow and screen reader access against the proposed WCAG 2.2 AA target; technical accessibility review later.
 - User tests alone cannot prove access control, AI grounding, alert correctness or source integration. Route those to engineering/AI/security evaluation.
-- Exit to detailed design: PM and simulated UX lead review task flow, screen structure, labels and scope; representative users validate or identify necessary changes; customer/engineering/security confirm unresolved dependencies or record explicit open gates. Obtain explicit PM approval of the design direction before committing delivery.
+- Exit to detailed design: PM and simulated UX lead review task flow, screen structure, labels and scope; representative users validate or identify necessary changes; customer/engineering/security confirm unresolved dependencies or record explicit open gates. PM direction approval and simulated VP design review recorded D-24; this satisfies direction handover only. Complete user/technical/security validation and obtain separate implementation approval before committing delivery.
 
 ## Open decisions
 

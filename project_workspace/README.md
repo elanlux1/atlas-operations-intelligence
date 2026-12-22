@@ -12,7 +12,7 @@ Fictional enterprise AI product simulation. Canonical current document is [PRD v
 | 05_Internal_Atlas_Operations | Separate internal discovery |
 | 06_Data_Dictionary_and_Schemas | Accepted Option A proposed Northstar data model |
 | 07_KPI_and_Analytics | KPI definitions, provisional targets and product risk/evaluation trace |
-| 08_Product_Design_and_Workflows | Personas, proposed flows, wireframes and UX validation plan |
+| 08_Product_Design_and_Workflows | Personas, approved UX design direction/wireframes, validation pending |
 | 09_Technical_and_AI_Architecture | Technical discovery pending |
 | 10_Security_and_Compliance | Review pending |
 | 11_Testing_and_Pilot | Evaluation and pilot design pending |

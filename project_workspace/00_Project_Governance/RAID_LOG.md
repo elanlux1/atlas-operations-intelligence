@@ -20,7 +20,7 @@
 | I-03 | Issue | Northstar blank and broken exception references | Customer/source owner | Retain flags, request authorised clarification |
 | D-01 | Dependency | Engineering/AI feasibility & integration design | James / Priya | Pending |
 | D-02 | Dependency | Security/privacy review | David | Pending |
-| D-03 | Dependency | UX and user testing | Emily Rodriguez | Pending |
+| D-03 | Dependency | UX and user testing | Emily Rodriguez | Direction signed off D-24; representative user/accessibility validation and detailed visual design pending |
 | D-04 | Dependency | Sponsor investment and implementation decision | Daniel / Engineering | Pending; PM design-baseline approval completed 2026-12-21 |
 
 [PX-001 product risk, evaluation and growth trace register](../07_KPI_and_Analytics/PRODUCT_RISK_EVALUATION_TRACE_REGISTER.md) links risks to goals, future instrumentation, evaluation and remediation. All live metrics unknown; no outcomes asserted.

@@ -1,12 +1,12 @@
 # UX-002: Low-fidelity wireframes
 
-Status: design directions and proposals, updated 2026-12-22 for PM-approved CR-001–004 and Screen 5/6 direction. These are schematic text wireframes, not implemented screens. Labels represent UI fields only, not invented operational values, records or alerts. Empty/no-record state is shown when source data is not supplied. No generated operational data, no assumption of customer system access.
+Status: overall six-screen direction approved by PM and reviewed by simulated VP (D-24) on 2026-12-22; conditional technical discovery only. Updated minor presentation clarifications within PRD v1.4. These are schematic text wireframes, not implemented screens. Labels represent UI fields only, not invented operational values, records or alerts. Empty/no-record state is shown when source data is not supplied. No generated operational data, no assumption of customer system access.
 
 ## Approved primary navigation (D-23)
 
 Operational navigation contains Search, Investigations, Alerts. Screen 3 and Screen 5 show contextual details, not required top-level steps. My investigations (Should) is inside Investigations; Administration is separate for authorised roles only. Retain all six functional views and permission-scoped context/return paths. No new PRD scope.
 
-## Screen 1: Search
+## Screen 1: Search (layout direction approved)
 
 ```text
 +------------------------------------------------------------------+
@@ -20,7 +20,9 @@ Operational navigation contains Search, Investigations, Alerts. Screen 3 and Scr
 | Results (authorised records only)                                |
 | +----------------------------------------------------------------+
 | | Record type | Identifier | Episode or SKU/location | Open     |
-| | Search to find a record.                                      |
+| | Search to find a record.                                       |
+| | Inventory match: SKU / location / stock measure / qty / units  |
+| | Source reference / event time / freshness (if supplied)         |
 | +----------------------------------------------------------------+
 | No accessible match? Check identifier or contact your admin.      |
 +------------------------------------------------------------------+
@@ -33,7 +35,7 @@ FR-001–003, FR-012. Search does not expose an unauthorised record's existence.
 +------------------------------------------------------------------+
 | ATLAS     Search      Investigations     Alerts      [User]       |
 +------------------------------------------------------------------+
-| < Back to search         Investigation                           |
+| < Back to originating view          Investigation                           |
 | Record ID / SKU and location     Episode [select if applicable]  |
 | Source availability [individual source status]                   |
 | Discrepancies (default) | All evidence | Timeline | Tracking     |
@@ -59,7 +61,7 @@ FR-001–003, FR-012. Search does not expose an unauthorised record's existence.
 | Review evidence and continue in existing operational system.      |
 +------------------------------------------------------------------+
 ```
-FR-001–009, FR-012. PM correction: explicitly display TMS plan and carrier portal/feed tracking evidence, not just source availability. Show original references, timestamps and freshness where supplied; planned and reported times remain separate; no inferred movement or fabricated tracking. Timestamp semantics explicitly labelled. Missing links remain missing; SKU/location result may have no shipment or exception link. Display only source-defined stock quantities/units; do not treat on-hand, available and reserved as equivalent. Unavailable sources display last-known evidence if authorised and clearly stale. Summary is Should, can be hidden when disabled. User continues without AI.
+FR-001–009, FR-012. PM correction: explicitly display TMS plan and carrier portal/feed tracking evidence, not just source availability. Show original references, timestamps and freshness where supplied; planned and reported times remain separate; no inferred movement or fabricated tracking. Timestamp semantics explicitly labelled. Missing links remain missing; SKU/location result may have no shipment or exception link. Display only source-defined stock quantities/units; do not treat on-hand, available and reserved as equivalent. Unavailable sources display last-known evidence if authorised and clearly stale. Summary is Should, can be hidden when disabled. User continues without AI. Return to originating Search, Alerts or permitted My investigations context; re-authorise and show a generic safe state if access changed.
 
 ### Screen 2 sub-view: My investigations / Save progress (CR-004 Should)
 
@@ -105,7 +107,7 @@ Default: information requiring attention (conflicts, missing/stale data, unresol
 ```
 FR-004–007, FR-009, FR-012. A/B labels are layout placeholders, not actual source facts. Display all relevant authorised observations (TMS/WMS/carrier portal or inventory sources). Compare only equivalent fields, event meanings, units, entity/location and time context. Distinguish consistent, conflict, not comparable and insufficient evidence; field-specific approved rule/version or unresolved. No automatic overwrite. Retain all visible conflicting evidence, explicit uncertainty and permissions. [Screen 3 review](SCREEN_03_REVIEW.md).
 
-## Screen 4: Alerts and operational updates (CR-002 approved)
+## Screen 4: Alerts and operational updates (layout direction and CR-002 approved)
 
 ```text
 +------------------------------------------------------------------+
@@ -115,7 +117,10 @@ FR-004–007, FR-009, FR-012. A/B labels are layout placeholders, not actual sou
 | [Filter: severity] [Filter: confidence] [Filter: authorised scope]|
 |                                                                  |
 | [Rule] | [Linked record] | [Detected] | [Severity] | [Confidence]|
-| No authorised alerts to display.                                 |
+| [State: not evaluated / limited coverage / no accessible alerts] |
+| [Evaluated no-match only for verified authorised scope]           |
+| Receipt view: SKU | Origin/destination | Requested/received qty   |
+| [Actual receipt timestamp/status if supplied] [Source evidence]  |
 | [Open alert when available]                                       |
 +------------------------------------------------------------------+
 ```
@@ -140,7 +145,7 @@ FR-010–012. Separate filters are proposed interaction design; labels and routi
 | Atlas does not perform operational interventions.                 |
 +------------------------------------------------------------------+
 ```
-For store shortage, include eligible input facts, units, estimate and rule-defined horizon, not invented or observed shortage. Stock replacement detail: origin and destination, SKU, requested and received quantities/units, actual destination receipt evidence/time and completion status. Carrier delivery alone does not establish complete stock receipt. FR-004–007, FR-010–012. Rules-based trigger only. No made-up probabilities. Insufficient evidence must not be presented as confirmed risk. Acknowledgement/escalation/email workflow not yet approved.
+For store shortage, include eligible input facts, units, estimate and rule-defined horizon, not invented or observed shortage. Stock replacement detail: origin and destination, SKU, requested and received quantities/units, actual destination receipt evidence/time and completion status. Carrier delivery alone does not establish complete stock receipt. FR-004–007, FR-010–012. Rules-based trigger only. No made-up probabilities. Insufficient evidence must not be presented as confirmed risk. Acknowledgement/escalation workflow not approved; email remains Should subject to customer/privacy policy, not a committed channel implementation.
 
 ### Screen 5 sub-view: Alternative stock comparison (UX-009 / CR-003 approved)
 

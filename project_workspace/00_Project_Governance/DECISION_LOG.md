@@ -17,5 +17,6 @@ See [canonical decision log](../../DECISIONS.md).
 | PD-011 | CR-003 contextual alternative stock comparison and as-of transferable quantity/recommendation (FR-002/003/010) | Approved by Awunti Elan 2026-12-22 for design/discovery; rule and feasibility validation pending |
 | PD-012 | CR-004 private saved investigation progress (FR-003 Should) | Approved by Awunti Elan 2026-12-22 for design/discovery; privacy, security and feasibility pending |
 | PD-013 | D-23 simplified entry navigation and contextual detail views | Approved by Awunti Elan 2026-12-22; track risks via PX-001; overall screen layout sign-off and testing pending |
+| PD-014 | D-24 overall six-screen UX direction and D-23 navigation, technical discovery handover | PM approved and simulated VP conditionally verified 2026-12-22; user, customer, engineering/security and investment gates pending |
 
 Preserve original data; do not infer missing facts or approvals.

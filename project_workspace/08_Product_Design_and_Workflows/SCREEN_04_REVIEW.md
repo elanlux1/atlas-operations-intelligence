@@ -1,6 +1,6 @@
 # UX-006: Screen 4 risk alerts list
 
-Status: Awunti Elan approved CR-002 store shortage estimate and successful replacement receipt notification amendments; updated screen direction proposed for review. Screen 3 Option B is approved design direction. No operational alert generated, no customer rules approved, no user tests run. PRD v1.2 FR-010–012.
+Status: Awunti Elan approved CR-002 store shortage estimate and successful replacement receipt notification amendments; overall screen layout direction subsequently approved by PM and conditionally reviewed by simulated VP (D-24, PRD v1.4). Screen 3 Option B is approved design direction. No operational alert generated, no customer rules approved, no user tests run. PRD v1.2 FR-010–012.
 
 ## Goal
 
@@ -38,4 +38,4 @@ In-app alerts and receipt notifications mandatory; email is Should, subject to p
 - Filters and navigation do not reveal another tenant or restricted record. Technical access tests remain required.
 - Prioritisation and deduplication rules need customer validation; no alert routing or escalation policy approved.
 
-CR-002 approved; final screen-layout review, prototype and user validation remain pending.
+CR-002 and screen layout direction approved; distinguish not evaluated/limited coverage, no accessible alerts, and evaluated no-match only for verified permitted scope. Detailed visual prototype, policy, usability and technical validation remain pending.
