@@ -11,7 +11,7 @@
 - [Screen 5 review](SCREEN_05_REVIEW.md): risk and receipt details; PM design direction approved.
 - [Screen 6 review](SCREEN_06_REVIEW.md): read-only source health, access/audit and authority-rule context; PM design direction approved.
 - [Competitive benchmark](../../docs/competitive-analysis/COMPETITIVE_BENCHMARK.md): public competitor documentation and proposed product opportunities; not scope approval.
-- [Alternative stock comparison](ALTERNATIVE_STOCK_COMPARISON_PROPOSAL.md): proposed contextual inventory comparison following competitor review; awaiting PM decision.
+- [Alternative stock comparison](ALTERNATIVE_STOCK_COMPARISON_PROPOSAL.md): revised proposed contextual inventory comparison with as-of transferable quantities and evidence-backed source/quantity recommendation; awaiting PM scope decision.
 - [UX validation plan](UX_VALIDATION_PLAN.md): proposed usability tasks, accessibility checks and review gates.
 
 Canonical requirements: [PRD v1.2](../../docs/prd/PRD.md). CR-001 inventory/stock search was approved by the PM on 2026-12-22 and incorporated into search, workspace, user flows and validation. CR-002 rule-based store shortage and stock replacement receipt notifications approved and incorporated. Formal design sign-off and representative user validation remain pending.

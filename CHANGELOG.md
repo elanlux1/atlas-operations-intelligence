@@ -1,5 +1,16 @@
 # Changelog
 
+## [UX-transferability-recommendation-proposal] - 2026-12-22
+
+### Added
+- PM-requested proposed available-to-transfer quantity and evidence-backed source/quantity recommendation in revised UX-009 Option B, with as-of freshness, protected donor stock, eligibility and uncertainty rules.
+
+### Changed
+- Updated UX index and next-phase status; transferability and recommendation remain pending PM scope approval and customer/engineering validation.
+
+### Removed
+- Nothing. No datasets, PRD requirements or frozen versions updated; no transfers, allocation or implementation authorised.
+
 ## [UX-alternative-stock-comparison-proposal] - 2026-12-22
 
 ### Added
