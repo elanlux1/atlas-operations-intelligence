@@ -1,5 +1,16 @@
 # Changelog
 
+## [UX-navigation-and-risk-trace] - 2026-12-22
+
+### Added
+- PX-001 risk, evaluation and growth trace register with goals, tracked drawbacks, metric definitions, proposed event schema, owners, review cadence and empty real-result log specification.
+
+### Changed
+- D-23 PM-approved three operational navigation entries (Search, Investigations, Alerts), six contextual functional views and separate role-scoped Administration. Linked risk and validation plans.
+
+### Removed
+- Nothing. No PRD v1.4 or prior frozen versions, operational datasets, approved numerical targets or implementation status changed. No fabricated traces or live results.
+
 ## [prd-v1.4] - 2026-12-22
 
 ### Added

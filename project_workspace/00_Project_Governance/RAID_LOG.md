@@ -10,6 +10,9 @@
 | R-06 | Risk | Synthetic support contamination | PM | Strict evidence policy approved; enforce every analysis |
 | R-07 | Risk | Stale or incompatible transferability inputs, double-counted obligations or unverified eligibility may cause unsafe donor-stock recommendations | Customer inventory/transport owners / James Carter | Open; approved rules, fresh evidence, invalidate/recheck, no automated action |
 | R-08 | Risk | Saved private drafts/notes can expose restricted evidence or stale recommendations after permission changes or interrupted saves | David Wilson / James Carter / customer data owners | Open; minimal reference storage, re-authorisation, refresh, retention, version conflict and security tests (CR-004 Should) |
+| R-09 | Risk | Excess navigation, context switching and repeated work can increase investigation effort | Emily / PM | Open; D-23 navigation approved; measure PX-001 TR-01/10 |
+| R-10 | Risk | Information overload, steep learning curve and abandonment reduce eligible adoption | Emily / PM / customer ops | Open; validate task completion/meaningful repeat usage (PX-001 TR-02) |
+| R-11 | Risk | Growing interface and integration complexity increases regression, deployment and support cost | James / PM | Open; reusable components/contracts, regression and support evidence (PX-001 TR-09) |
 | A-01 | Assumption | Common problem across target customers | PM | Initial simulated discovery, validate broader market |
 | A-02 | Assumption | Pilot timing/budget/capacity | Daniel Brooks / James Carter | Not committed |
 | I-01 | Issue | Production baseline and financial attribution absent | Customer / Finance | Open; no proven savings |
@@ -19,3 +22,5 @@
 | D-02 | Dependency | Security/privacy review | David | Pending |
 | D-03 | Dependency | UX and user testing | Emily Rodriguez | Pending |
 | D-04 | Dependency | Sponsor investment and implementation decision | Daniel / Engineering | Pending; PM design-baseline approval completed 2026-12-21 |
+
+[PX-001 product risk, evaluation and growth trace register](../07_KPI_and_Analytics/PRODUCT_RISK_EVALUATION_TRACE_REGISTER.md) links risks to goals, future instrumentation, evaluation and remediation. All live metrics unknown; no outcomes asserted.

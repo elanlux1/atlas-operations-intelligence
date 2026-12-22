@@ -4,7 +4,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 
 | Item | Status |
 |---|---|
-| Phase | Solution design and technical discovery; Screen 6 direction approved, competitive review completed, stock comparison and transfer recommendation plus private saved-progress design approved, overall UX sign-off pending |
+| Phase | Solution design and technical discovery; Screen 6 direction approved, competitive review completed, stock comparison and transfer recommendation plus private saved-progress design approved, simplified navigation approved, overall UX sign-off pending |
 | Living PRD | v1.4 (conditional design baseline; CR-004 private saved investigation progress approved as Should) |
 | MVP | Approved in simulation; architecture, funding, delivery and targets not approved |
 | Data | Existing discovery files only; no fabricated operational evidence |
@@ -25,6 +25,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | [Overall UX design review](project_workspace/08_Product_Design_and_Workflows/UX_DESIGN_REVIEW.md) | Consolidated design baseline and pending sign-off gates |
 | [Competitive benchmark](docs/competitive-analysis/COMPETITIVE_BENCHMARK.md) | Public product comparison, differentiation hypotheses and proposed roadmap opportunities |
 | [KPI framework](project_workspace/07_KPI_and_Analytics/KPI_DEFINITIONS_AND_BASELINE.md) | Definitions, simulation references and proposed targets |
+| [Product risk/evaluation trace register](project_workspace/07_KPI_and_Analytics/PRODUCT_RISK_EVALUATION_TRACE_REGISTER.md) | Risk-to-goal linkage, measurement specification and post-launch review plan; no live results |
 | [Governance](project_workspace/00_Project_Governance/) | Data provenance, decisions, risks and stakeholders |
 | [Next phase](project_workspace/12_Stakeholder_Reporting/NEXT_PHASE.md) | Readiness gates and outstanding tasks |
 | [Decision log](DECISIONS.md) / [Changelog](CHANGELOG.md) | Version and decision history |

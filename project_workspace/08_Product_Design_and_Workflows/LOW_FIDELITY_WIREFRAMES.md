@@ -2,11 +2,15 @@
 
 Status: design directions and proposals, updated 2026-12-22 for PM-approved CR-001–004 and Screen 5/6 direction. These are schematic text wireframes, not implemented screens. Labels represent UI fields only, not invented operational values, records or alerts. Empty/no-record state is shown when source data is not supplied. No generated operational data, no assumption of customer system access.
 
+## Approved primary navigation (D-23)
+
+Operational navigation contains Search, Investigations, Alerts. Screen 3 and Screen 5 show contextual details, not required top-level steps. My investigations (Should) is inside Investigations; Administration is separate for authorised roles only. Retain all six functional views and permission-scoped context/return paths. No new PRD scope.
+
 ## Screen 1: Search
 
 ```text
 +------------------------------------------------------------------+
-| ATLAS                         Search   Alerts   [Authorised user] |
+| ATLAS     Search      Investigations     Alerts      [User]       |
 +------------------------------------------------------------------+
 | Find an operational record                                       |
 | [Record type: Shipment / Exception / Ticket / SKU / Location]    |
@@ -27,7 +31,7 @@ FR-001–003, FR-012. Search does not expose an unauthorised record's existence.
 
 ```text
 +------------------------------------------------------------------+
-| ATLAS                Search              Alerts        [User]    |
+| ATLAS     Search      Investigations     Alerts      [User]       |
 +------------------------------------------------------------------+
 | < Back to search         Investigation                           |
 | Record ID / SKU and location     Episode [select if applicable]  |
@@ -105,7 +109,7 @@ FR-004–007, FR-009, FR-012. A/B labels are layout placeholders, not actual sou
 
 ```text
 +------------------------------------------------------------------+
-| ATLAS                          Search   Alerts   [Authorised user]|
+| ATLAS     Search      Investigations     Alerts      [User]       |
 +------------------------------------------------------------------+
 | [Risk alerts] [Stock replacement updates]                        |
 | [Filter: severity] [Filter: confidence] [Filter: authorised scope]|

@@ -29,4 +29,6 @@
 
 | D-22 | CR-004: UX-010 Option B private saved investigation progress as FR-003 Should sub-feature | PM approved 2026-12-22 | Awunti Elan; core workspace Must, minimal Atlas-owned private draft, customer privacy/technical/security validation pending; no source writes |
 
+| D-23 | Keep six functional views with three operational navigation entries (Search, Investigations, Alerts), separate permission-scoped Administration and contextual evidence/recommendation details | PM approved 2026-12-22 | Awunti Elan; UX simplification within existing PRD v1.4, no new scope or measured benefits; overall layout sign-off and user validation pending |
+
 Historical v0.1 decisions remain in Git history. Detailed analytical rules: [DR-001, DR-002, DR-003](project_workspace/13_Change_and_Decision_Records/).

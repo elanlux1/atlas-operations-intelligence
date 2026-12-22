@@ -13,6 +13,12 @@ Date: 2026-12-22. Emily Rodriguez / Awunti Elan (simulated roles). Portfolio sim
 
 View [wireframes](LOW_FIDELITY_WIREFRAMES.md), [task flows](UX_DESIGN_BRIEF.md), [UX-009](ALTERNATIVE_STOCK_COMPARISON_PROPOSAL.md), [UX-010](SAVED_INVESTIGATION_PROGRESS_PROPOSAL.md) and [PRD v1.4](../../docs/prd/PRD.md).
 
+## PM-approved navigation simplification (D-23)
+
+Three primary operational entries: **Search**, **Investigations**, **Alerts**. All six functional views retained; screen 3 evidence details open contextually from workspace, screen 5 alert/receipt and alternative-stock recommendation details open from alert/workspace while retaining context, private My investigations within Investigations if enabled. Administration/source health is separate and visible only with approved role access. Keep return paths, source/authority/time context, accessibility and no existence leakage. No forced six-step journey. No change to PRD v1.4 scope or delivery approval. Awunti Elan approved the navigation design on 2026-12-22; overall Screen 1/4 layout and consolidated design direction review still pending.
+
+Track impact via [PX-001 product risk, evaluation and growth trace register](../07_KPI_and_Analytics/PRODUCT_RISK_EVALUATION_TRACE_REGISTER.md): active time, transitions, completion, eligible adoption, trust, latency and secure scalable use. All outcomes unknown.
+
 ## Review and handover gates
 
 - Confirm Screen 1 and Screen 4 layouts and overall six-screen direction with both approved sub-views. This does not imply customer/user validation, complete detailed visual design, actual privileges or source access.
