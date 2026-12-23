@@ -1,5 +1,16 @@
 # Changelog
 
+## [private-access-hardening] - 2026-12-23
+
+### Added
+- Isolated HTTPS identity and database login checks, dedicated audit credentials and session denial tests.
+
+### Changed
+- Private reads now require a positive final audit decision.
+
+### Removed
+- Administrative connection fallback for the private audit writer.
+
 ## [search-access-review] - 2026-12-23
 
 ### Added

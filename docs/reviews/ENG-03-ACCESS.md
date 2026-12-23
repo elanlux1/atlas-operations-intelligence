@@ -35,3 +35,22 @@ For the first two rows, review the [private projection](../engineering/LOCAL_PER
 Record each decision in a restricted system with owner, date, scope, individual account, effective period, version and revocation owner. Keep credentials and personal information out of Git. Reference only non-sensitive decision IDs here.
 
 **Next review.** Start with Meridian exact SKU in one assigned store. Require scoped owner decisions and documented negative tests for denial, revocation between pages, stale browser state and audit failure. Record revision, commands, results and unresolved gaps for PM and Security. Keep unverified paths closed. A limited pass cannot complete ENG-03 or authorise ENG-04.
+
+## Follow-up security review · 2026-12-23
+
+**Hold remains.** PM authorised three isolated engineering tasks. The results below supersede the earlier test coverage assessment only. No user or location grants changed.
+
+| Check | Evidence at revision `1ae64f7` | Remaining limit |
+|---|---|---|
+| HTTPS identity | A private HTTPS client retrieved an existing Meridian observation only with a matching non-owner PostgreSQL login. An unbound account with the same application scope was denied. Revoking the database grant blocked the next request on the same connection. | One disposable login and test callback. Customer identity provisioning, multiple user connections and browser navigation remain unverified. |
+| Audit writer | A dedicated temporary login inserted redacted events independently of rollback. Reads, changes, deletion, truncation and switching to the administrator were denied. Losing insert permission invalidated the active session even after permission was restored. | Disposable storage. Encryption, key ownership, retention and deletion still require review. |
+| Session enforcement | Idle expiry and revocation immediately before the final audit decision returned empty denials. The private handler now honours the audit decision before returning rows. | Browser history, linked records, overlapping identifiers and revocation between pages remain unverified. |
+
+The security agent implemented the writer checks. The lead integrated and tested the changes. Ruff and strict mypy passed on the final backend build. All 14 tests passed in 109.548 seconds. Docker removed the disposable database and network.
+
+```sh
+docker build -t atlas-eng03-hardening .
+ATLAS_TEST_IMAGE=atlas-eng03-hardening ./scripts/security-check.sh
+```
+
+Next, request the Meridian owner’s scoped decision and IT and Security decisions listed above. Keep the public application limited to the disabled local preview and health endpoint.
