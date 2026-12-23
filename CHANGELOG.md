@@ -1,5 +1,16 @@
 # Changelog
 
+## [task-commit-messages] - 2026-12-23
+
+### Added
+- Repository commit-message hook, regression checks and setup instructions.
+
+### Changed
+- Future commits identify a single task and summarise the staged work.
+
+### Removed
+- Nothing. Existing commit history is unchanged.
+
 ## [local-permissions] - 2026-12-23
 
 ### Added

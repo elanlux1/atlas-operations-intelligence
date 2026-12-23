@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Check the subject against the staged Atlas task register."""
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+
+def staged(path):
+    return subprocess.check_output(["git", "show", ":" + path], text=True)
+
+
+def reject(reason):
+    sys.exit(f"Atlas commit rejected. {reason}\n"
+             "Example: ENG-02: Restrict inventory reads to assigned stores")
+
+
+subject = Path(sys.argv[1]).read_text(encoding="utf-8").partition("\n")[0]
+task, separator, summary = subject.partition(": ")
+if not separator:
+    reject("Start with a task reference followed by ': ' and a summary.")
+
+if re.fullmatch(r"ENG-\d{2,}", task):
+    register = staged("docs/engineering/DEVELOPMENT_BACKLOG.md")
+    if not re.search(rf"^\|\s*{task}\s*\|", register, re.M):
+        reject("Choose an engineering task in the staged backlog.")
+elif re.fullmatch(r"D-\d+", task):
+    if not re.search(rf"^\|\s*{task}\s*\|", staged("DECISIONS.md"), re.M):
+        reject("Choose a decision in the staged decision log.")
+elif not re.fullmatch(r"PRD v\d+\.\d+", task):
+    reject("Use an ENG task, D decision or PRD version.")
+
+words = re.findall(r"\w+", summary.casefold())
+if len(words) < 2 or all(w in {
+    "a", "all", "an", "and", "change", "changes", "code", "commit", "done",
+    "files", "fix", "fixes", "misc", "more", "progress", "stuff", "task",
+    "the", "update", "updates", "various", "wip", "work",
+} for w in words):
+    reject("Describe the specific change and what it affects.")
+
+prd = "docs/prd/PRD.md"
+if subprocess.check_output(["git", "diff", "--cached", "--name-only", "--", prd]):
+    if not task.startswith("PRD v"):
+        reject("Use the PRD version for changes to the living PRD.")
+    version = task.split()[1]
+    if staged(prd) != staged(f"docs/prd/versions/PRD-{version}.md"):
+        reject("The staged PRD and its version snapshot must match.")
+elif task.startswith("PRD v"):
+    reject("Reserve PRD version subjects for a staged PRD update.")

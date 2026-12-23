@@ -39,4 +39,6 @@
 
 | D-27 | ADR-001 candidate A, BL-001 backlog and bounded local historical demonstration development | PM approved 2026-12-23 | Awunti Elan; proceed via local VS Code Codex and specialised agents, ENG-00/01 first, ENG-02 security gate before data-serving UI; no external deployment, funding, live integration or optional AI approval |
 
+| D-28 | Task-specific commit subjects | PM requested enforcement from 2026-12-23 | One task per commit. Verify the reference and summary against staged changes. Local Git hook checks format and references. |
+
 Historical v0.1 decisions remain in Git history. Detailed analytical rules: [DR-001, DR-002, DR-003](project_workspace/13_Change_and_Decision_Records/).
