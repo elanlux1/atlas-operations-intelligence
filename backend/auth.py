@@ -8,6 +8,7 @@ from secrets import token_hex, token_urlsafe
 from threading import RLock
 from time import monotonic
 
+import psycopg
 from argon2 import PasswordHasher, Type
 from argon2.exceptions import InvalidHashError, VerificationError
 
@@ -38,6 +39,28 @@ class Event:
     correlation_id: str
 
 
+class AuditUnavailable(RuntimeError):
+    """Fixed public failure, without driver or connection details."""
+
+
+class PostgresAudit:
+    """One independent commit per event. Use a dedicated writer DSN."""
+
+    def __init__(self, dsn: str) -> None:
+        self._dsn = dsn
+
+    def __call__(self, event: Event) -> None:
+        with psycopg.connect(self._dsn, connect_timeout=5) as db:
+            db.execute("SET LOCAL ROLE atlas_audit_writer")
+            db.execute("SET LOCAL statement_timeout = '5s'")
+            db.execute("""
+                INSERT INTO atlas_audit.events
+                    (at, actor, tenant, version, action, allowed, correlation_id)
+                VALUES (%s, %s, %s, %s, %s, %s, %s)
+            """, (event.at, event.actor, event.tenant, event.version,
+                  event.action, event.allowed, event.correlation_id))
+
+
 @dataclass(slots=True, repr=False)
 class _Account:
     password_hash: str
@@ -54,14 +77,18 @@ class _Session:
 
 
 class Auth:
-    """Offline provisioning and bounded, in-memory audit for local tests only."""
+    """Offline provisioning with optional durable audit for the private harness."""
 
     IDLE = 900
     LIFETIME = 28800
     WINDOW = 60
     LIMIT = 5
 
-    def __init__(self, clock: Callable[[], float] = monotonic) -> None:
+    def __init__(
+        self, clock: Callable[[], float] = monotonic, *,
+        audit_sink: Callable[[Event], None] | None = None,
+    ) -> None:
+        self._audit_sink = audit_sink
         self._clock = clock
         self._lock = RLock()
         self._hasher = PasswordHasher(type=Type.ID)
@@ -78,12 +105,21 @@ class Auth:
             return tuple(self._events)
 
     def _record(self, account: _Account | None, action: str, allowed: bool) -> None:
-        self._events.append(Event(
+        event = Event(
             datetime.now(timezone.utc), account.actor if account else "anonymous",
             account.grant.tenant if account else None,
             account.grant.version if account else None,
             action, allowed, token_hex(16),
-        ))
+        )
+        if self._audit_sink is not None:
+            try:
+                self._audit_sink(event)
+            except Exception:
+                # A partially applied grant must never survive a failed commit.
+                self._sessions.clear()
+                self._accounts.clear()
+                raise AuditUnavailable("Audit unavailable") from None
+        self._events.append(event)
 
     def provision(self, name: str, password: str, grant: Grant) -> None:
         with self._lock:

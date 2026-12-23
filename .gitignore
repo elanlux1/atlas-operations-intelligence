@@ -15,3 +15,5 @@ __pycache__/
 pgdata/
 *.log
 .DS_Store
+
+.atlas-tls.*/

@@ -1,5 +1,16 @@
 # Changelog
 
+## [isolated-security-tests] - 2026-12-23
+
+### Added
+- Disposable PostgreSQL tests for a restricted login, independent audit commits and immediate revocation. Loopback HTTPS session checks use a temporary certificate.
+
+### Changed
+- Private authentication supports an optional PostgreSQL audit sink and denies access on audit failure. The local guide includes the isolated test command.
+
+### Removed
+- Nothing. No customer grants or operational routes were activated.
+
 ## [private-access-checks] - 2026-12-23
 
 ### Added

@@ -8,7 +8,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from auth import Auth
+from auth import AuditUnavailable, Auth
 
 ORIGIN = "https://localhost"
 COOKIE = "__Host-atlas"
@@ -21,7 +21,10 @@ class Login(BaseModel):
     password: str = Field(min_length=1, max_length=512)
 
 
-def private_app(auth: Auth, lookup: Callable[[str, str, str, str], list[dict[str, Any]]]) -> FastAPI:
+def private_app(auth: Auth, lookup: Callable[[str, str, str, str], list[dict[str, Any]]],
+                *, origin: str = ORIGIN) -> FastAPI:
+    if not origin.startswith("https://"):
+        raise ValueError("HTTPS required")
     app = FastAPI(openapi_url=None, docs_url=None, redoc_url=None)
     csrf_key = secrets.token_bytes(32)
 
@@ -31,9 +34,13 @@ def private_app(auth: Auth, lookup: Callable[[str, str, str, str], list[dict[str
     def denied() -> Response:
         return Response(status_code=404, headers=HEADERS)
 
+    @app.exception_handler(AuditUnavailable)
+    async def audit_failure(request: Request, error: AuditUnavailable) -> Response:
+        return denied()
+
     @app.post("/login")
     async def login(request: Request) -> Response:
-        if str(request.base_url) != ORIGIN + "/" or request.headers.get("origin") != ORIGIN:
+        if str(request.base_url) != origin + "/" or request.headers.get("origin") != origin:
             return denied()
         if request.headers.get("content-type") != "application/json" or request.query_params:
             return denied()
@@ -54,7 +61,7 @@ def private_app(auth: Auth, lookup: Callable[[str, str, str, str], list[dict[str
     @app.post("/logout")
     def logout(request: Request) -> Response:
         token = request.cookies.get(COOKIE, "")
-        if (str(request.base_url) != ORIGIN + "/" or request.headers.get("origin") != ORIGIN
+        if (str(request.base_url) != origin + "/" or request.headers.get("origin") != origin
                 or not token or not hmac.compare_digest(
                     request.headers.get("x-csrf-token", "").encode(), csrf(token).encode()
                 )):
@@ -73,7 +80,7 @@ def private_app(auth: Auth, lookup: Callable[[str, str, str, str], list[dict[str
         grant = auth.resolve(token)
         principal = auth.principal(token)
         rows = []
-        if (str(request.base_url) == ORIGIN + "/" and principal and grant
+        if (str(request.base_url) == origin + "/" and principal and grant
                 and grant.tenant == "meridian" and grant.role == "planner"
                 and action in ("search", "detail") and len(params.multi_items()) == 2
                 and set(params) == {"store", "id"} and params["store"] in grant.stores
