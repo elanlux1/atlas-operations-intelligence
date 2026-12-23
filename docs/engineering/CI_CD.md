@@ -16,3 +16,17 @@ Atlas is a fictional local demonstration. [D-27](../../DECISIONS.md) and the [ac
 ```
 
 Review failure logs before retrying. Do not waive denied-access tests or regenerate input hashes to fix a failure. Require the policy and integration checks in branch protection after review. Branch protection and merge settings are managed separately.
+
+## Local delivery (ENG-15)
+
+Every successful integration run starts the two built image IDs on temporary IPv4 loopback ports. No deploy job receives a registry token, production credentials, CSV mounts or database connectivity. The containers run with read-only filesystems, dropped capabilities and a temporary directory. The [smoke probes](../../scripts/smoke.py) check health, the restricted shell and denied routes. A failed check stops the candidate. A normal CI success also removes the candidate.
+
+To keep a candidate on a developer Mac after review, use a clean checkout and pass the full reviewed commit ID. Use a local Docker socket. This command reruns policy, build and test gates. It will refuse a different HEAD, a dirty tree or a CI environment.
+
+```sh
+./scripts/ci.sh --deploy-local <reviewed-full-commit-id>
+```
+
+Replace the placeholder including brackets. Save the two printed localhost URLs, revision, image IDs and stop command. The existing demonstration stays available on its original ports. To roll back, run the printed stop command for the candidate and return to the previous URLs. The candidate has no database migrations or persistent state. If interrupted, inspect `docker ps --filter label=atlas.delivery=local` and stop only the affected container IDs.
+
+The GitHub workflow rehearses delivery on the runner only. It never deploys to a developer machine. No service is exposed publicly. Hosting, a registry, deployment credentials, retention, production rollback and environment approvals require a separate decision.

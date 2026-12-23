@@ -1,5 +1,16 @@
 # Changelog
 
+## [local-delivery] - 2026-12-23
+
+### Added
+- Disposable delivery checks for the restricted web shell and health endpoint. Explicit local delivery requires a clean checkout and an exact reviewed revision.
+
+### Changed
+- CI starts the tested image IDs on temporary loopback ports and checks disabled routes before cleanup.
+
+### Removed
+- Nothing. No registry publication, data access, hosting or production rollout.
+
 ## [continuous-integration] - 2026-12-23
 
 ### Added
