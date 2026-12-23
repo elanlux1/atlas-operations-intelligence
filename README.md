@@ -28,6 +28,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | [Architecture proposal ADR-001](docs/engineering/ARCHITECTURE_PROPOSAL.md) | PM-approved architecture A for local demonstration; security and implementation validation pending |
 | [Development backlog BL-001](docs/engineering/DEVELOPMENT_BACKLOG.md) | PM-approved backlog order, dependencies, FR/NFR trace and demo vs MVP acceptance |
 | [Run locally](docs/engineering/LOCAL_RUN.md) | Docker setup, tests and offline historical import |
+| [Local permissions](docs/engineering/LOCAL_PERMISSIONS.md) | Five-role matrix, private test boundaries and pending approvals |
 | [Access proposal](docs/engineering/LOCAL_SECURITY_REVIEW.md) | ENG-02 private harness, review and remaining tests |
 | [Local implementation handoff](docs/engineering/LOCAL_IMPLEMENTATION_HANDOFF.md) | First executable VS Code Codex task, ENG-00/01; branch, evidence and review gates |
 | [Competitive benchmark](docs/competitive-analysis/COMPETITIVE_BENCHMARK.md) | Public product comparison, differentiation hypotheses and proposed roadmap opportunities |
@@ -38,3 +39,9 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | [Decision log](DECISIONS.md) / [Changelog](CHANGELOG.md) | Version and decision history |
 
 See [project workspace](project_workspace/README.md) for all 14 numbered folders. Bounded local implementation approved D-27; funding, full MVP validation and hosting/deployment remain separate decisions.
+
+## Commit messages
+
+Use one task per commit. Check `git diff --cached` and describe what changed. For example, `ENG-02: Restrict inventory reads to assigned stores`. Use a registered engineering task or decision ID. Versioned PRD changes use `PRD vX.Y: <summary>` with the matching staged snapshot.
+
+The [commit-msg hook](.githooks/commit-msg) uses Python 3 to check the reference and reject empty or generic summaries. Reviewers verify that the subject accurately describes the diff. Local Git settings do not travel with a clone. In a fresh checkout with no custom hooks, run `git config --local core.hooksPath .githooks` and `./scripts/test-commit-msg.sh` before staging any PRD update. If hooks are already configured, integrate the check with the existing hooks.

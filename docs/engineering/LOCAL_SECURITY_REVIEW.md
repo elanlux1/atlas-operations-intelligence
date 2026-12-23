@@ -68,3 +68,12 @@ Remaining gates include reviewed identities and entitlements, local TLS and brow
 ### Verification on 2026-12-23
 
 The dependency image passed pip check. Docker hit an I/O error exporting a subsequent image while host disk space was low. The read-only mount above used the installed dependencies and current source. PostgreSQL initially rejected a regrole constant in the grant constraint. After switching to to_regrole, Ruff passed, strict mypy reported no issues in eight files and unittest reported eight tests passed in 7.637 seconds. After disk space recovered, docker compose build importer succeeded. Running the same checks without the mount passed Ruff, strict mypy and all eight tests in 14.780 seconds. The remaining gates above are open. No operational routes were activated.
+
+## ENG-02 isolated transport, login and audit checks
+
+On 2026-12-23, `./scripts/security-check.sh` passed Ruff, strict mypy on 11 files and 12 tests in 68.578 seconds. The lead integrated TLS and the isolated runner. Backend/Data added the independent login test. The authentication agent implemented the PostgreSQL audit option and its tests.
+
+- HTTPS ran on an ephemeral container loopback port with TLS 1.2 minimum. A client rejected the untrusted certificate and plaintext failed. Explicit certificate trust enabled cookie login and CSRF-checked logout. The test used an empty lookup. Browser navigation and a deployed identity provider remain untested.
+- A separate PostgreSQL login read only the granted Meridian store. Raw data, edits, grant inspection and privileged role switches were denied. Revocation took effect on the existing connection. The data owner still needs to approve actual users, stores and field permissions.
+- An optional PostgreSQL sink committed pseudonymous events independently of a rolled-back transaction. The writer role could insert only. The test used an administrative connection with SET LOCAL ROLE for audit writes. A dedicated writer login, encrypted persistent storage, retention and deletion policy still require review. A failed write clears local accounts and sessions and requires offline provisioning again.
+- The script removed the disposable cluster and its audit events. No identity, grant, certificate, listener or audit storage was installed in the running demo. The health API remains isolated. The original gaps around Northstar location mapping, overlapping IDs, linked evidence and browser revalidation remain open.

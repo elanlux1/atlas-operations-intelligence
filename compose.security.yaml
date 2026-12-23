@@ -1,0 +1,20 @@
+# Use only via scripts/security-check.sh with a unique project name.
+services:
+  db:
+    environment:
+      POSTGRES_DB: atlas_security_test
+    volumes: !override
+      - type: tmpfs
+        target: /var/lib/postgresql/data
+        tmpfs:
+          size: 536870912
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "atlas_security_test"]
+  importer:
+    image: atlas-foundation-importer:latest
+    environment:
+      PGDATABASE: atlas_security_test
+      ATLAS_TLS_TEST: /tls
+    volumes:
+      - ./backend:/app:ro
+      - ${TLS_DIR:?Use scripts/security-check.sh}:/tls:ro

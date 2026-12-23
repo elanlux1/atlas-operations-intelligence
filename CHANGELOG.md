@@ -1,5 +1,38 @@
 # Changelog
 
+## [task-commit-messages] - 2026-12-23
+
+### Added
+- Repository commit-message hook, regression checks and setup instructions.
+
+### Changed
+- Future commits identify a single task and summarise the staged work.
+
+### Removed
+- Nothing. Existing commit history is unchanged.
+
+## [local-permissions] - 2026-12-23
+
+### Added
+- Five-role access matrix for both fictional tenants and private request tests including an unknown role.
+
+### Changed
+- Private stock reads check each result against the request, permitted fields and source manifest before returning any rows.
+
+### Removed
+- Nothing. No user grants, data routes or customer permissions changed.
+
+## [isolated-security-tests] - 2026-12-23
+
+### Added
+- Disposable PostgreSQL tests for a restricted login, independent audit commits and immediate revocation. Loopback HTTPS session checks use a temporary certificate.
+
+### Changed
+- Private authentication supports an optional PostgreSQL audit sink and denies access on audit failure. The local guide includes the isolated test command.
+
+### Removed
+- Nothing. No customer grants or operational routes were activated.
+
 ## [private-access-checks] - 2026-12-23
 
 ### Added

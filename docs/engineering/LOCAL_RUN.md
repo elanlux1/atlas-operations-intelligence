@@ -88,3 +88,11 @@ Historical import verified 59239 records
 The test verified 43,565 shipments, 1,865 exceptions, 1,169 tickets, 5,957 status events, 5,401 activities, 157 reopen events and 189 proactive and 936 reactive shortage cases. Ticket-to-exception checks found 1,121 valid references, 45 blanks and 3 broken references. One activity lacked a matching ticket and two conflicted on shipment. All three raw references were retained with null validated links.
 
 `docker compose up -d --build web` passed lint (one informational template-literal suggestion), TypeScript, build and the single Node HTTP test. The loopback GET returned the disabled-access page. `docker compose ps` showed only 127.0.0.1 ports 5173 and 8000, with a healthy unpublished database. `docker compose exec -T db postgres --version` returned PostgreSQL 17.12. These checks cover the shell and health endpoint only.
+
+## Isolated security checks
+
+Run `./scripts/security-check.sh` from the repository. This requires the cached `atlas-foundation-importer:latest` from `docker compose build importer`, the local PostgreSQL image, Compose with !override support, and OpenSSL. Rebuild the importer after changing dependency pins. No test accounts or certificates need to be supplied.
+
+The script uses a unique project, a random database password and a temporary PostgreSQL data directory in memory. It mounts the current backend and eight approved inputs read-only. Only the test container can reach its own loopback HTTPS listener. The script creates a short-lived certificate under an ignored directory and removes its test project and certificate files on exit. It makes no system trust changes.
+
+Use this script for the full suite. Ordinary importer tests skip the disposable login, audit database and TLS checks. Never set PGDATABASE to atlas_security_test on a shared cluster. The tests commit temporary roles and grants, then remove them. See the [security review](LOCAL_SECURITY_REVIEW.md) for limitations.
