@@ -208,13 +208,14 @@ class Auth:
             return None
         return account
 
-    def resolve(self, token: str) -> Grant | None:
+    def resolve(self, token: str, *, refresh: bool = True) -> Grant | None:
         with self._lock:
             account = self._current(token)
             self._record(account, "authenticate", account is not None)
             if account is None:
                 return None
-            self._sessions[self._key(token)].last_seen = self._clock()
+            if refresh:
+                self._sessions[self._key(token)].last_seen = self._clock()
             return account.grant
 
     def logout(self, token: str) -> None:
