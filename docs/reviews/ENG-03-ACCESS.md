@@ -68,3 +68,15 @@ Ran `python3 scripts/check-preview-browser.py` against the local preview on port
 | Security and privacy owners | Specify approved storage location, encryption at rest, key rotation, audit readers, retention period, backup expiry, deletion verification and incident owner. Confirm whether source references may appear in responses or logs. | No persistent audit store or new operational copies |
 
 Before releasing any records, verify an authorised browser session clears prior results on logout, timeout, reassignment and revocation, including Back, refresh and page changes. Require server-side revalidation and confirm restricted fields never reach the browser. The static check cannot exercise those cases.
+
+## Simulated decision review · 2026-12-23 · revision 2435c76
+
+**Keep Search disabled.** This desk review used the 14 passing private tests and closed preview checks above. No new tests, external approvals or customer evidence were obtained.
+
+| Perspective | Disposition | What changed and what would reopen the decision |
+|---|---|---|
+| Meridian | Hold access | The exact SKU test supports the proposed single-store workflow. Only the owner and PM can confirm the individual assignment, permitted fields and revocation owner. No such decision is recorded. |
+| IT | Accept isolated identity test, hold provisioning | A mismatched login and a revoked database grant were denied. Require an approved identity mapping and trusted browser session tests covering reassignment and history return before provisioning. |
+| Security and privacy | Accept isolated writer test, request response revision | Insert-only permissions and audit failure handling passed. The private projection still returns nine fields against six proposed for display. Storage, encryption and retention decisions remain open. |
+
+**First engineering action.** In the private harness, keep ordinal, checksum and import time available for internal validation. Explicitly allow only the six proposed display fields in Search responses and test the exact keys over HTTPS. Keep detail separately gated. This can be tested without granting access or deciding customer policy. Reassess the field list when the owner responds.

@@ -1,5 +1,16 @@
 # Changelog
 
+## [search-decision-review] - 2026-12-23
+
+### Added
+- Simulated Meridian, IT and Security assessment of the isolated checks.
+
+### Changed
+- Identified three internal fields to exclude from proposed Search responses before access review.
+
+### Removed
+- None.
+
 ## [preview-browser-check] - 2026-12-23
 
 ### Added
