@@ -25,15 +25,27 @@ const styles = `
   button:hover { background:#004c45 }
   button:disabled { background:#516572; color:white; border-color:#516572; cursor:default }
   button:focus-visible,input:focus-visible { outline:3px solid #bd5600; outline-offset:3px }
-  #logout { background:transparent; color:#00685d }
-  #logout:hover { background:white }
+  #logout,#return { background:transparent; color:#00685d }
+  #logout:hover,#return:hover { background:white }
+  #return { margin:.6rem 0 }
+  #investigate,#compare { margin-top:1.5rem }
+  #results.compare { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem }
+  #results.compare article { margin-top:0; padding:1.4rem; border-top:4px solid #607c94 }
+  #results.compare article:first-child { border-top-color:#08786d }
+  #results.compare dl { grid-template-columns:1fr 1fr; gap:1rem }
+  #results.compare dl > div:nth-child(n+5) { grid-column:1/-1 }
+  #results article h2 { border-bottom:1px solid #cedce4; padding-bottom:.8rem }
+  #results article h2 + dl > div:nth-child(3) dd { color:#00685d; font-size:1.6rem; line-height:1.2 }
+  #summary { padding:1rem; border-left:4px solid #99671a; background:#fff6dd; color:#614216 }
+  #title:focus-visible { outline:3px solid #bd5600; outline-offset:3px }
   #status { font-weight:600; color:#144857; margin-top:1rem }
   dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.3rem; margin:0 }
   dt { color:#415b6e; font-size:.86rem }
   dd { margin:0; font-weight:600; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
   footer { margin-top:2rem; border-top:1px solid #cddbe2; color:#506677; font-size:.85rem }
   @media(max-width:44rem) { dl { grid-template-columns:1fr 1fr } .controls { grid-template-columns:1fr } }
-  @media(max-width:26rem) { dl { grid-template-columns:1fr } }
+  @media(max-width:44rem) { #results.compare { grid-template-columns:1fr } }
+  @media(max-width:26rem) { dl,#results.compare dl { grid-template-columns:1fr } }
 `;
 
 function Demo() {
@@ -51,8 +63,9 @@ function Demo() {
         <button id="logout" type="button" hidden>Sign out</button>
       </header>
       <p className="tag">Meridian · Inventory planner</p>
-      <h1>Search historical inventory</h1>
+      <h1 id="title" tabIndex={-1}>Search historical inventory</h1>
       <p>System stock reflects the recorded snapshot. Current availability is unknown.</p>
+      <button id="return" type="button" hidden>Return to search</button>
       <noscript>Enable JavaScript to sign in to this local simulation.</noscript>
       <form id="access" method="post" autoComplete="off" hidden>
         <h2>Sign in to your local demo</h2>
@@ -71,6 +84,7 @@ function Demo() {
         </div>
       </form>
       <p id="status" role="status" aria-atomic="true">Checking access…</p>
+      <p id="summary" hidden />
       <section id="results" aria-label="Historical observations" />
       <nav id="pages" aria-label="Result pages" hidden>
         <button type="button" id="previous">Previous</button>

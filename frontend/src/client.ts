@@ -19,6 +19,10 @@ const status = element("status");
 const pages = element("pages");
 const previous = element<HTMLButtonElement>("previous");
 const next = element<HTMLButtonElement>("next");
+const heading = element("title");
+const summary = element("summary");
+const returnButton = element("return");
+const searchTitle = heading.textContent;
 const fields = {
   sku_id: "SKU ID",
   store_id: "Store ID",
@@ -35,6 +39,10 @@ let page = 1;
 
 function clearRows() {
   results.replaceChildren();
+  results.classList.remove("compare");
+  summary.textContent = "";
+  summary.hidden = returnButton.hidden = true;
+  heading.textContent = searchTitle;
   pages.hidden = true;
   search.disabled = false;
 }
@@ -114,10 +122,16 @@ logout.addEventListener("click", async () => {
   }
 });
 
-function observation(row: Row, query: string) {
+function observation(row: Row, query: string, title?: string) {
   if (row.sku_id !== query || row.store_id !== store.textContent ||
+      !row.kind?.trim() || !row.source_id?.trim() ||
       Object.keys(row).length !== Object.keys(fields).length) throw new Error("Unexpected scope");
   const article = document.createElement("article");
+  if (title) {
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+    article.append(heading);
+  }
   const list = document.createElement("dl");
   for (const key of Object.keys(fields) as (keyof Row)[]) {
     const value = row[key];
@@ -135,11 +149,85 @@ function observation(row: Row, query: string) {
   return article;
 }
 
-async function find(target: number) {
+function action(id: string, label: string, row: Row, query: string) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.id = id;
+  button.textContent = label;
+  button.addEventListener("click", () => void investigate(row, query, id === "compare"));
+  return button;
+}
+
+function evidenceNote(rows: Row[]) {
+  const notes: string[] = [];
+  if (rows.some(row => !row.system_stock_units?.trim())) {
+    notes.push("Recorded stock is missing for at least one observation.");
+  } else if (rows.length === 2) {
+    notes.push(rows[0].system_stock_units === rows[1].system_stock_units
+      ? "Both observations report the same stock quantity."
+      : "The recorded stock quantities differ.");
+  }
+  if (rows.some(row => !row.inventory_snapshot_at?.trim())) {
+    notes.push("At least one snapshot time is unknown.");
+  } else if (rows.length === 2 && rows[0].inventory_snapshot_at !== rows[1].inventory_snapshot_at) {
+    notes.push("The snapshots were taken at different times.");
+  }
+  if (rows.length === 2) {
+    notes.push("These observations alone cannot establish a discrepancy or its cause.");
+  }
+  return notes.join(" ");
+}
+
+async function investigate(selected: Row, query: string, compare: boolean) {
+  if (!csrf || document.hidden) return;
+  const current = ++generation;
+  const {kind, source_id} = selected;
+  clearRows();
+  lookup.hidden = true;
+  returnButton.hidden = false;
+  heading.textContent = compare ? "Compare observations" : "Investigate observation";
+  heading.focus();
+  status.textContent = "Checking access and loading evidence…";
+  try {
+    const data = await request("/investigate", {sku: query, kind, source_id, compare});
+    if (current !== generation || document.hidden) return;
+    if (!data) {
+      status.textContent = "No accessible observation.";
+      await revalidate();
+      return;
+    }
+    const rows: Row[] = data.rows;
+    if (rows.length !== (compare ? 2 : 1) ||
+        rows[0].kind !== kind || rows[0].source_id !== source_id ||
+        (compare && rows[1].kind === kind && rows[1].source_id === source_id)) {
+      throw new Error("Unexpected selection");
+    }
+    const articles = rows.map((row, i) =>
+      observation(row, query, i === 0 ? "Selected observation" : "Other observation"));
+    if (!compare && data.more) {
+      articles[0].append(action("compare", "Compare observations", rows[0], query));
+    }
+    summary.textContent = evidenceNote(rows);
+    summary.hidden = !summary.textContent;
+    results.classList.toggle("compare", compare);
+    results.replaceChildren(...articles);
+    status.textContent = compare ? "Two historical observations for the same SKU and store."
+      : data.more ? "Another observation is available for comparison."
+      : "No additional observation is available for comparison.";
+  } catch {
+    if (current === generation) {
+      status.textContent = "Evidence unavailable. Return to search to try again.";
+      await revalidate();
+    }
+  }
+}
+
+async function find(target: number, restoring = false) {
   if (!csrf || search.disabled) return;
   const current = ++generation;
   const query = sku.value.trim();
   clearRows();
+  lookup.hidden = false;
   if (!query) {
     status.textContent = "Enter an exact SKU ID.";
     sku.focus();
@@ -155,13 +243,19 @@ async function find(target: number) {
       await revalidate();
       return;
     }
-    results.replaceChildren(...data.rows.map((row: Row) => observation(row, query)));
+    if (data.rows.length !== 1) throw new Error("Unexpected page size");
+    const row: Row = data.rows[0];
+    const article = observation(row, query);
+    const open = action("investigate", "Investigate observation", row, query);
+    article.append(open);
+    results.replaceChildren(article);
     page = target;
     previous.disabled = page === 1;
     next.disabled = !data.more;
     pages.hidden = previous.disabled && next.disabled;
     const count = data.rows.length;
     status.textContent = `Page ${page} · ${count} historical observation${count === 1 ? "" : "s"}`;
+    if (restoring) open.focus();
   } catch {
     if (current === generation) status.textContent = "Search unavailable. Try again later.";
   } finally {
@@ -170,6 +264,7 @@ async function find(target: number) {
 }
 
 lookup.addEventListener("submit", event => { event.preventDefault(); void find(1); });
+returnButton.addEventListener("click", () => void find(page, true));
 previous.addEventListener("click", () => void find(page - 1));
 next.addEventListener("click", () => void find(page + 1));
 sku.addEventListener("input", () => {
