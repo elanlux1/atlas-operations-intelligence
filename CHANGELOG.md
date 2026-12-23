@@ -1,5 +1,16 @@
 # Changelog
 
+## [search-readiness] - 2026-12-23
+
+### Added
+- Screen 1 acceptance criteria and remaining access approvals.
+
+### Changed
+- Project status tracks ENG-03 readiness.
+
+### Removed
+- None.
+
 ## [local-delivery] - 2026-12-23
 
 ### Added
