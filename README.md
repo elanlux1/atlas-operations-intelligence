@@ -26,6 +26,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | [Technical discovery plan](docs/engineering/TECHNICAL_DISCOVERY_PLAN.md) | Historical discovery plan; see D-27 for bounded local implementation approval |
 | [Source feasibility audit](docs/engineering/SOURCE_FEASIBILITY_AUDIT.md) | Eight original inputs, actual record/key checks and integration gap register |
 | [Architecture proposal ADR-001](docs/engineering/ARCHITECTURE_PROPOSAL.md) | PM-approved architecture A for local demonstration; security and implementation validation pending |
+| [ENG-04 investigation plan](docs/engineering/ENG-04-PLAN.md) | Proposed Meridian observation comparison and return-to-search checks, pending PM approval |
 | [Development backlog BL-001](docs/engineering/DEVELOPMENT_BACKLOG.md) | PM-approved backlog order, dependencies, FR/NFR trace and demo vs MVP acceptance |
 | [CI and local delivery](docs/engineering/CI_CD.md) | Development checks and release boundaries |
 | [Run locally](docs/engineering/LOCAL_RUN.md) | Docker setup, tests and offline historical import |

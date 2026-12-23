@@ -11,6 +11,17 @@
 ### Removed
 - None.
 
+## [investigation-plan] - 2026-12-23
+
+### Added
+- Proposed ENG-04 Meridian comparison and PM acceptance exercise.
+
+### Changed
+- Linked the proposal from the project index.
+
+### Removed
+- None.
+
 ## [D-32] - 2026-12-23
 
 ### Added
