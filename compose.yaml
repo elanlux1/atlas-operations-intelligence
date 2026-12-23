@@ -1,0 +1,93 @@
+name: atlas-foundation
+
+x-python: &python
+  build: .
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+services:
+  api:
+    <<: *python
+    ports: ["127.0.0.1:8000:8000"]
+
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:5173:5173"]
+
+  db:
+    image: postgres:17-bookworm
+    networks: [evidence]
+    environment:
+      POSTGRES_DB: atlas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local database password in .env}
+    command: ["postgres", "-c", "log_min_error_statement=panic", "-c", "log_error_verbosity=terse"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "atlas"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  importer:
+    <<: *python
+    profiles: [offline]
+    command: ["python", "-m", "importer"]
+    networks: [evidence]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGDATABASE: atlas
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set a local database password in .env}
+    volumes:
+      - type: bind
+        source: ./project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/exceptions.csv
+        target: /sources/project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/exceptions.csv
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/investigation_events.csv
+        target: /sources/project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/investigation_events.csv
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/reopen_events.csv
+        target: /sources/project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/reopen_events.csv
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/shipments.csv
+        target: /sources/project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/shipments.csv
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/ticket_status_history.csv
+        target: /sources/project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/ticket_status_history.csv
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/tickets.csv
+        target: /sources/project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/tickets.csv
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./project_workspace/04_Customers/Customer_002_Meridian_Retail_Distribution/data/proactive_disruption_stock_shortages.csv
+        target: /sources/project_workspace/04_Customers/Customer_002_Meridian_Retail_Distribution/data/proactive_disruption_stock_shortages.csv
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./project_workspace/04_Customers/Customer_002_Meridian_Retail_Distribution/data/reactive_disruption_stock_shortages.csv
+        target: /sources/project_workspace/04_Customers/Customer_002_Meridian_Retail_Distribution/data/reactive_disruption_stock_shortages.csv
+        read_only: true
+        bind: {create_host_path: false}
+
+networks:
+  evidence:
+    internal: true
+volumes:
+  pgdata:

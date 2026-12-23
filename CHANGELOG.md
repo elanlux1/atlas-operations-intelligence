@@ -1,5 +1,28 @@
 # Changelog
 
+## [private-access-checks] - 2026-12-23
+
+### Added
+- Offline account and session controls, private request checks, a rollback-only PostgreSQL store policy and regression tests.
+
+### Changed
+- Backend dependency pins and ENG-02 review notes.
+
+### Removed
+- Nothing. The running shell and health endpoint retain their original scope.
+
+## [local-foundation] - 2026-12-23
+
+### Added
+- Docker Compose environment, FastAPI health check, React shell, offline PostgreSQL import and regression checks.
+- Local run instructions and proposed ENG-02 access controls.
+
+### Changed
+- README links to the local foundation and security review.
+
+### Removed
+- Nothing. Original files and PRD remain unchanged.
+
 ## [local-implementation-approval] - 2026-12-23
 
 ### Added

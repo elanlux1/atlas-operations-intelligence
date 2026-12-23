@@ -1,0 +1,66 @@
+{
+  "exceptions": {
+    "path": "project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/exceptions.csv",
+    "tenant": "northstar",
+    "rows": 1865,
+    "fields": 10,
+    "sha256": "5793755fd864af7932eb263481c7fbb4eb2f35dd9551b81f14e1f8357fd7e515",
+    "git_blob": "425f7684f710726dfd812f1c64a11a14be0b63e1"
+  },
+  "investigation_events": {
+    "path": "project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/investigation_events.csv",
+    "tenant": "northstar",
+    "rows": 5401,
+    "fields": 13,
+    "sha256": "8c154df126f7c628f32567953843101d1ee5d5256afc6627a0166a0e6465ef91",
+    "git_blob": "a069078ea8c02caee588ff24111c7995ad9cf8a2"
+  },
+  "reopen_events": {
+    "path": "project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/reopen_events.csv",
+    "tenant": "northstar",
+    "rows": 157,
+    "fields": 14,
+    "sha256": "b2d699e5fc5448dc7627e149b73759b46cd3305b49d0d1d86855627293ba4944",
+    "git_blob": "23b93e6ae6fb9a55a1c5e25a112db79e6c3fc993"
+  },
+  "shipments": {
+    "path": "project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/shipments.csv",
+    "tenant": "northstar",
+    "rows": 43565,
+    "fields": 10,
+    "sha256": "0307d1423c2d833b903f24f705630cd05e246cee58a5e2f2f33472e34dcf3742",
+    "git_blob": "07239a0abe658182133705ac00b675bab7eb49d4"
+  },
+  "ticket_status_history": {
+    "path": "project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/ticket_status_history.csv",
+    "tenant": "northstar",
+    "rows": 5957,
+    "fields": 8,
+    "sha256": "a7c4761bb9b36cc65a3923363af67b192ee45c4ddbfd6bff89d2781f7850bb04",
+    "git_blob": "5ddc13acb63a8528f1ad199522df7e3f450a95da"
+  },
+  "tickets": {
+    "path": "project_workspace/04_Customers/Customer_001_Northstar_Distribution/data/tickets.csv",
+    "tenant": "northstar",
+    "rows": 1169,
+    "fields": 14,
+    "sha256": "4c60b0f1acfcfa86dabf43ff14be7fbbc9659a4f6e4025a09cb989e7ba2c2f2c",
+    "git_blob": "decbe56bbb6c2d46618bba666fc92a59072ee4d7"
+  },
+  "proactive_disruption_stock_shortages": {
+    "path": "project_workspace/04_Customers/Customer_002_Meridian_Retail_Distribution/data/proactive_disruption_stock_shortages.csv",
+    "tenant": "meridian",
+    "rows": 189,
+    "fields": 33,
+    "sha256": "19c7ae2b1018ea0c9bdc3de7e73092038aeedc7f4444a728e5cb9bc50b794b32",
+    "git_blob": "cd661f86de2c14b39478b1df235068f480b559c4"
+  },
+  "reactive_disruption_stock_shortages": {
+    "path": "project_workspace/04_Customers/Customer_002_Meridian_Retail_Distribution/data/reactive_disruption_stock_shortages.csv",
+    "tenant": "meridian",
+    "rows": 936,
+    "fields": 33,
+    "sha256": "7e577fbfdebf9d5e3de550c468db43d88f9d9d0d3d2c021bac5c7e6b5ebfdcb5",
+    "git_blob": "6e4987b970d5f5460ba33d5ea043f6e21aa97c65"
+  }
+}
