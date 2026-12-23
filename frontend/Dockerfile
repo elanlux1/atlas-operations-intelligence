@@ -10,6 +10,6 @@ FROM node:24-bookworm-slim
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app/node_modules node_modules
-COPY --from=build /app/dist/server.js /app/dist/start.js /app/package.json ./
+COPY --from=build /app/dist/server.js /app/dist/search-preview.js /app/dist/start.js /app/package.json ./
 USER node
 CMD ["node", "start.js"]

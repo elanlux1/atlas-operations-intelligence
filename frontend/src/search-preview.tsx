@@ -1,6 +1,5 @@
-// Design review only. Excluded from the runtime image.
 const messages = {
-  closed: "Data access is disabled pending review.",
+  closed: "Preview only. Data access is disabled pending review.",
   loading: "Searching historical records…",
   empty: "No accessible matches.",
   unavailable: "Search unavailable. Try again later.",
@@ -8,8 +7,8 @@ const messages = {
 
 export function SearchPreview({ state }: { state: keyof typeof messages }) {
   return <main>
-    <header>ATLAS / HISTORICAL RECORDS</header>
-    <h1>Search</h1>
+    <header>ATLAS / OPERATIONS INTELLIGENCE</header>
+    <h1>Search historical records</h1>
     <p role="status">{messages[state]}</p>
     <fieldset disabled>
       <legend>Find an exact match</legend>
@@ -25,5 +24,6 @@ export function SearchPreview({ state }: { state: keyof typeof messages }) {
       <button type="button">Search</button>
     </fieldset>
     <p>Historical system stock does not establish current availability.</p>
+  <footer><small>Local preview · Fictional portfolio simulation</small></footer>
   </main>;
 }

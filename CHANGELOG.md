@@ -6,7 +6,7 @@
 - Screen 1 acceptance criteria and remaining access approvals.
 
 ### Changed
-- Project status tracks ENG-03 readiness.
+- The local home page displays a disabled Search preview. No data routes are enabled.
 
 ### Removed
 - None.
