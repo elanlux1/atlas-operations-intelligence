@@ -1,6 +1,6 @@
 # Meridian inventory search · PM walkthrough
 
-**Ready for PM review, 2026-12-23.** [D-31](ENG-03-ACCESS.md#d-31-local-simulation-approval) covers one simulated planner, one store and an exact SKU lookup. All companies and people are fictional.
+**Accepted by the PM under D-32, 2026-12-23.** [D-31](ENG-03-ACCESS.md#d-31-local-simulation-approval) covers one simulated planner, one store and an exact SKU lookup. All companies and people are fictional.
 
 ## Try the running demonstration
 
@@ -9,7 +9,9 @@
 3. Enter the exact SKU from the file. Check the six fields on each page. Use **Next** and **Previous** to compare the source record IDs and snapshot times. Each page represents one original observation. The order follows source type and original row position. Do not infer current availability.
 4. Sign out. Check that results, store and query disappear. Close the temporary browser when finished.
 
-**PM acceptance is pending.** Record whether sign-in, lookup, source identification, historical stock interpretation and sign-out meet expectations. Report issues without credentials or record contents. No usability study, impact validation or ENG-04 acceptance is implied.
+**PM walkthrough.** The PM reported successful password sign-in, access to the assigned store and two historical disruption observations for the selected SKU. The PM then approved this bounded workflow. The two observations remain separate. Their presence alone establishes neither a shared cause nor current stock.
+
+The engineering checks below cover field accuracy and session handling. The PM did not report separate manual checks of those controls. Other identifier types, investigation detail and broader user validation remain open.
 
 ## Local lifecycle
 

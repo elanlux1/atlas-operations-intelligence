@@ -11,6 +11,17 @@
 ### Removed
 - None.
 
+## [D-32] - 2026-12-23
+
+### Added
+- PM walkthrough findings for the assigned-store Meridian lookup.
+
+### Changed
+- Recorded acceptance of the bounded ENG-03 workflow and permission to plan ENG-04.
+
+### Removed
+- None.
+
 ## [meridian-demo] - 2026-12-23
 
 ### Added

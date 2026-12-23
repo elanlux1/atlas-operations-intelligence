@@ -4,7 +4,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 
 | Item | Status |
 |---|---|
-| Phase | D-27: architecture A, backlog and bounded historical local development approved; D-31 [Meridian demonstration](docs/reviews/D31-DEMO.md) ready for PM review on port 8443, ordinary preview remains disabled; security/customer/user validation and deployment pending |
+| Phase | D-27: architecture A, backlog and bounded historical local development approved; D-32 [bounded Meridian Search](docs/reviews/D31-DEMO.md) accepted by PM, ENG-04 planning only, ordinary preview remains disabled; security/customer/user validation and deployment pending |
 | Living PRD | v1.4 (conditional design baseline; CR-004 private saved investigation progress approved as Should) |
 | MVP | Approved in simulation; architecture A approved for bounded local demo; full MVP, funding, production delivery and targets not approved |
 | Data | Existing discovery files only; no fabricated operational evidence |
