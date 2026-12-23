@@ -86,3 +86,17 @@ Before releasing any records, verify an authorised browser session clears prior 
 The field revision above passed in the isolated harness. Every returned HTTPS Search row had exactly the six proposed keys. A separate projection check compared the six values with an existing Meridian observation. Private detail retained nine fields. No permissions changed.
 
 Ran `docker build -t atlas-eng03-fields .` and `ATLAS_TEST_IMAGE=atlas-eng03-fields ./scripts/security-check.sh`. Ruff, strict mypy and all 14 tests passed. The runner removed the temporary database and network. Owner review, policy decisions and authenticated browser tests remain open.
+
+## Authenticated browser follow-up · 2026-12-23
+
+Ran the following locally on macOS with Docker and Chrome. The preview check requires the closed shell on loopback port 5173. The session test uses its own temporary loopback port, disposable profile, test credentials, empty store scope and no database or operational mounts.
+
+```sh
+docker build -t atlas-auth-browser .
+python3 scripts/check-preview-browser.py
+python3 scripts/check-auth-browser.py
+```
+
+The preview passed again. Chrome authenticated over HTTPS, confirmed an active session and received a denial for an unscoped Search request. Logout without a CSRF token failed. After valid logout, simulated idle expiry, grant version change and revocation, an explicit session check returned 404 on both Back and a fresh visit. Web storage was empty and JavaScript could not see the session cookie.
+
+Chrome logged display and certificate parsing diagnostics. The temporary profile accepted only the test key as a certificate exception. This does not establish trusted customer TLS. The test driver explicitly rechecks the session on empty pages. Automatic revalidation and clearing previously displayed records in a connected UI remain unverified. Customer permissions, privacy and storage decisions remain pending. Search stays closed.

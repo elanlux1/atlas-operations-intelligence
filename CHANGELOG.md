@@ -1,5 +1,16 @@
 # Changelog
 
+## [authenticated-browser] - 2026-12-23
+
+### Added
+- Data-free Chrome session checks after logout, expiry, reassignment and revocation.
+
+### Changed
+- Shared the disposable Chrome driver between the local preview and private HTTPS checks.
+
+### Removed
+- None.
+
 ## [private-search-fields] - 2026-12-23
 
 ### Added
