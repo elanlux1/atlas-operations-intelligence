@@ -18,3 +18,16 @@ test("only the static shell is available", async (t) => {
   }
   assert.equal((await fetch(base, { method: "POST" })).status, 404);
 });
+
+test("search design review cannot submit or disclose records", async () => {
+  const { createElement } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { SearchPreview } = await import("./search-preview.js");
+  for (const state of ["closed", "loading", "empty", "unavailable"] as const) {
+    const html = renderToStaticMarkup(createElement(SearchPreview, { state }));
+    assert.match(html, /<fieldset disabled/);
+    assert.match(html, /role="status"/);
+    assert.doesNotMatch(html, /<form|<script|href=|<table/);
+    if (state === "empty") assert.match(html, /No accessible matches/);
+  }
+});
