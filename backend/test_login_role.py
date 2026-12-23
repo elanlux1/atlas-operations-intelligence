@@ -5,6 +5,11 @@ import unittest
 
 import psycopg
 from psycopg import sql
+from psycopg.rows import dict_row
+from typing import Any
+
+from auth import Auth, Grant
+from test_tls import https_client
 
 import importer
 
@@ -80,11 +85,10 @@ class LoginIsolation(unittest.TestCase):
                     self.assertEqual(reader.execute(
                         "SELECT count(*) FROM private.stock"
                     ).fetchone(), (count,))
-                    admin.execute("""
-                        UPDATE private.access_grant SET enabled=false
-                        WHERE principal='atlas_login_test'::regrole
-                    """)
-                    self.assertFalse(reader.execute("SELECT 1 FROM private.stock").fetchall())
+                    if os.getenv("ATLAS_TLS_TEST"):
+                        self.check_https_binding(admin, reader, store)
+                    else:
+                        self.revoke_reader(admin, reader)
             finally:
                 # The setup transaction fails on any preexisting schema/roles.
                 # Remove only its own access objects, keeping the evidence intact.
@@ -100,3 +104,56 @@ class LoginIsolation(unittest.TestCase):
                         REVOKE ALL ON evidence.record, evidence.source FROM atlas_projection_owner;
                         DROP ROLE atlas_projection_owner, atlas_planner;
                     """)
+
+    def check_https_binding(self, admin: psycopg.Connection[Any],
+                            reader: psycopg.Connection[Any], store: str) -> None:
+        sample = reader.execute("""
+            SELECT sku_id, source_id FROM private.stock
+            WHERE store_id=%s AND sku_id IS NOT NULL ORDER BY source_id LIMIT 1
+        """, (store,)).fetchone()
+        assert sample
+        sku, source = sample
+        auth = Auth()
+        grant = Grant("meridian", "planner", frozenset([store]))
+        password = secrets.token_urlsafe(32)
+        name = reader.info.user
+        unbound = secrets.token_hex(16)
+        for principal in (name, unbound):
+            auth.provision(principal, password, grant)
+
+        def lookup(actor: str, action: str, location: str, key: str) -> list[dict[str, Any]]:
+            if action != "search":
+                return []
+            with reader.cursor(row_factory=dict_row) as cur:
+                return cur.execute("""
+                    SELECT tenant, store_id, sku_id, system_stock_units, inventory_snapshot_at,
+                           source_id, kind, ordinal, sha256, imported_at::text AS imported_at
+                    FROM private.stock
+                    WHERE current_user = session_user AND session_user::text = %s
+                      AND store_id = %s AND sku_id = %s
+                """, (actor, location, key)).fetchall()
+
+        with https_client(auth, lookup) as (client, origin):
+            params = {"store": store, "id": sku}
+            for principal in (unbound, name):
+                login = client.post("/login", headers={"origin": origin},
+                                    json={"name": principal, "password": password})
+                self.assertEqual(login.status_code, 200)
+                response = client.get("/search", params=params)
+                if principal == unbound:
+                    self.assertEqual(response.status_code, 404)
+                    self.assertFalse(response.content)
+                else:
+                    self.assertEqual(response.status_code, 200)
+                    self.assertTrue(any(row["source_id"] == source for row in response.json()))
+            self.revoke_reader(admin, reader)
+            denied = client.get("/search", params=params)
+            self.assertEqual(denied.status_code, 404)
+            self.assertFalse(denied.content)
+
+    def revoke_reader(self, admin: psycopg.Connection[Any], reader: psycopg.Connection[Any]) -> None:
+        admin.execute("""
+            UPDATE private.access_grant SET enabled=false
+            WHERE principal='atlas_login_test'::regrole
+        """)
+        self.assertFalse(reader.execute("SELECT 1 FROM private.stock").fetchall())
