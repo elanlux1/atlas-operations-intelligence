@@ -1,4 +1,4 @@
-"""D-31 single-planner simulation. Never mount on the public health application."""
+"""Single-planner historical simulation. Never mount on the public health application."""
 import hmac
 import re
 import secrets
@@ -15,7 +15,7 @@ from psycopg.rows import dict_row
 from pydantic import BaseModel, ConfigDict, Field
 
 from auth import Auth, Grant, PostgresAudit
-from permissions import project
+from permissions import permits, project
 
 COOKIE = "__Host-atlas-demo"
 READER = "atlas_login_test"
@@ -41,6 +41,26 @@ class Search(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
     sku: str = Field(min_length=1, max_length=128)
     page: int = Field(ge=1, le=1125)
+
+
+class Investigation(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+    sku: str = Field(min_length=1, max_length=128)
+    kind: str = Field(min_length=1, max_length=128)
+    source_id: str = Field(min_length=1, max_length=128)
+    compare: bool
+
+
+def select_observations(query: Investigation, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    # This scoped demo supports at most one counterpart. Never choose between
+    # ambiguous records or assume that a shared SKU means a shared episode.
+    keys = [(row["kind"], row["source_id"]) for row in rows]
+    selected = (query.kind, query.source_id)
+    if len(keys) > 2 or len(set(keys)) != len(keys) or selected not in keys:
+        return []
+    if query.compare and len(keys) != 2:
+        return []
+    return rows if keys[0] == selected else rows[::-1]
 
 
 def denied() -> Response:
@@ -96,7 +116,7 @@ def create_app(origin: str, store: str, password: str, reader_dsn: str, audit_ds
             if request.method == "POST":
                 if request.headers.get("origin") != origin:
                     return denied()
-                if request.url.path in ("/login", "/search"):
+                if request.url.path in ("/login", "/search", "/investigate"):
                     if request.headers.get("content-type", "").split(";")[0] != "application/json":
                         return denied()
                 if request.url.path != "/login":
@@ -153,12 +173,15 @@ def create_app(origin: str, store: str, password: str, reader_dsn: str, audit_ds
         reply.delete_cookie(COOKIE, secure=True, httponly=True, samesite="strict")
         return reply
 
-    @app.post("/search")
-    def search(request: Request, query: Search) -> Response:
+    def read(request: Request, query: Search | Investigation) -> Response:
         token = request.cookies[COOKIE]
-        if (auth.resolve(token) != grant or not query.sku.strip() or "\x00" in query.sku):
-            auth.audit(token, "search", False)
+        action = "detail" if isinstance(query, Investigation) else "search"
+        if (auth.resolve(token) != grant or not permits(grant, action, store)
+                or not query.sku.strip() or "\x00" in query.sku):
+            auth.audit(token, action, False)
             return denied()
+        # Fetch one extra row to detect further pages or an ambiguous comparison.
+        limit, offset = (2, query.page - 1) if isinstance(query, Search) else (3, 0)
         try:
             with reader(reader_dsn) as db, db.cursor(row_factory=dict_row) as cur:
                 records = cur.execute("""
@@ -166,17 +189,30 @@ def create_app(origin: str, store: str, password: str, reader_dsn: str, audit_ds
                            source_id, kind, ordinal, sha256, imported_at::text AS imported_at
                     FROM private.stock
                     WHERE tenant='meridian' AND store_id=%s AND sku_id=%s
-                    ORDER BY kind, ordinal LIMIT 2 OFFSET %s
-                """, (store, query.sku, query.page - 1)).fetchall()
+                    ORDER BY kind, ordinal LIMIT %s OFFSET %s
+                """, (store, query.sku, limit, offset)).fetchall()
+                # Both views use the six-field Search projection. The private
+                # harness's wider detail projection must never reach this UI.
                 rows = project(grant, "search", store, query.sku, records)
+                if isinstance(query, Investigation):
+                    rows = select_observations(query, rows)
                 if not assigned(db):
                     auth.logout(token)
                     rows = []
         except Exception:
-            auth.audit(token, "search", False)
+            auth.audit(token, action, False)
             raise
-        if not auth.audit(token, "search", bool(rows)):
+        if not auth.audit(token, action, bool(rows)):
             return denied()
-        return JSONResponse({"rows": rows[:1], "more": len(rows) > 1})
+        count = 2 if isinstance(query, Investigation) and query.compare else 1
+        return JSONResponse({"rows": rows[:count], "more": len(rows) > count})
+
+    @app.post("/search")
+    def search(request: Request, query: Search) -> Response:
+        return read(request, query)
+
+    @app.post("/investigate")
+    def investigate(request: Request, query: Investigation) -> Response:
+        return read(request, query)
 
     return app
