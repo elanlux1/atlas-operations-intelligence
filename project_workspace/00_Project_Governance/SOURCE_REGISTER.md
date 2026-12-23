@@ -12,3 +12,6 @@
 | SRC-009 | Decision records DR-001/002/003 | Approved simulation analysis methods, not production facts |
 
 See [source restoration checks](../04_Customers/SOURCE_RESTORATION_2026-12-18.md). No source represents a live production system.
+
+
+2026-12-23: [TD-002 original source audit](../../docs/engineering/SOURCE_FEASIBILITY_AUDIT.md) rechecked all eight original CSVs at pinned commit (58,114 Northstar records of varying grains and 1,125 Meridian shortage cases). Exact allowlist for initial runtime; retain all generated/derived registers separately with their evidence limitations. Source contracts, authority, live freshness/current inventory, actual donor/receipt evidence and access remain pending.

@@ -1,5 +1,17 @@
 # Changelog
 
+## [technical-discovery-checkpoint] - 2026-12-23
+
+### Added
+- D-26 PM authorises technical discovery execution only; TD-002 original source audit rechecks all eight full upstream CSVs and records 59,239 rows of mixed grains, relationship issues and customer contract gaps.
+- Proposed ADR-001 candidate modular architecture, data/API boundaries, security and AI evaluation; BL-001 prioritised backlog, 12 FR / 30 NFR acceptance trace and blocked positive paths.
+
+### Changed
+- README, governance, engineering/security/testing indexes and readiness gates reflect audit completed, proposals pending review. Historical portfolio demonstration distinguished from full MVP and live integrations.
+
+### Removed
+- Nothing. No operational datasets, frozen PRD, product requirements, code, deployment or new KPI results changed; no invented evidence.
+
 ## [engineering-handover-plan] - 2026-12-22
 
 ### Added

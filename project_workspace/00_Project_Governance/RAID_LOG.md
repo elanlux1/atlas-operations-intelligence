@@ -17,10 +17,16 @@
 | A-02 | Assumption | Pilot timing/budget/capacity | Daniel Brooks / James Carter | Not committed |
 | I-01 | Issue | Production baseline and financial attribution absent | Customer / Finance | Open; no proven savings |
 | I-02 | Issue | Meridian shortage-only data, no whole investigation cohort | Customer | Open; request records, no generation |
-| I-03 | Issue | Northstar blank and broken exception references | Customer/source owner | Retain flags, request authorised clarification |
+| I-03 | Issue | Northstar blank/broken exception references and orphan/mismatched activity links | Customer/source owner | TD-002 raw rerun: 45 blank and 3 broken ticket exception links, 12 broken and 185 blank activity exception links, one orphan ticket and two ticket-shipment mismatches; retain flags, request clarification |
 | D-01 | Dependency | Engineering/AI feasibility & integration design | James / Priya | Pending |
 | D-02 | Dependency | Security/privacy review | David | Pending |
 | D-03 | Dependency | UX and user testing | Emily Rodriguez | Direction signed off D-24; representative user/accessibility validation and detailed visual design pending |
 | D-04 | Dependency | Sponsor investment and implementation decision | Daniel / Engineering | Pending; PM design-baseline approval completed 2026-12-21 |
+| I-04 | Issue | Original Meridian donor and destination receipt evidence insufficient for transferability or complete receipt | Customer inventory/receiving / James | Unknown/unconfirmed; no positive recommendation or success notification; TD-002 GAP-05/06 |
+| D-05 | Dependency | Actual customer source contracts and policies | James / source owners | TD-002 GAP-01–08 open; no actual customer contact or authorised source connection |
+| D-06 | Dependency | Candidate architecture and local implementation preflight | PM / James / David | ADR-001 and BL-001 proposed; stack, tooling, identity, security and implementation approval pending |
 
 [PX-001 product risk, evaluation and growth trace register](../07_KPI_and_Analytics/PRODUCT_RISK_EVALUATION_TRACE_REGISTER.md) links risks to goals, future instrumentation, evaluation and remediation. All live metrics unknown; no outcomes asserted.
+
+
+[Technical source audit and gap register](../../docs/engineering/SOURCE_FEASIBILITY_AUDIT.md); [ADR-001](../../docs/engineering/ARCHITECTURE_PROPOSAL.md); [BL-001](../../docs/engineering/DEVELOPMENT_BACKLOG.md).

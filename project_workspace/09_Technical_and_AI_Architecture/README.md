@@ -5,3 +5,6 @@ Evaluate PX-001 observability, permission-scoped correlation, reusable UI/eviden
 
 
 [Technical discovery plan](../../docs/engineering/TECHNICAL_DISCOVERY_PLAN.md) defines the next work packages and gate. Local Git setup reported verified (D-25); direct cloud-to-IDE access remains unverified. No build authorised.
+
+
+2026-12-23 checkpoint: [TD-002 source audit](../../docs/engineering/SOURCE_FEASIBILITY_AUDIT.md) completed on full original discovery CSVs; [ADR-001](../../docs/engineering/ARCHITECTURE_PROPOSAL.md) and [BL-001](../../docs/engineering/DEVELOPMENT_BACKLOG.md) proposed. No selected stack, runtime installation, verified live connectors or implementation approval.

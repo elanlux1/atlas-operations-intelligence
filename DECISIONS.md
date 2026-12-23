@@ -35,4 +35,6 @@
 
 | D-25 | Local VS Code permission and reported Git setup verification | Local access permitted; clean Atlas `main` verified against upstream at `dee3538`; direct cloud-to-IDE access not established | Awunti Elan, 2026-12-22; terminal output supplied by PM; no build/deployment approval; do not touch parent portfolio or other projects |
 
+| D-26 | Proceed with TD-001 technical discovery | PM authorised discovery execution on 2026-12-23; source audit executed, ADR-001 and BL-001 proposed | Awunti Elan; no architecture, code implementation, production access, funding or deployment approval inferred |
+
 Historical v0.1 decisions remain in Git history. Detailed analytical rules: [DR-001, DR-002, DR-003](project_workspace/13_Change_and_Decision_Records/).
