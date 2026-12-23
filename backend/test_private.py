@@ -1,5 +1,6 @@
 import secrets
 import unittest
+from unittest.mock import patch
 from typing import Any
 
 import psycopg
@@ -64,7 +65,8 @@ class PrivateRequests(unittest.TestCase):
             db.execute("SET LOCAL ROLE atlas_http_test")
             name = secrets.token_urlsafe(16)
             password = secrets.token_urlsafe(32)
-            auth = Auth()
+            now = 0.0
+            auth = Auth(clock=lambda: now)
             auth.provision(name, password, Grant("meridian", "planner", frozenset([store])))
 
             def lookup(actor: str, action: str, location: str, key: str) -> list[dict[str, Any]]:
@@ -134,7 +136,25 @@ class PrivateRequests(unittest.TestCase):
                             self.assertEqual(reply.headers, missing.headers)
             auth.change_grant(name, Grant("meridian", "planner", frozenset([store]), 20))
             self.assertEqual(client.post("/login", json=credentials, headers=headers).status_code, 200)
-            auth.revoke(name)
+            now += Auth.IDLE
+            expired = client.get("/detail", params=params)
+            self.assertEqual(expired.status_code, 404)
+            self.assertEqual(expired.content, missing.content)
+            self.assertFalse(auth.events[-1].allowed)
+            self.assertEqual(client.post("/login", json=credentials, headers=headers).status_code, 200)
+            audit = auth.audit
+
+            def revoke_before_audit(session: str, action: str, allowed: bool) -> bool:
+                self.assertTrue(allowed)
+                auth.revoke(name)
+                return audit(session, action, allowed)
+
+            with patch.object(auth, "audit", side_effect=revoke_before_audit):
+                revoked = client.get("/detail", params=params)
+            self.assertEqual(revoked.status_code, 404)
+            self.assertEqual(revoked.content, missing.content)
+            self.assertEqual(revoked.headers, missing.headers)
+            self.assertFalse(auth.events[-1].allowed)
             self.assertEqual(client.get("/detail", params=params).status_code, 404)
             for sensitive in (name, password, token, source, other[0]):
                 self.assertFalse(sensitive in repr(auth.events))

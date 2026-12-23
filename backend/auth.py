@@ -224,13 +224,15 @@ class Auth:
                 del self._sessions[self._key(token)]
             self._record(account, "logout", account is not None)
 
-    def audit(self, token: str, action: str, allowed: bool) -> None:
+    def audit(self, token: str, action: str, allowed: bool) -> bool:
         with self._lock:
             account = self._current(token)
             if action not in ("search", "detail", "admin"):
                 self._record(account, "unsupported", False)
-                return
-            self._record(account, action, account is not None and allowed)
+                return False
+            decision = account is not None and allowed
+            self._record(account, action, decision)
+            return decision
 
     def principal(self, token: str) -> str | None:
         with self._lock:
