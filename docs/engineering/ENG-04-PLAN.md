@@ -1,10 +1,10 @@
-# ENG-04 investigation workspace · proposal for PM review
+# ENG-04 investigation workspace · approved local scope
 
 2026-12-23 · Fictional local simulation · [D-32 acceptance](../reviews/D31-DEMO.md) · [BL-001](DEVELOPMENT_BACKLOG.md) · [PRD v1.4](../prd/PRD.md)
 
-**Decision requested.** Approve a read-only Meridian investigation view and comparison for the same simulated planner, assigned store, exact SKU and six fields as D-31. D-31 excludes detail. D-32 authorises planning only. No new routes or grants are active.
+**D-33.** The PM approved implementation of a read-only Meridian investigation view and comparison for the same simulated planner, assigned store, exact SKU and six fields as D-31. This supersedes the earlier exclusion of inventory detail for this specific workflow. PM acceptance of the implementation remains separate.
 
-## Proposed sequence
+## Implementation sequence
 
 1. **Verify scope and identity.** Confirm the selected observation is uniquely identified by source type and source record ID within the authorised SKU and store. Use only the original Meridian files. Block ambiguous or missing matches.
 2. **Open an investigation from Search.** Recheck the session, action and database grant on every read. Show the selected observation’s SKU, store, historical system stock units, snapshot time, source type and record ID. Keep internal metadata private.

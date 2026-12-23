@@ -1,5 +1,16 @@
 # Changelog
 
+## [D-33] - 2026-12-23
+
+### Added
+- PM approval for the local Meridian inventory investigation and comparison.
+
+### Changed
+- Extended the single-store simulation to selected observations with the same six fields.
+
+### Removed
+- None.
+
 ## [D-30] - 2026-12-23
 
 ### Added
