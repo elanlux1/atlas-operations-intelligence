@@ -46,13 +46,27 @@ class AuditUnavailable(RuntimeError):
 class PostgresAudit:
     """One independent commit per event. Use a dedicated writer DSN."""
 
+    LOGIN = "atlas_audit_login"
+
     def __init__(self, dsn: str) -> None:
+        params = psycopg.conninfo.conninfo_to_dict(dsn)
+        if params.get("user") != self.LOGIN or not params.get("password"):
+            raise AuditUnavailable("Audit unavailable")
         self._dsn = dsn
 
     def __call__(self, event: Event) -> None:
         with psycopg.connect(self._dsn, connect_timeout=5) as db:
-            db.execute("SET LOCAL ROLE atlas_audit_writer")
             db.execute("SET LOCAL statement_timeout = '5s'")
+            identity = db.execute("""
+                SELECT current_user = session_user AND session_user = %s
+                    AND NOT (rolsuper OR rolbypassrls OR rolcreaterole
+                             OR rolcreatedb OR rolreplication)
+                    AND pg_has_role(session_user, 'atlas_audit_writer', 'MEMBER')
+                FROM pg_catalog.pg_roles WHERE rolname = session_user
+            """, (self.LOGIN,)).fetchone()
+            if identity != (True,):
+                raise AuditUnavailable("Audit unavailable")
+            db.execute("SET LOCAL ROLE atlas_audit_writer")
             db.execute("""
                 INSERT INTO atlas_audit.events
                     (at, actor, tenant, version, action, allowed, correlation_id)
