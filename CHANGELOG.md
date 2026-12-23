@@ -11,6 +11,18 @@
 ### Removed
 - None.
 
+## [meridian-demo] - 2026-12-23
+
+### Added
+- Isolated local planner sign-in, exact SKU lookup, six historical fields, bounded pagination and a PM walkthrough.
+- HTTPS and Chrome comparisons against original observations, including loss of access with results on screen.
+
+### Changed
+- Session status checks can validate access without extending the idle limit.
+
+### Removed
+- None. The ordinary preview and health service remain separate.
+
 ## [D-31] - 2026-12-23
 
 ### Added
