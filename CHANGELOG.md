@@ -11,6 +11,17 @@
 ### Removed
 - None.
 
+## [D-31] - 2026-12-23
+
+### Added
+- PM approval for the single-store Meridian historical search simulation.
+
+### Changed
+- The simulation may proceed to isolated integration testing within D-31 scope.
+
+### Removed
+- None.
+
 ## [browser-session-return] - 2026-12-23
 
 ### Added

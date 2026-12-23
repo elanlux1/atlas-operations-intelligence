@@ -123,3 +123,13 @@ The PM authorised this meeting. The following perspectives are simulated assessm
 | Security and privacy | The writer and response minimisation checks passed. Temporary storage cannot demonstrate persistent protection or deletion. | Hold. Request the approved encryption, residency, audit readership, retention, backup expiry and deletion decisions. |
 
 **Outcome.** Retain the disabled preview. Reopen each decision only against its corresponding evidence. Share non-sensitive reference IDs or approved redacted excerpts for review. Keep account assignments, credentials and personal information outside Git.
+
+## D-31 local simulation approval
+
+On 2026-12-23 the PM explicitly approved the lookup requested in D-30 for this fictional portfolio simulation. This resolves the PM decision for the local exercise. D-31 is the simulation reference. No separate customer, IT or Security signatures are claimed.
+
+**Approved scope.** One simulated Meridian inventory planner may perform an exact SKU search within one assigned store. Return only SKU ID, store ID, historical system stock units, inventory snapshot time, source type and source record ID. Use the original allowlisted Meridian observations and preserve unknown values. Exclude detail, other stores, exports, writes, current availability and transfers.
+
+**Implementation boundary.** Start with the existing isolated single-store test setup. A store selected from the original observations for a disposable test is a test input only. It establishes no customer entitlement. Do not infer a standing account or store assignment. Keep the ordinary preview closed during integration testing. Verify the scoped response and clearing of displayed results after access loss before enabling any interactive use.
+
+D-30 remains the record of unresolved external identity, trusted TLS, storage and retention requirements. This decision grants no live connection, hosting, production access or deployment permission.

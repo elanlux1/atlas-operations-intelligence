@@ -45,4 +45,6 @@
 
 | D-30 | ENG-03 simulated stakeholder meeting | PM approved the review on 2026-12-23 | [Meeting outcome](docs/reviews/ENG-03-ACCESS.md#d-30-simulated-stakeholder-meeting). Keep Search closed pending scoped owner decisions. |
 
+| D-31 | Meridian historical SKU lookup for the local simulation | PM explicitly approved the D-30 request on 2026-12-23 | [Simulation scope](docs/reviews/ENG-03-ACCESS.md#d-31-local-simulation-approval). One planner, one assigned store, exact SKU, six read-only fields. No independent customer approval or deployment. |
+
 Historical v0.1 decisions remain in Git history. Detailed analytical rules: [DR-001, DR-002, DR-003](project_workspace/13_Change_and_Decision_Records/).
