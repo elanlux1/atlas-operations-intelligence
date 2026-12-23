@@ -6,6 +6,12 @@ COPY tsconfig.json .
 COPY src src
 RUN npm run check && npm prune --omit=dev --ignore-scripts --no-audit --no-fund
 
+FROM build AS render
+RUN node dist/demo.js > /app/index.html
+
+FROM scratch AS demo
+COPY --from=render /app/index.html /app/dist/client.js /
+
 FROM node:24-bookworm-slim
 WORKDIR /app
 ENV NODE_ENV=production
