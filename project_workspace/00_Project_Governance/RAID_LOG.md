@@ -24,7 +24,7 @@
 | D-04 | Dependency | Sponsor investment and implementation decision | Daniel / Engineering | Pending; PM design-baseline approval completed 2026-12-21 |
 | I-04 | Issue | Original Meridian donor and destination receipt evidence insufficient for transferability or complete receipt | Customer inventory/receiving / James | Unknown/unconfirmed; no positive recommendation or success notification; TD-002 GAP-05/06 |
 | D-05 | Dependency | Actual customer source contracts and policies | James / source owners | TD-002 GAP-01–08 open; no actual customer contact or authorised source connection |
-| D-06 | Dependency | Candidate architecture and local implementation preflight | PM / James / David | ADR-001 and BL-001 proposed; stack, tooling, identity, security and implementation approval pending |
+| D-06 | Dependency | Candidate architecture and local implementation preflight | PM / James / David | D-27 stack/backlog and bounded local implementation approved; tooling, identity and security validation pending |
 
 [PX-001 product risk, evaluation and growth trace register](../07_KPI_and_Analytics/PRODUCT_RISK_EVALUATION_TRACE_REGISTER.md) links risks to goals, future instrumentation, evaluation and remediation. All live metrics unknown; no outcomes asserted.
 

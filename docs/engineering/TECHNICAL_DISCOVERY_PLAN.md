@@ -43,3 +43,6 @@ Flow: authorised existing files or approved read-only source contracts → immut
 ## Local coordination
 
 PM supplied terminal output showing standalone Atlas remote, clean local main and HEAD `dee3538`, matching upstream at verification. Actual cloud conversation cannot directly operate the Windows IDE. Use the user's local VS Code Codex session as the local execution surface; synchronise using GitHub, verify working tree before changing branches or fast-forwarding. Do not touch the parent portfolio or other projects. No local file writes performed during verification; no operational datasets or PRD versions to change.
+
+
+**2026-12-23 update (D-27):** following TD-002, PM approved ADR-001 candidate A, BL-001 backlog and bounded local demonstration development. This historical discovery plan records the prior proposed state; see [local handoff](LOCAL_IMPLEMENTATION_HANDOFF.md) for executable first task. Local tooling, engineering/security validation, customer contracts, funding and deployment remain separate gates.

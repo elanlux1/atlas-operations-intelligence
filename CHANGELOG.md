@@ -1,5 +1,17 @@
 # Changelog
 
+## [local-implementation-approval] - 2026-12-23
+
+### Added
+- D-27 PM approval of ADR-001 candidate A, BL-001 backlog and bounded historical local demonstration development with specialised agents.
+- Local VS Code Codex implementation handoff for ENG-00/01 on dedicated feature branch, engineering preflight, preserved evidence, review checkpoints and ENG-02 access/security gate.
+
+### Changed
+- Current status, architecture, backlog, next-step and repository governance aligned with bounded local build approval; local execution not yet verified by cloud chat.
+
+### Removed
+- Nothing. No code, datasets, PRD requirements, customer integration, external exposure, deployment or new outcomes changed.
+
 ## [technical-discovery-checkpoint] - 2026-12-23
 
 ### Added

@@ -1,6 +1,6 @@
-# ADR-001 (proposed): Evidence-first modular architecture
+# ADR-001 (PM-approved for bounded local demonstration): Evidence-first modular architecture
 
-Date: 2026-12-23 | PRD v1.4 | Status: recommendation for PM/engineering/security review, not approved for implementation. See [source feasibility audit](SOURCE_FEASIBILITY_AUDIT.md). Fictional portfolio project; no live customer connectors, deployed service, confirmed cost or security certification.
+Date: 2026-12-23 | PRD v1.4 | Status: D-27 PM-approved candidate A and bounded local demonstration development; engineering preflight, security review and customer-source validation pending. See [source feasibility audit](SOURCE_FEASIBILITY_AUDIT.md). Fictional portfolio project; no live customer connectors, deployed service, confirmed cost or security certification.
 
 ## Decision options
 
@@ -11,7 +11,7 @@ Date: 2026-12-23 | PRD v1.4 | Status: recommendation for PM/engineering/security
 | C: Read-only CSV-backed web demo | Quick historical demonstration with minimal setup | Weak fit for concurrency, scoped search, durable import lineage, refresh and future connectors; may need rework | Time-boxed fallback only, no claim of full MVP |
 | D: Separate microservices / streaming platform upfront | Independent future scale boundaries | Higher deployment, network, operational and integration complexity before validated load or real sources | Defer; no demonstrated need today |
 
-Recommend A as a modular monolith, not a distributed microservices project. Use versioned API contracts, deterministic rule modules and a bounded ingestion/evaluation worker from the same codebase. No Kafka, vector database, managed vendor, paid AI or live connector assumed. Determine exact versions, dependency licensing, local runtime compatibility, DB deployment, auth provider, cost and sizing via local preflight and review; no package installation or deployment executed this turn. Fast local workflow and existing Python analysis motivated recommendation, not external benchmark claims.
+D-27 selects candidate A as a modular monolith for bounded local development, pending local tooling and security gates; not a distributed microservices project. Use versioned API contracts, deterministic rule modules and a bounded ingestion/evaluation worker from the same codebase. No Kafka, vector database, managed vendor, paid AI or live connector assumed. Determine exact versions, dependency licensing, local runtime compatibility, DB deployment, auth provider, cost and sizing via local preflight and review; no package installation or deployment executed this turn. Fast local workflow and existing Python analysis motivated recommendation, not external benchmark claims.
 
 ## Logical architecture
 
@@ -83,4 +83,4 @@ Compare deterministic evidence panel/summarisation (default) to an optional mode
 
 ## Recommendation and gate
 
-Approve candidate A for a bounded historical demonstration only, after validating local tooling and reviewing the [backlog and acceptance plan](DEVELOPMENT_BACKLOG.md). Retain scope of all 12 FRs and 30 NFRs; visibly mark blocked live-data/approved-rule functions not evaluated. This does not authorise lowering an MVP Must requirement, live source integration, customer/public deployment, spending or claiming fully functioning production alerts/transfer recommendations. PM and engineering/security sign-off needed; user validation and customer contracts cannot be simulated as actual approval.
+D-27: PM approved candidate A for a bounded historical demonstration and [backlog and acceptance plan](DEVELOPMENT_BACKLOG.md). Begin via [local implementation handoff](LOCAL_IMPLEMENTATION_HANDOFF.md), validating local tooling and security gates. Retain scope of all 12 FRs and 30 NFRs; visibly mark blocked live-data/approved-rule functions not evaluated. This does not authorise lowering an MVP Must requirement, live source integration, customer/public deployment, spending or claiming fully functioning production alerts/transfer recommendations. PM scope/architecture sign-off recorded; engineering/security verification and external validation remain pending. User validation and customer contracts cannot be simulated as actual approval.

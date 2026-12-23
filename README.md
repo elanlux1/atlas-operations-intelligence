@@ -4,9 +4,9 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 
 | Item | Status |
 |---|---|
-| Phase | Technical discovery executed at documentary/data-audit level; candidate architecture/backlog proposed, local Git verified from PM output; engineering/security/customer/user validation and build approval pending |
+| Phase | D-27: architecture A, backlog and bounded historical local development approved; first local engineering task ENG-00/01 ready; security/customer/user validation and deployment pending |
 | Living PRD | v1.4 (conditional design baseline; CR-004 private saved investigation progress approved as Should) |
-| MVP | Approved in simulation; architecture, funding, delivery and targets not approved |
+| MVP | Approved in simulation; architecture A approved for bounded local demo; full MVP, funding, production delivery and targets not approved |
 | Data | Existing discovery files only; no fabricated operational evidence |
 | Last updated | 2026-12-23 |
 
@@ -23,10 +23,11 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | [Personas and journeys](project_workspace/08_Product_Design_and_Workflows/PERSONAS_AND_JOURNEYS.md) | User hypotheses and workflow maps |
 | [UX design and wireframes](project_workspace/08_Product_Design_and_Workflows/) | Proposed task flows, low-fidelity screens and validation plan |
 | [Overall UX design review](project_workspace/08_Product_Design_and_Workflows/UX_DESIGN_REVIEW.md) | Consolidated design-direction approval and remaining validation gates |
-| [Technical discovery plan](docs/engineering/TECHNICAL_DISCOVERY_PLAN.md) | Proposed architecture evaluation, source contracts, security, backlog and build gates; no stack or implementation approval |
+| [Technical discovery plan](docs/engineering/TECHNICAL_DISCOVERY_PLAN.md) | Historical discovery plan; see D-27 for bounded local implementation approval |
 | [Source feasibility audit](docs/engineering/SOURCE_FEASIBILITY_AUDIT.md) | Eight original inputs, actual record/key checks and integration gap register |
-| [Architecture proposal ADR-001](docs/engineering/ARCHITECTURE_PROPOSAL.md) | Candidate stack, data/API boundaries, controls, AI evaluation and alternatives; awaiting decision |
-| [Development backlog BL-001](docs/engineering/DEVELOPMENT_BACKLOG.md) | Priorities, dependency gates, 12 FR and 30 NFR trace and demo vs MVP acceptance |
+| [Architecture proposal ADR-001](docs/engineering/ARCHITECTURE_PROPOSAL.md) | PM-approved architecture A for local demonstration; security and implementation validation pending |
+| [Development backlog BL-001](docs/engineering/DEVELOPMENT_BACKLOG.md) | PM-approved backlog order, dependencies, FR/NFR trace and demo vs MVP acceptance |
+| [Local implementation handoff](docs/engineering/LOCAL_IMPLEMENTATION_HANDOFF.md) | First executable VS Code Codex task, ENG-00/01; branch, evidence and review gates |
 | [Competitive benchmark](docs/competitive-analysis/COMPETITIVE_BENCHMARK.md) | Public product comparison, differentiation hypotheses and proposed roadmap opportunities |
 | [KPI framework](project_workspace/07_KPI_and_Analytics/KPI_DEFINITIONS_AND_BASELINE.md) | Definitions, simulation references and proposed targets |
 | [Product risk/evaluation trace register](project_workspace/07_KPI_and_Analytics/PRODUCT_RISK_EVALUATION_TRACE_REGISTER.md) | Risk-to-goal linkage, measurement specification and post-launch review plan; no live results |
@@ -34,4 +35,4 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | [Next phase](project_workspace/12_Stakeholder_Reporting/NEXT_PHASE.md) | Readiness gates and outstanding tasks |
 | [Decision log](DECISIONS.md) / [Changelog](CHANGELOG.md) | Version and decision history |
 
-See [project workspace](project_workspace/README.md) for all 14 numbered folders. New delivery decisions require formal review; implementation and investment remain unapproved.
+See [project workspace](project_workspace/README.md) for all 14 numbered folders. Bounded local implementation approved D-27; funding, full MVP validation and hosting/deployment remain separate decisions.

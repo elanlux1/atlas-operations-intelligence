@@ -1,6 +1,6 @@
-# Proposed engineering backlog and acceptance gate (BL-001)
+# PM-approved engineering backlog and acceptance gate (BL-001)
 
-Date: 2026-12-23 | PRD v1.4 | Status: plan only, not implementation approval. [Source audit](SOURCE_FEASIBILITY_AUDIT.md) and [ADR-001](ARCHITECTURE_PROPOSAL.md). All stakeholder roles are simulated. No live customer validation or measured delivery outcomes.
+Date: 2026-12-23 | PRD v1.4 | Status: D-27 PM-approved backlog and bounded local historical demonstration; individual task completion, security, customer and deployment gates pending. [Source audit](SOURCE_FEASIBILITY_AUDIT.md) and [ADR-001](ARCHITECTURE_PROPOSAL.md). All stakeholder roles are simulated. No live customer validation or measured delivery outcomes.
 
 ## Delivery approach
 
@@ -10,7 +10,7 @@ Relative sizing: S = small contained task, M = moderate cross-module effort, L =
 
 | ID | Priority / size | Owner | Deliverable, prerequisites and acceptance gate |
 |---|---|---|---|
-| ENG-00 | P0 / S | James | Verify correct, clean repo at current upstream; local Windows runtime/tooling, Docker capability, dependency locks/licensing and configuration, no secrets. Confirm selected stack and isolated branch. Establish CI/lint/test commands. No install or code changes until build approval. |
+| ENG-00 | P0 / S | James | Verify correct, clean repo at current upstream; local Windows runtime/tooling, Docker capability, dependency locks/licensing and configuration, no secrets. Confirm selected stack and isolated branch. Establish CI/lint/test commands. D-27 bounded build approval granted; run preflight and respect local tool/system permissions before project dependency setup. |
 | ENG-01 | P0 / M | Backend + data | Explicit 8-file allowlist; immutable archive/hash/manifest, canonical read model and idempotent import. Validate against TD-002 counts and record IDs; preserve missing and broken links. Repeated import no duplicates; fail visibly on malformed/interrupted/unauthorised input without mutating sources. FR-001, NFR-023/024. |
 | ENG-02 | P0 / L | Backend + security | Auth and tenant/location/role scope, least privilege and redacted audit. Local permitted account setup without fake customer identities; approved test access boundaries using existing Northstar/Meridian datasets. No unauthorised existence/links; all subsequent routes inherit controls. FR-012; gate before accessible data UI. |
 | ENG-03 | P0 / M | Frontend + backend | Screen 1 Search: typed exact shipment, ticket, exception, SKU, store/warehouse identifiers; accessible results, distinguish units/data gaps, historical evidence timestamps, bounded pagination and safe empty/denied. FR-002/004/005/012. Depends ENG-01/02. |
@@ -79,4 +79,4 @@ For end-of-week goal, prioritise a locally runnable historical demonstration wit
 
 ## Handover decision
 
-PM decision required on ADR-001 candidate A, demo scope boundary, authorised local engineering execution, and backlog order. Engineering preflight determines runnable versions, environments, branch, dependencies and estimates; security review must approve access design before serving data, model/drafts/email only after separate policy review. Do not claim production/customer readiness or proceed to hosting without separate authorisation. Product and UX approvals remain intact; PRD untouched.
+D-27 PM approved ADR-001 candidate A, demo scope boundary, authorised local engineering execution and backlog order. Start ENG-00/01 using [local implementation handoff](LOCAL_IMPLEMENTATION_HANDOFF.md). Engineering preflight determines runnable versions, environments, branch, dependencies and estimates; security review must approve access design before serving data, model/drafts/email only after separate policy review. Do not claim production/customer readiness or proceed to hosting without separate authorisation. Product and UX approvals remain intact; PRD untouched.
