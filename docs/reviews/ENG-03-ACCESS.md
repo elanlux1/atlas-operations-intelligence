@@ -100,3 +100,9 @@ python3 scripts/check-auth-browser.py
 The preview passed again. Chrome authenticated over HTTPS, confirmed an active session and received a denial for an unscoped Search request. Logout without a CSRF token failed. After valid logout, simulated idle expiry, grant version change and revocation, an explicit session check returned 404 on both Back and a fresh visit. Web storage was empty and JavaScript could not see the session cookie.
 
 Chrome logged display and certificate parsing diagnostics. The temporary profile accepted only the test key as a certificate exception. This does not establish trusted customer TLS. The test driver explicitly rechecks the session on empty pages. Automatic revalidation and clearing previously displayed records in a connected UI remain unverified. Customer permissions, privacy and storage decisions remain pending. Search stays closed.
+
+## Automatic session checks in the private browser harness · 2026-12-23
+
+Ran `python3 scripts/check-auth-browser.py` against the data-free test container. The page cleared its session indicator and CSRF value on departure and automatically queried the server on return. A valid session restored the indicator after Back. After logout, simulated idle expiry, grant version change or revocation, Chrome showed denial and an empty panel on Back and fresh navigation. The driver checked page state before its independent HTTP assertion.
+
+These checks cover the disposable test page only. The certificate exception and Chrome diagnostics above still apply. Clearing inventory results and revalidating a connected Search screen remain untested. No store grants or customer records were used.

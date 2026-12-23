@@ -1,5 +1,16 @@
 # Changelog
 
+## [browser-session-return] - 2026-12-23
+
+### Added
+- Valid-session and invalidated-session checks for automatic browser revalidation in the private harness.
+
+### Changed
+- The test page clears its status panel and CSRF value when leaving the page.
+
+### Removed
+- None.
+
 ## [authenticated-browser] - 2026-12-23
 
 ### Added

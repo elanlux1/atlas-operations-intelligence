@@ -21,8 +21,45 @@ auth.provision(name, creds['password'], Grant('meridian', 'planner', frozenset()
 app = private_app(auth, lambda *_: [], origin=origin)
 
 @app.get('/test/page')
-@app.get('/test/away')
 def page():
+    return HTMLResponse("""
+        <title>Atlas session check</title>
+        <output id="status">Checking</output>
+        <section id="private"></section>
+        <script>
+          const statusNode = document.getElementById("status");
+          const panel = document.getElementById("private");
+          let generation = 0;
+          function clearSession() {
+            generation++;
+            panel.replaceChildren();
+            delete window.csrf;
+            statusNode.textContent = "Checking";
+          }
+          async function revalidate() {
+            clearSession();
+            const check = generation;
+            let active = false;
+            try {
+              const response = await fetch("/test/session", {
+                cache: "no-store", redirect: "error", signal: AbortSignal.timeout(5000)
+              });
+              active = response.status === 204;
+            } catch {
+              // Keep the panel empty on failure.
+            }
+            if (generation !== check) return;
+            statusNode.textContent = active ? "Active" : "Denied";
+            if (active) panel.textContent = "Session verified";
+          }
+          window.addEventListener("pagehide", clearSession);
+          window.addEventListener("pageshow", revalidate);
+        </script>
+    """, headers=HEADERS)
+
+
+@app.get('/test/away')
+def away():
     return HTMLResponse('<title>Atlas session check</title>', headers=HEADERS)
 
 @app.get('/test/session')

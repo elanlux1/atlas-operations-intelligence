@@ -28,32 +28,49 @@ def check(server, origin, inputs, pin):
         visit(page)
         denied = """fetch('/test/session').then(r => r.status === 404 &&
             r.headers.get('cache-control') === 'no-store')"""
+        cleared = """document.querySelector('#status')?.textContent === 'Denied'
+            && !document.querySelector('#private').hasChildNodes() && !window.csrf"""
+        expect(cleared)
         expect(denied)
         for action in ("logout", "expire", "reassign", "revoke"):
             expect("""(async () => {
                 const r = await fetch('/login', {method:'POST',
                     headers:{'Content-Type':'application/json'}, body:JSON.stringify(%s)});
                 if (!r.ok) return false;
+                await revalidate();
                 window.csrf = (await r.json()).csrf;
                 return !!window.csrf && !document.cookie &&
                     (await fetch('/test/session')).status === 204 &&
                     (await fetch('/search')).status === 404;
             })()""" % json.dumps(credentials), attempts=1)
+            active = """document.querySelector('#status').textContent === 'Active'
+                && document.querySelector('#private').textContent === 'Session verified'"""
+            expect(active)
+            if action == "expire":
+                # A valid session must also survive navigation and revalidate.
+                visit(origin + "/test/away")
+                back(page)
+                expect(active)
+                expect("!window.csrf")
             if action == "logout":
                 expect("""(async () => {
                     const bad = await fetch('/logout', {method:'POST'});
                     const good = await fetch('/logout', {method:'POST',
                         headers:{'x-csrf-token':window.csrf}});
+                    await revalidate();
                     return bad.status === 404 && good.status === 204;
                 })()""", attempts=1)
+                expect(cleared)
             visit(origin + "/test/away")
             if action != "logout":
                 sync(action, "done")
             back(page)
+            expect(cleared)
             expect(denied, attempts=1)
             expect("!localStorage.length && !sessionStorage.length && !document.cookie")
             visit(origin + "/test/away")
             visit(page)
+            expect(cleared)
             expect(denied, attempts=1)
             print("Session denied on Back and fresh navigation after", action)
 
