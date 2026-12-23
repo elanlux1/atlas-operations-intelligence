@@ -1,0 +1,25 @@
+{
+  "name": "atlas-local-shell",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "biome lint --error-on-warnings src",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "node --test dist/server.test.js",
+    "check": "npm run lint && npm run typecheck && npm run build && npm test",
+    "start": "node dist/start.js"
+  },
+  "dependencies": {
+    "react": "19",
+    "react-dom": "19"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2",
+    "@types/node": "24",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "typescript": "5.9"
+  }
+}

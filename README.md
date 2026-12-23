@@ -4,7 +4,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 
 | Item | Status |
 |---|---|
-| Phase | D-27: architecture A, backlog and bounded historical local development approved; first local engineering task ENG-00/01 ready; security/customer/user validation and deployment pending |
+| Phase | D-27: architecture A, backlog and bounded historical local development approved; ENG-00/01 local foundation under review; security/customer/user validation and deployment pending |
 | Living PRD | v1.4 (conditional design baseline; CR-004 private saved investigation progress approved as Should) |
 | MVP | Approved in simulation; architecture A approved for bounded local demo; full MVP, funding, production delivery and targets not approved |
 | Data | Existing discovery files only; no fabricated operational evidence |
@@ -27,6 +27,8 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | [Source feasibility audit](docs/engineering/SOURCE_FEASIBILITY_AUDIT.md) | Eight original inputs, actual record/key checks and integration gap register |
 | [Architecture proposal ADR-001](docs/engineering/ARCHITECTURE_PROPOSAL.md) | PM-approved architecture A for local demonstration; security and implementation validation pending |
 | [Development backlog BL-001](docs/engineering/DEVELOPMENT_BACKLOG.md) | PM-approved backlog order, dependencies, FR/NFR trace and demo vs MVP acceptance |
+| [Run locally](docs/engineering/LOCAL_RUN.md) | Docker setup, tests and offline historical import |
+| [Access proposal](docs/engineering/LOCAL_SECURITY_REVIEW.md) | ENG-02 review and required negative tests |
 | [Local implementation handoff](docs/engineering/LOCAL_IMPLEMENTATION_HANDOFF.md) | First executable VS Code Codex task, ENG-00/01; branch, evidence and review gates |
 | [Competitive benchmark](docs/competitive-analysis/COMPETITIVE_BENCHMARK.md) | Public product comparison, differentiation hypotheses and proposed roadmap opportunities |
 | [KPI framework](project_workspace/07_KPI_and_Analytics/KPI_DEFINITIONS_AND_BASELINE.md) | Definitions, simulation references and proposed targets |

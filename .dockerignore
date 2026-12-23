@@ -1,0 +1,12 @@
+**
+!backend/
+!backend/**
+**/.env*
+**/*.pem
+**/*.key
+**/__pycache__
+**/.*_cache
+**/.venv
+**/.secrets
+**/*.p12
+**/*.log

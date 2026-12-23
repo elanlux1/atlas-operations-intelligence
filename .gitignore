@@ -1,0 +1,17 @@
+.env*
+!.env.example
+.secrets/
+*.key
+*.pem
+*.p12
+node_modules/
+dist/
+coverage/
+.venv/
+__pycache__/
+*.py[cod]
+.*_cache/
+.coverage
+pgdata/
+*.log
+.DS_Store
