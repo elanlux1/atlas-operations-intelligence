@@ -28,6 +28,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | [Architecture proposal ADR-001](docs/engineering/ARCHITECTURE_PROPOSAL.md) | PM-approved architecture A for local demonstration; security and implementation validation pending |
 | [Development backlog BL-001](docs/engineering/DEVELOPMENT_BACKLOG.md) | PM-approved backlog order, dependencies, FR/NFR trace and demo vs MVP acceptance |
 | [Run locally](docs/engineering/LOCAL_RUN.md) | Docker setup, tests and offline historical import |
+| [Local permissions](docs/engineering/LOCAL_PERMISSIONS.md) | Five-role matrix, private test boundaries and pending approvals |
 | [Access proposal](docs/engineering/LOCAL_SECURITY_REVIEW.md) | ENG-02 private harness, review and remaining tests |
 | [Local implementation handoff](docs/engineering/LOCAL_IMPLEMENTATION_HANDOFF.md) | First executable VS Code Codex task, ENG-00/01; branch, evidence and review gates |
 | [Competitive benchmark](docs/competitive-analysis/COMPETITIVE_BENCHMARK.md) | Public product comparison, differentiation hypotheses and proposed roadmap opportunities |

@@ -1,5 +1,16 @@
 # Changelog
 
+## [local-permissions] - 2026-12-23
+
+### Added
+- Five-role access matrix for both fictional tenants and private request tests including an unknown role.
+
+### Changed
+- Private stock reads check each result against the request, permitted fields and source manifest before returning any rows.
+
+### Removed
+- Nothing. No user grants, data routes or customer permissions changed.
+
 ## [isolated-security-tests] - 2026-12-23
 
 ### Added

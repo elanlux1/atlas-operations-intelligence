@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from auth import AuditUnavailable, Auth
+from permissions import permits, project
 
 ORIGIN = "https://localhost"
 COOKIE = "__Host-atlas"
@@ -81,12 +82,12 @@ def private_app(auth: Auth, lookup: Callable[[str, str, str, str], list[dict[str
         principal = auth.principal(token)
         rows = []
         if (str(request.base_url) == origin + "/" and principal and grant
-                and grant.tenant == "meridian" and grant.role == "planner"
-                and action in ("search", "detail") and len(params.multi_items()) == 2
-                and set(params) == {"store", "id"} and params["store"] in grant.stores
+                and len(params.multi_items()) == 2 and set(params) == {"store", "id"}
+                and permits(grant, action, params["store"])
                 and 0 < len(params["id"]) <= 128 and "\x00" not in params["id"]):
             try:
-                rows = lookup(principal, action, params["store"], params["id"])
+                records = lookup(principal, action, params["store"], params["id"])
+                rows = project(grant, action, params["store"], params["id"], records)
             except Exception:
                 # Do not expose driver diagnostics or request values.
                 rows = []
