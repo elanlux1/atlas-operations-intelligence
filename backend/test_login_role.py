@@ -145,7 +145,13 @@ class LoginIsolation(unittest.TestCase):
                     self.assertFalse(response.content)
                 else:
                     self.assertEqual(response.status_code, 200)
-                    self.assertTrue(any(row["source_id"] == source for row in response.json()))
+                    rows = response.json()
+                    self.assertTrue(any(row["source_id"] == source for row in rows))
+                    for row in rows:
+                        self.assertEqual(set(row), {
+                            "sku_id", "store_id", "system_stock_units",
+                            "inventory_snapshot_at", "kind", "source_id",
+                        })
             self.revoke_reader(admin, reader)
             denied = client.get("/search", params=params)
             self.assertEqual(denied.status_code, 404)

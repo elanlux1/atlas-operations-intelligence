@@ -13,6 +13,12 @@ READ_KEYS = {
 }
 
 
+SEARCH_FIELDS = frozenset({
+    "sku_id", "store_id", "system_stock_units", "inventory_snapshot_at", "kind", "source_id",
+})
+DETAIL_FIELDS = SEARCH_FIELDS | {"ordinal", "sha256", "imported_at"}
+
+
 class StockObservation(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
     tenant: str
@@ -37,6 +43,7 @@ def project(grant: Grant, action: str, store: str, key: str,
     if not permits(grant, action, store) or not key or (action == "detail" and len(records) != 1):
         return []
     field = READ_KEYS[grant.tenant, grant.role, action]
+    fields = {"search": SEARCH_FIELDS, "detail": DETAIL_FIELDS}[action]
     result = []
     for record in records:
         row = StockObservation.model_validate(record)
@@ -45,5 +52,5 @@ def project(grant: Grant, action: str, store: str, key: str,
                 or not source or source["tenant"] != grant.tenant
                 or row.sha256 != source["sha256"] or row.ordinal > source["rows"]):
             return []
-        result.append(row.model_dump(exclude={"tenant"}))
+        result.append(row.model_dump(include=set(fields)))
     return result

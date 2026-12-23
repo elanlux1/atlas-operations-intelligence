@@ -31,7 +31,10 @@ class PrivateRequests(unittest.TestCase):
             first, second = records
             store = first["store_id"]
             grant = Grant("meridian", "planner", frozenset([store, second["store_id"]]))
-            self.assertTrue(project(grant, "search", store, first["sku_id"], [first]))
+            visible = {"store_id", "sku_id", "system_stock_units", "inventory_snapshot_at",
+                       "kind", "source_id"}
+            self.assertTrue(project(grant, "search", store, first["sku_id"], [first])
+                            == [{key: first[key] for key in visible}])
             self.assertFalse(project(grant, "search", store, first["sku_id"], records))
             self.assertFalse(project(grant, "detail", store, second["source_id"], [first]))
             empty = Grant("meridian", "planner", frozenset())

@@ -22,7 +22,7 @@ Every application grant remains denied. Each row describes a separate decision. 
 | Northstar operations coordinator | Exact shipment, ticket or exception and permitted links | Defer until the owner maps records and links to locations and approves fields for each type. |
 | Both tenants, all remaining role/action combinations | None | Deny, including raw files, exports, writes and administration. |
 
-For the first two rows, review the [private projection](../engineering/LOCAL_PERMISSIONS.md) field by field. Proposed display fields are SKU, store, historical system stock units, snapshot time, source kind and source ID. Keep tenant, ordinal, checksum and import time internal pending review. The private harness currently returns the latter three to tests. Verify the final response allowlist before release. Missing quantities and times remain unknown.
+For the first two rows, review the [private projection](../engineering/LOCAL_PERMISSIONS.md) field by field. Proposed display fields are SKU, store, historical system stock units, snapshot time, source kind and source ID. Keep tenant, ordinal, checksum and import time internal pending review. Only the separately gated private detail response retains the latter three fields. Verify the final response allowlist before release. Missing quantities and times remain unknown.
 
 ## Phase 3 — Simulated review decisions
 
@@ -77,6 +77,12 @@ Before releasing any records, verify an authorised browser session clears prior 
 |---|---|---|
 | Meridian | Hold access | The exact SKU test supports the proposed single-store workflow. Only the owner and PM can confirm the individual assignment, permitted fields and revocation owner. No such decision is recorded. |
 | IT | Accept isolated identity test, hold provisioning | A mismatched login and a revoked database grant were denied. Require an approved identity mapping and trusted browser session tests covering reassignment and history return before provisioning. |
-| Security and privacy | Accept isolated writer test, request response revision | Insert-only permissions and audit failure handling passed. The private projection still returns nine fields against six proposed for display. Storage, encryption and retention decisions remain open. |
+| Security and privacy | Accept isolated writer test, request response revision | Insert-only permissions and audit failure handling passed. At revision 2435c76, private Search returned nine fields against six proposed for display. Storage, encryption and retention decisions remain open. |
 
 **First engineering action.** In the private harness, keep ordinal, checksum and import time available for internal validation. Explicitly allow only the six proposed display fields in Search responses and test the exact keys over HTTPS. Keep detail separately gated. This can be tested without granting access or deciding customer policy. Reassess the field list when the owner responds.
+
+## Private Search field verification · 2026-12-23
+
+The field revision above passed in the isolated harness. Every returned HTTPS Search row had exactly the six proposed keys. A separate projection check compared the six values with an existing Meridian observation. Private detail retained nine fields. No permissions changed.
+
+Ran `docker build -t atlas-eng03-fields .` and `ATLAS_TEST_IMAGE=atlas-eng03-fields ./scripts/security-check.sh`. Ruff, strict mypy and all 14 tests passed. The runner removed the temporary database and network. Owner review, policy decisions and authenticated browser tests remain open.

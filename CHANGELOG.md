@@ -1,5 +1,16 @@
 # Changelog
 
+## [private-search-fields] - 2026-12-23
+
+### Added
+- Exact field checks for each private HTTPS search result and comparison with original observation values.
+
+### Changed
+- Search and detail use separate field lists after full observation validation.
+
+### Removed
+- Row ordinal, checksum and import time from private Search responses.
+
 ## [search-decision-review] - 2026-12-23
 
 ### Added
