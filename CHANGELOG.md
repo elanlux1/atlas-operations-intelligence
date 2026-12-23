@@ -1,5 +1,16 @@
 # Changelog
 
+## [D-30] - 2026-12-23
+
+### Added
+- Simulated stakeholder meeting record for the Meridian historical lookup.
+
+### Changed
+- Recorded which technical concerns the six-field and browser tests resolved in isolation.
+
+### Removed
+- None.
+
 ## [browser-session-return] - 2026-12-23
 
 ### Added

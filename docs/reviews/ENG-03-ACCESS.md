@@ -106,3 +106,20 @@ Chrome logged display and certificate parsing diagnostics. The temporary profile
 Ran `python3 scripts/check-auth-browser.py` against the data-free test container. The page cleared its session indicator and CSRF value on departure and automatically queried the server on return. A valid session restored the indicator after Back. After logout, simulated idle expiry, grant version change or revocation, Chrome showed denial and an empty panel on Back and fresh navigation. The driver checked page state before its independent HTTP assertion.
 
 These checks cover the disposable test page only. The certificate exception and Chrome diagnostics above still apply. Clearing inventory results and revalidating a connected Search screen remain untested. No store grants or customer records were used.
+
+## D-30 simulated stakeholder meeting
+
+2026-12-23 · Evidence through `e9c1895` · Fictional portfolio simulation
+
+The PM authorised this meeting. The following perspectives are simulated assessments of the evidence above. No independent stakeholder signatures or approval references were supplied.
+
+**Decision requested.** May one Meridian inventory planner search an exact SKU in one assigned store using the six historical fields? Detail, other locations, current availability and transfers are outside this request.
+
+| Perspective | Finding | Decision or outstanding request |
+|---|---|---|
+| Engineering | All 14 private regression tests passed, including the six-field HTTPS check. Chrome verified automatic revalidation for a valid session and four invalidation scenarios on a data-free page. | Close the private field revision. Still verify removal of displayed results in the connected UI before release. |
+| Meridian | The proposed lookup preserves historical stock context. No approved assignment was presented. | Hold. Request the owner’s restricted grant reference covering the account, store, six fields, effective period and revocation owner. |
+| IT | The isolated login binding and browser lifecycle evidence supports further testing. The browser used a temporary certificate exception. | Hold. Request the identity mapping, provisioning and reassignment procedure, trusted TLS configuration and key owner. |
+| Security and privacy | The writer and response minimisation checks passed. Temporary storage cannot demonstrate persistent protection or deletion. | Hold. Request the approved encryption, residency, audit readership, retention, backup expiry and deletion decisions. |
+
+**Outcome.** Retain the disabled preview. Reopen each decision only against its corresponding evidence. Share non-sensitive reference IDs or approved redacted excerpts for review. Keep account assignments, credentials and personal information outside Git.
