@@ -12,9 +12,12 @@ compose() {
   docker compose -p "$project" -f compose.yaml -f compose.security.yaml "$@"
 }
 cleanup() {
-  compose down || echo "Check temporary project $project" >&2
+  status=$?
+  trap - EXIT
+  compose down || status=1
   rm -f "$TLS_DIR/openssl.cnf" "$TLS_DIR/cert.pem" "$TLS_DIR/key.pem"
   rmdir "$TLS_DIR"
+  exit "$status"
 }
 trap cleanup EXIT
 trap 'exit 1' INT TERM
@@ -32,5 +35,10 @@ CONFIG
 openssl req -x509 -newkey rsa:2048 -nodes -days 1 -sha256 -config "$TLS_DIR/openssl.cnf" \
   -out "$TLS_DIR/cert.pem" -keyout "$TLS_DIR/key.pem"
 compose --profile offline config -q
-compose run --rm -T --pull never --user "$(id -u):$(id -g)" importer \
+# Local iteration uses the working tree. CI exercises the built image itself.
+set --
+if [ -z "${ATLAS_TEST_IMAGE:-}" ]; then
+  set -- -v "$PWD/backend:/app:ro"
+fi
+compose run --rm -T --pull never --user "$(id -u):$(id -g)" "$@" importer \
   sh -ec 'ruff check . && mypy --strict . && python -m unittest -v'

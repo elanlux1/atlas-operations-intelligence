@@ -39,7 +39,8 @@ if len(words) < 2 or all(w in {
     reject("Describe the specific change and what it affects.")
 
 prd = "docs/prd/PRD.md"
-if subprocess.check_output(["git", "diff", "--cached", "--name-only", "--", prd]):
+base = sys.argv[2:]  # CI checks each historical index against its own parent.
+if subprocess.check_output(["git", "diff", "--cached", "--name-only", *base, "--", prd]):
     if not task.startswith("PRD v"):
         reject("Use the PRD version for changes to the living PRD.")
     version = task.split()[1]

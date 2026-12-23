@@ -1,5 +1,16 @@
 # Changelog
 
+## [continuous-integration] - 2026-12-23
+
+### Added
+- GitHub Actions policy and integration checks for branch pushes, pull requests and manual runs. Local scripts reproduce the checks.
+
+### Changed
+- The security suite accepts a built image for CI. The commit validator can check a historical index against its parent.
+
+### Removed
+- Nothing. No customer grants or hosting changes.
+
 ## [task-commit-messages] - 2026-12-23
 
 ### Added
