@@ -51,5 +51,4 @@ docker build -t atlas-eng03-preview frontend
 
 The frontend build passed both tests. The disconnected React preview covers
 disabled, loading, empty and unavailable states in static markup only. It is
-included at / in the local web image with disabled controls. Only the closed state is served. No browser validation or integrated search
-was performed. The private checks do not approve any real accounts.
+included at / in the local web image with disabled controls. Only the closed state is served. The [closed preview browser check](../reviews/ENG-03-ACCESS.md) passed. Authenticated browser validation and integrated search remain pending. The private checks do not approve any real accounts.

@@ -1,5 +1,16 @@
 # Changelog
 
+## [preview-browser-check] - 2026-12-23
+
+### Added
+- Local Chrome checks for disabled controls and browser history, plus scoped Meridian, IT and Security decision requests.
+
+### Changed
+- Recorded static browser results separately from pending authenticated tests.
+
+### Removed
+- None.
+
 ## [private-access-hardening] - 2026-12-23
 
 ### Added

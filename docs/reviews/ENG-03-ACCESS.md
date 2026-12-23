@@ -54,3 +54,17 @@ ATLAS_TEST_IMAGE=atlas-eng03-hardening ./scripts/security-check.sh
 ```
 
 Next, request the Meridian owner’s scoped decision and IT and Security decisions listed above. Keep the public application limited to the disabled local preview and health endpoint.
+
+## Browser checkpoint and decision requests · 2026-12-23
+
+Ran `python3 scripts/check-preview-browser.py` against the local preview on port 5173 with a temporary macOS Chrome profile. On initial load and return from a blank page, controls were disabled, cookies visible to JavaScript were absent and local and session storage were empty. HTTP probes confirmed no-store and empty 404 responses for GET /search, /detail, /login and /admin. Chrome logged certificate parsing and display diagnostics. This HTTP check establishes no browser TLS or authenticated session coverage.
+
+**Pending decisions under GAP-07.** No approval inferred and no request transmitted. Record approve, decline or revise with reviewer, scope, effective dates and restricted reference. Until then keep Search disabled.
+
+| Decision owner | Specific request | Default while pending |
+|---|---|---|
+| Meridian data owner and PM | Approve or revise one planner’s exact SKU query in one assigned store for the six proposed display fields above. Identify the authorised account, store and revocation owner through the restricted process. | No access, including detail or other stores |
+| IT | Specify identity provider, account-to-database mapping, reassignment and revocation procedure. Confirm trusted TLS configuration and key ownership. | Disposable test identities only |
+| Security and privacy owners | Specify approved storage location, encryption at rest, key rotation, audit readers, retention period, backup expiry, deletion verification and incident owner. Confirm whether source references may appear in responses or logs. | No persistent audit store or new operational copies |
+
+Before releasing any records, verify an authorised browser session clears prior results on logout, timeout, reassignment and revocation, including Back, refresh and page changes. Require server-side revalidation and confirm restricted fields never reach the browser. The static check cannot exercise those cases.
