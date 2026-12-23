@@ -1,5 +1,16 @@
 # Changelog
 
+## [search-access-review] - 2026-12-23
+
+### Added
+- Search permission matrix and simulated owner, IT and Security review outcomes.
+
+### Changed
+- Recorded missing approvals and evidence for the first Meridian lookup.
+
+### Removed
+- None.
+
 ## [search-readiness] - 2026-12-23
 
 ### Added
