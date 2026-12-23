@@ -1,0 +1,91 @@
+"""Private ENG-02 acceptance harness. Never mount on the health application."""
+import hmac
+import secrets
+from collections.abc import Callable
+from typing import Any
+
+from fastapi import FastAPI, Request, Response
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ConfigDict, Field
+
+from auth import Auth
+
+ORIGIN = "https://localhost"
+COOKIE = "__Host-atlas"
+HEADERS = {"Cache-Control": "no-store"}
+
+
+class Login(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field(min_length=1, max_length=128)
+    password: str = Field(min_length=1, max_length=512)
+
+
+def private_app(auth: Auth, lookup: Callable[[str, str, str, str], list[dict[str, Any]]]) -> FastAPI:
+    app = FastAPI(openapi_url=None, docs_url=None, redoc_url=None)
+    csrf_key = secrets.token_bytes(32)
+
+    def csrf(token: str) -> str:
+        return hmac.digest(csrf_key, token.encode(), "sha256").hex()
+
+    def denied() -> Response:
+        return Response(status_code=404, headers=HEADERS)
+
+    @app.post("/login")
+    async def login(request: Request) -> Response:
+        if str(request.base_url) != ORIGIN + "/" or request.headers.get("origin") != ORIGIN:
+            return denied()
+        if request.headers.get("content-type") != "application/json" or request.query_params:
+            return denied()
+        try:
+            credentials = Login.model_validate_json(await request.body())
+        except ValueError:
+            return denied()
+        token = auth.login(credentials.name, credentials.password)
+        if not token:
+            return denied()
+        previous = request.cookies.get(COOKIE)
+        if previous:
+            auth.logout(previous)
+        reply = JSONResponse({"csrf": csrf(token)}, headers=HEADERS)
+        reply.set_cookie(COOKIE, token, secure=True, httponly=True, samesite="strict")
+        return reply
+
+    @app.post("/logout")
+    def logout(request: Request) -> Response:
+        token = request.cookies.get(COOKIE, "")
+        if (str(request.base_url) != ORIGIN + "/" or request.headers.get("origin") != ORIGIN
+                or not token or not hmac.compare_digest(
+                    request.headers.get("x-csrf-token", "").encode(), csrf(token).encode()
+                )):
+            return denied()
+        auth.logout(token)
+        reply = Response(status_code=204, headers=HEADERS)
+        reply.delete_cookie(COOKIE, secure=True, httponly=True, samesite="strict")
+        return reply
+
+    @app.get("/{action}")
+    def read(action: str, request: Request) -> Response:
+        if action not in ("search", "detail", "admin"):
+            return denied()
+        token = request.cookies.get(COOKIE, "")
+        params = request.query_params
+        grant = auth.resolve(token)
+        principal = auth.principal(token)
+        rows = []
+        if (str(request.base_url) == ORIGIN + "/" and principal and grant
+                and grant.tenant == "meridian" and grant.role == "planner"
+                and action in ("search", "detail") and len(params.multi_items()) == 2
+                and set(params) == {"store", "id"} and params["store"] in grant.stores
+                and 0 < len(params["id"]) <= 128 and "\x00" not in params["id"]):
+            try:
+                rows = lookup(principal, action, params["store"], params["id"])
+            except Exception:
+                # Do not expose driver diagnostics or request values.
+                rows = []
+            if auth.resolve(token) != grant:
+                rows = []
+        auth.audit(token, action, bool(rows))
+        return JSONResponse(rows, headers=HEADERS) if rows else denied()
+
+    return app

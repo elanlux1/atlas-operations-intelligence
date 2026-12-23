@@ -1,5 +1,16 @@
 # Changelog
 
+## [private-access-checks] - 2026-12-23
+
+### Added
+- Offline account and session controls, private request checks, a rollback-only PostgreSQL store policy and regression tests.
+
+### Changed
+- Backend dependency pins and ENG-02 review notes.
+
+### Removed
+- Nothing. The running shell and health endpoint retain their original scope.
+
 ## [local-foundation] - 2026-12-23
 
 ### Added
