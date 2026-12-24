@@ -1,5 +1,16 @@
 # Changelog
 
+## [D-36] - 2026-12-24
+
+### Added
+- PM approval for the limited local Meridian administrator dashboard.
+
+### Changed
+- Recorded the administrator boundary separately from planner access.
+
+### Removed
+- None.
+
 ## [ENG-07 private checks] - 2026-12-24
 
 ### Added

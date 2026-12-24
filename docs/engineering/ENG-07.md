@@ -12,8 +12,8 @@ Run `sh scripts/security-check.sh` with the current local test image. [Import te
 
 ## Screen 6 access decision
 
-The [permission matrix](LOCAL_PERMISSIONS.md) denies administration. No new role, route or planner fields are enabled. The ordinary health endpoint remains non-sensitive.
+D-36 approves a separate dashboard in the isolated demonstration only. The [private test matrix](LOCAL_PERMISSIONS.md) and planner permissions remain unchanged. The ordinary health endpoint remains non-sensitive.
 
-Proposed local scope for review is one separate Meridian administrator with read-only access to the two summaries above. Show historical import status, unavailable live monitoring and missing policy separately. Redact failures to a generic unavailable state. Exclude source paths, raw rows, hashes, exception text, credentials, audit records and Northstar. Audit visibility requires its own field and retention decision.
+Approved local scope is one separate Meridian administrator with read-only access to the two summaries above. Show historical import status, unavailable live monitoring and missing policy separately. Redact failures to a generic unavailable state. Exclude source paths, raw rows, hashes, exception text, credentials, audit records and Northstar. Audit visibility requires its own field and retention decision.
 
-Before serving a view, approve that scope and review isolation, least-privilege database access, audit failure handling and session expiry. Verify planner and cross-tenant denials, identical responses for absent and forbidden resources, revocation, sign-out and Back. Keep the offline query out of the web process.
+Before serving a view, review isolation, least-privilege database access, audit failure handling and session expiry. Verify planner and cross-tenant denials, identical responses for absent and forbidden resources, revocation, sign-out and Back. Keep the offline query out of the web process.

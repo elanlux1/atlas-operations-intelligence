@@ -52,5 +52,6 @@
 | D-33 | ENG-04 Meridian investigation and comparison | PM approved implementation on 2026-12-23 | [Approved scope](docs/engineering/ENG-04-PLAN.md). Extend D-31 to read and compare observations for the same SKU and assigned store using only the six approved fields. Local simulation only. |
 | D-34 | ENG-04 Meridian investigation and comparison | PM accepted on 2026-12-24 | The PM confirmed they could compare observations side by side in the [local planner](docs/engineering/ENG-04-PLAN.md#pm-acceptance-exercise). D-33 scope remains unchanged. |
 | D-35 | ENG-06 historical review | PM accepted on 2026-12-24 | [Planner explanations](docs/reviews/D31-DEMO.md#eng-06-historical-review) for unevaluated shortage risk, unknown receipts and unavailable transfer recommendations. Existing D-31 and D-33 access only. |
+| D-36 | ENG-07 local administrator dashboard | PM approved on 2026-12-24 | [Limited scope](docs/engineering/ENG-07.md#screen-6-access-decision). One separate read-only Meridian administrator for the two historical import summaries and policy availability. No planner expansion, raw records, audit visibility, credential editing, live connections or deployment. |
 
 Historical v0.1 decisions remain in Git history. Detailed analytical rules: [DR-001, DR-002, DR-003](project_workspace/13_Change_and_Decision_Records/).

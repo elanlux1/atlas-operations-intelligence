@@ -29,7 +29,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | [ENG-04 investigation plan](docs/engineering/ENG-04-PLAN.md) | Approved Meridian observation comparison and return-to-search checks |
 | [Development backlog BL-001](docs/engineering/DEVELOPMENT_BACKLOG.md) | PM-approved backlog order, dependencies, FR/NFR trace and demo vs MVP acceptance |
 | [ENG-05 evaluation design](docs/engineering/ENG-05.md) | Historical evidence, rule availability and outcome definitions |
-| [ENG-07 historical source health](docs/engineering/ENG-07.md) | Private Meridian import checks and proposed administrator scope |
+| [ENG-07 historical source health](docs/engineering/ENG-07.md) | Private Meridian import checks and D-36 approved local administrator scope |
 | [CI and local delivery](docs/engineering/CI_CD.md) | Development checks and release boundaries |
 | [Run locally](docs/engineering/LOCAL_RUN.md) | Docker setup, tests and offline historical import |
 | [Local permissions](docs/engineering/LOCAL_PERMISSIONS.md) | Five-role matrix, private test boundaries and pending approvals |
