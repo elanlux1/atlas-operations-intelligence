@@ -1,5 +1,16 @@
 # Changelog
 
+## [D-39] - 2026-12-24
+
+### Added
+- Approved two restricted Northstar accounts for the fictional Render demo.
+
+### Changed
+- Extended the hosted simulation to Northstar under D-39.
+
+### Removed
+- None.
+
 ## [D-38] - 2026-12-24
 
 ### Added

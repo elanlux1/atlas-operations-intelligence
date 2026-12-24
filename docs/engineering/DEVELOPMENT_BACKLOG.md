@@ -25,6 +25,7 @@ Relative sizing: S = small contained task, M = moderate cross-module effort, L =
 | ENG-12 | P1 / M | Backend + Emily + David | Optional private saved progress, FR-003 CR-004; explicit save/resume, re-authorisation/refresh, minimal notes/refs, concurrency and retention policy. Defer by default. |
 | ENG-13 | P1 / M | Backend + David | Optional email, FR-011; separate customer routing/privacy consent and failure isolation; defer by default. |
 | ENG-14 | P0 / L | QA + engineering | Regression, access denial, source integrity, UI accessibility, usability task script, performance and failure/read-only tests; document actual observed failures/gaps, instrumentation PX-001, release checklist and risk review. No fabricated test outcomes. |
+| ENG-17 | P0 / M | Platform | D-39 isolated Northstar summaries and Calgary shipment lookup on Render. |
 | ENG-16 | P0 / M | Platform | D-38 authenticated Render demo with private PostgreSQL, exact HTTPS origin and hosted role checks. |
 | ENG-15 | P0 / M | Platform + PM | Controlled local demo handoff and review; approved host/budget/domain/auth scope, separate deployment approval, backup/rollback and runbook. No public live customer access or URL promised before authorisation. |
 
