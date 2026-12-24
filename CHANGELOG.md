@@ -1,5 +1,16 @@
 # Changelog
 
+## [D-38] - 2026-12-24
+
+### Added
+- Approved a free, authenticated Render demo for the fictional Meridian simulation.
+
+### Changed
+- Extended hosting scope for the existing planner and administrator views.
+
+### Removed
+- None.
+
 ## [D-37] - 2026-12-24
 
 ### Added
