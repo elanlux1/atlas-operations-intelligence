@@ -1,0 +1,12 @@
+**
+!backend/*.py
+!backend/*.sql
+!backend/requirements.txt
+!backend/sources.json
+!frontend/package*.json
+!frontend/tsconfig.json
+!frontend/src/**
+!deploy/*.py
+!deploy/*.sh
+!project_workspace/04_Customers/Customer_002_Meridian_Retail_Distribution/data/proactive_disruption_stock_shortages.csv
+!project_workspace/04_Customers/Customer_002_Meridian_Retail_Distribution/data/reactive_disruption_stock_shortages.csv

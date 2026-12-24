@@ -123,10 +123,12 @@ def health_rows(dsn: str) -> list[dict[str, Any]]:
 
 
 def create_app(origin: str, store: str, password: str, reader_dsn: str, audit_dsn: str,
-               admin_password: str, health_dsn: str) -> FastAPI:
+               admin_password: str, health_dsn: str, *, hosted: bool = False) -> FastAPI:
     health_params = psycopg.conninfo.conninfo_to_dict(health_dsn)
     params = psycopg.conninfo.conninfo_to_dict(reader_dsn)
-    if (not re.fullmatch(r"https://(?:127\.0\.0\.1|localhost)(?::[0-9]{1,5})?", origin)
+    allowed = (r"https://[a-z0-9-]+[.]onrender[.]com" if hosted else
+               r"https://(?:127\.0\.0\.1|localhost)(?::[0-9]{1,5})?")
+    if (not re.fullmatch(allowed, origin)
             or health_params.get("user") != "atlas_health_login"
             or not health_params.get("password") or admin_password == password
             or params.get("user") != READER or not params.get("password")):

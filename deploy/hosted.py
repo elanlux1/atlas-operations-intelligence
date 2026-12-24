@@ -1,0 +1,25 @@
+import json
+import os
+import sys
+
+import uvicorn
+from psycopg.conninfo import make_conninfo
+
+from demo import create_app
+
+config = json.load(sys.stdin)
+
+
+def dsn(user, field):
+    return make_conninfo(host=os.environ["PGHOST"], dbname="atlas_d31", user=user,
+                         password=config[field], connect_timeout=5)
+
+
+app = create_app(
+    os.environ["RENDER_EXTERNAL_URL"], config["store"], os.environ.pop("PLANNER_PASSWORD"),
+    dsn("atlas_login_test", "reader_password"), dsn("atlas_audit_login", "audit_password"),
+    os.environ.pop("ADMIN_PASSWORD"), dsn("atlas_health_login", "health_password"), hosted=True,
+)
+uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", "10000")),
+            proxy_headers=True, forwarded_allow_ips="*", access_log=False,
+            server_header=False, log_config=None, log_level="critical")

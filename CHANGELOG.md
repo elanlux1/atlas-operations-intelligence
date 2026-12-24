@@ -3,6 +3,7 @@
 ## [D-38] - 2026-12-24
 
 ### Added
+- ENG-16 adds a Render container and role checks for the Meridian demo.
 - Approved a free, authenticated Render demo for the fictional Meridian simulation.
 
 ### Changed
