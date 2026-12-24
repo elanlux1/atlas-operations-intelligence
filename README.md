@@ -4,7 +4,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 
 | Item | Status |
 |---|---|
-| Phase | D-27: architecture A, backlog and bounded historical local development approved; D-32 [bounded Meridian Search](docs/reviews/D31-DEMO.md) accepted by PM, D-34 [Meridian investigation and comparison](docs/engineering/ENG-04-PLAN.md#pm-acceptance-exercise) accepted by PM, D-35 [ENG-06 historical review](docs/reviews/D31-DEMO.md#eng-06-historical-review) accepted by PM, ordinary preview remains disabled; security/customer/user validation and deployment pending |
+| Phase | D-27: architecture A, backlog and bounded historical local development approved; D-32 [bounded Meridian Search](docs/reviews/D31-DEMO.md) accepted by PM, D-34 [Meridian investigation and comparison](docs/engineering/ENG-04-PLAN.md#pm-acceptance-exercise) accepted by PM, D-35 [ENG-06 historical review](docs/reviews/D31-DEMO.md#eng-06-historical-review) accepted by PM, D-36 limited administrator dashboard approved for local review, ordinary preview remains disabled; security/customer/user validation and deployment pending |
 | Living PRD | v1.4 (conditional design baseline; CR-004 private saved investigation progress approved as Should) |
 | MVP | Approved in simulation; architecture A approved for bounded local demo; full MVP, funding, production delivery and targets not approved |
 | Data | Existing discovery files only; no fabricated operational evidence |
@@ -30,6 +30,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | [Development backlog BL-001](docs/engineering/DEVELOPMENT_BACKLOG.md) | PM-approved backlog order, dependencies, FR/NFR trace and demo vs MVP acceptance |
 | [ENG-05 evaluation design](docs/engineering/ENG-05.md) | Historical evidence, rule availability and outcome definitions |
 | [ENG-07 historical source health](docs/engineering/ENG-07.md) | [Local administrator walkthrough](docs/engineering/ENG-07.md#local-dashboard-walkthrough) and D-36 access limits |
+| [ENG-14 local review](docs/reviews/ENG-14.md) | Planner and administrator tasks, keyboard checks and scoring |
 | [CI and local delivery](docs/engineering/CI_CD.md) | Development checks and release boundaries |
 | [Run locally](docs/engineering/LOCAL_RUN.md) | Docker setup, tests and offline historical import |
 | [Local permissions](docs/engineering/LOCAL_PERMISSIONS.md) | Five-role matrix, private test boundaries and pending approvals |

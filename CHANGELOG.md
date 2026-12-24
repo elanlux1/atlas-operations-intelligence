@@ -1,5 +1,16 @@
 # Changelog
 
+## [ENG-14 local review] - 2026-12-24
+
+### Added
+- Meridian planner and administrator usability prompts, scoring guidance and accessibility checks.
+
+### Changed
+- Linked the review from the README and recorded the D-36 dashboard scope.
+
+### Removed
+- None.
+
 ## [ENG-07 dashboard] - 2026-12-24
 
 ### Added
