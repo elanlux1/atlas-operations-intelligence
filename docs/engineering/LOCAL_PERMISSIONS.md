@@ -16,7 +16,7 @@ For Meridian planner tests, require an enabled grant for the requesting principa
 
 The [private.stock projection](../../backend/002_access.sql) covers the original proactive and reactive Meridian shortage files. Its fields are `tenant`, `store_id`, `sku_id`, `system_stock_units`, `inventory_snapshot_at`, `kind`, `source_id`, `ordinal`, `sha256` and `imported_at`. Stock is historical. Import time does not establish freshness. No current stock, transferability or receipt conclusion follows.
 
-The [application policy](../../backend/permissions.py) maps search to the SKU and detail to the source ID. It checks the tenant internally and omits it from the nine returned fields. A wrong store, mismatched key, unexpected field, unrecognised source fingerprint or ambiguous detail denies the whole result. The application still relies on the database for accurate row content and principal binding.
+The [application policy](../../backend/permissions.py) maps search to the SKU and detail to the source ID. After validating the full observation, private Search returns only `sku_id`, `store_id`, `system_stock_units`, `inventory_snapshot_at`, `kind` and `source_id`. Private detail additionally includes `ordinal`, `sha256` and `imported_at`. Both omit the tenant. A wrong store, mismatched key, unexpected field, unrecognised source fingerprint or ambiguous detail denies the whole result. The application still relies on the database for accurate row content and principal binding.
 
 ## Review checklist
 

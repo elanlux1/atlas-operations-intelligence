@@ -4,11 +4,25 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 
 | Item | Status |
 |---|---|
-| Phase | D-27: architecture A, backlog and bounded historical local development approved; ENG-02 private access checks under review; security/customer/user validation and deployment pending |
+| Phase | D-27: architecture A, backlog and bounded historical local development approved; D-32 [bounded Meridian Search](docs/reviews/D31-DEMO.md) accepted by PM, D-34 [Meridian investigation and comparison](docs/engineering/ENG-04-PLAN.md#pm-acceptance-exercise) accepted by PM, D-35 [ENG-06 historical review](docs/reviews/D31-DEMO.md#eng-06-historical-review) accepted by PM, [D-37](DECISIONS.md) local demo and administrator dashboard accepted by PM, ordinary preview remains disabled; security/customer/user validation and deployment pending |
 | Living PRD | v1.4 (conditional design baseline; CR-004 private saved investigation progress approved as Should) |
 | MVP | Approved in simulation; architecture A approved for bounded local demo; full MVP, funding, production delivery and targets not approved |
 | Data | Existing discovery files only; no fabricated operational evidence |
-| Last updated | 2026-12-23 |
+| Last updated | 2026-12-24 |
+
+## Test the local Meridian demo
+
+On the authorised Mac, run `python3 scripts/d31.py open` from the repository root. Use the dedicated Chrome window and open `.secrets/d31/access.txt` privately in VS Code. Keep passwords and identifiers out of feedback.
+
+1. Choose **Inventory planner**. Use the planner password and search for the exact SKU in the file. Select **Next**, **Investigate observation**, then **Compare observations**. Check the two historical records and the limits on risk, receipt and transfer decisions. Return to page two, sign out and verify Back reveals no results.
+2. Choose **Source administrator**. Use the separate password. Check both historical imports and missing-field counts. Refresh and verify that the import times stay fixed. Sign out and check Back again.
+3. If anything fails, report the role, step, expected behaviour and observed behaviour. Stop testing immediately if private content appears after sign-out. See the [review checklist](docs/reviews/ENG-14.md) for keyboard checks and measured results.
+
+### Start, recover or close
+
+With Docker Desktop running, use `python3 scripts/d31.py start` once for a fresh demo, then `python3 scripts/d31.py open`. If Docker restarted or the one-day certificate expired, close the demo window and run `python3 scripts/d31.py stop` before starting again. Never bypass a certificate warning.
+
+Use the same stop command after review. It discards the temporary database, audit events and credentials. Restarting imports the pinned originals and issues fresh credentials. There is no persistent user work to restore. For a regression, stop the demo and use a previously reviewed feature revision in a separate clean checkout. See the [local lifecycle](docs/reviews/D31-DEMO.md#local-lifecycle). Public hosting and production recovery remain outside this exercise.
 
 ## Start here
 
@@ -26,7 +40,12 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | [Technical discovery plan](docs/engineering/TECHNICAL_DISCOVERY_PLAN.md) | Historical discovery plan; see D-27 for bounded local implementation approval |
 | [Source feasibility audit](docs/engineering/SOURCE_FEASIBILITY_AUDIT.md) | Eight original inputs, actual record/key checks and integration gap register |
 | [Architecture proposal ADR-001](docs/engineering/ARCHITECTURE_PROPOSAL.md) | PM-approved architecture A for local demonstration; security and implementation validation pending |
+| [ENG-04 investigation plan](docs/engineering/ENG-04-PLAN.md) | Approved Meridian observation comparison and return-to-search checks |
 | [Development backlog BL-001](docs/engineering/DEVELOPMENT_BACKLOG.md) | PM-approved backlog order, dependencies, FR/NFR trace and demo vs MVP acceptance |
+| [ENG-05 evaluation design](docs/engineering/ENG-05.md) | Historical evidence, rule availability and outcome definitions |
+| [ENG-07 historical source health](docs/engineering/ENG-07.md) | [Local administrator walkthrough](docs/engineering/ENG-07.md#local-dashboard-walkthrough) and D-36 access limits |
+| [ENG-14 local review](docs/reviews/ENG-14.md) | Planner and administrator tasks, keyboard checks and scoring |
+| [CI and local delivery](docs/engineering/CI_CD.md) | Development checks and release boundaries |
 | [Run locally](docs/engineering/LOCAL_RUN.md) | Docker setup, tests and offline historical import |
 | [Local permissions](docs/engineering/LOCAL_PERMISSIONS.md) | Five-role matrix, private test boundaries and pending approvals |
 | [Access proposal](docs/engineering/LOCAL_SECURITY_REVIEW.md) | ENG-02 private harness, review and remaining tests |

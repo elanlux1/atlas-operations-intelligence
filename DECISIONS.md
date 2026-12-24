@@ -41,4 +41,18 @@
 
 | D-28 | Task-specific commit subjects | PM requested enforcement from 2026-12-23 | One task per commit. Verify the reference and summary against staged changes. Local Git hook checks format and references. |
 
+| D-29 | ENG-03 access review | PM approved phases 1–3 on 2026-12-23 | Assessment, permission proposal and [simulated reviews](docs/reviews/ENG-03-ACCESS.md) only. No grants or data-serving approval. |
+
+| D-30 | ENG-03 simulated stakeholder meeting | PM approved the review on 2026-12-23 | [Meeting outcome](docs/reviews/ENG-03-ACCESS.md#d-30-simulated-stakeholder-meeting). Keep Search closed pending scoped owner decisions. |
+
+| D-31 | Meridian historical SKU lookup for the local simulation | PM explicitly approved the D-30 request on 2026-12-23 | [Simulation scope](docs/reviews/ENG-03-ACCESS.md#d-31-local-simulation-approval). One planner, one assigned store, exact SKU, six read-only fields. No independent customer approval or deployment. |
+
+| D-32 | ENG-03 bounded Meridian Search acceptance | PM approved on 2026-12-23 after a manual walkthrough | [D-31 scope accepted](docs/reviews/D31-DEMO.md). Begin ENG-04 planning only. No expansion of permissions or approval of the remaining Search scope. |
+
+| D-33 | ENG-04 Meridian investigation and comparison | PM approved implementation on 2026-12-23 | [Approved scope](docs/engineering/ENG-04-PLAN.md). Extend D-31 to read and compare observations for the same SKU and assigned store using only the six approved fields. Local simulation only. |
+| D-34 | ENG-04 Meridian investigation and comparison | PM accepted on 2026-12-24 | The PM confirmed they could compare observations side by side in the [local planner](docs/engineering/ENG-04-PLAN.md#pm-acceptance-exercise). D-33 scope remains unchanged. |
+| D-35 | ENG-06 historical review | PM accepted on 2026-12-24 | [Planner explanations](docs/reviews/D31-DEMO.md#eng-06-historical-review) for unevaluated shortage risk, unknown receipts and unavailable transfer recommendations. Existing D-31 and D-33 access only. |
+| D-36 | ENG-07 local administrator dashboard | PM approved on 2026-12-24 | [Limited scope](docs/engineering/ENG-07.md#screen-6-access-decision). One separate read-only Meridian administrator for the two historical import summaries and policy availability. No planner expansion, raw records, audit visibility, credential editing, live connections or deployment. |
+| D-37 | Meridian historical demo acceptance | PM accepted on 2026-12-24 | The PM reported that all tests they ran worked and approved the [local demo](README.md#test-the-local-meridian-demo) at `a86dc71`, including the D-36 dashboard and ENG-15 handoff. Individual manual test results were unspecified. Existing access, evidence and deployment limits remain in force. |
+
 Historical v0.1 decisions remain in Git history. Detailed analytical rules: [DR-001, DR-002, DR-003](project_workspace/13_Change_and_Decision_Records/).

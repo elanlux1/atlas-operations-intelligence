@@ -50,6 +50,13 @@ class Authentication(unittest.TestCase):
         self.assertIsNone(self.auth.principal(next_token))
         self.assertIsNone(self.auth.login(self.name, self.password))
 
+    def test_session_poll_does_not_extend_idle_timeout(self) -> None:
+        token = self.login()
+        self.now += self.auth.IDLE - 1
+        self.assertEqual(self.auth.resolve(token, refresh=False), self.grant)
+        self.now += 1
+        self.assertIsNone(self.auth.resolve(token, refresh=False))
+
     def test_timeout(self) -> None:
         token = self.login()
         self.now += self.auth.IDLE

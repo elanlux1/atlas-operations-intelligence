@@ -46,13 +46,27 @@ class AuditUnavailable(RuntimeError):
 class PostgresAudit:
     """One independent commit per event. Use a dedicated writer DSN."""
 
+    LOGIN = "atlas_audit_login"
+
     def __init__(self, dsn: str) -> None:
+        params = psycopg.conninfo.conninfo_to_dict(dsn)
+        if params.get("user") != self.LOGIN or not params.get("password"):
+            raise AuditUnavailable("Audit unavailable")
         self._dsn = dsn
 
     def __call__(self, event: Event) -> None:
         with psycopg.connect(self._dsn, connect_timeout=5) as db:
-            db.execute("SET LOCAL ROLE atlas_audit_writer")
             db.execute("SET LOCAL statement_timeout = '5s'")
+            identity = db.execute("""
+                SELECT current_user = session_user AND session_user = %s
+                    AND NOT (rolsuper OR rolbypassrls OR rolcreaterole
+                             OR rolcreatedb OR rolreplication)
+                    AND pg_has_role(session_user, 'atlas_audit_writer', 'MEMBER')
+                FROM pg_catalog.pg_roles WHERE rolname = session_user
+            """, (self.LOGIN,)).fetchone()
+            if identity != (True,):
+                raise AuditUnavailable("Audit unavailable")
+            db.execute("SET LOCAL ROLE atlas_audit_writer")
             db.execute("""
                 INSERT INTO atlas_audit.events
                     (at, actor, tenant, version, action, allowed, correlation_id)
@@ -194,13 +208,14 @@ class Auth:
             return None
         return account
 
-    def resolve(self, token: str) -> Grant | None:
+    def resolve(self, token: str, *, refresh: bool = True) -> Grant | None:
         with self._lock:
             account = self._current(token)
             self._record(account, "authenticate", account is not None)
             if account is None:
                 return None
-            self._sessions[self._key(token)].last_seen = self._clock()
+            if refresh:
+                self._sessions[self._key(token)].last_seen = self._clock()
             return account.grant
 
     def logout(self, token: str) -> None:
@@ -210,13 +225,15 @@ class Auth:
                 del self._sessions[self._key(token)]
             self._record(account, "logout", account is not None)
 
-    def audit(self, token: str, action: str, allowed: bool) -> None:
+    def audit(self, token: str, action: str, allowed: bool) -> bool:
         with self._lock:
             account = self._current(token)
             if action not in ("search", "detail", "admin"):
                 self._record(account, "unsupported", False)
-                return
-            self._record(account, action, account is not None and allowed)
+                return False
+            decision = account is not None and allowed
+            self._record(account, action, decision)
+            return decision
 
     def principal(self, token: str) -> str | None:
         with self._lock:

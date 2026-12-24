@@ -93,7 +93,9 @@ def private_app(auth: Auth, lookup: Callable[[str, str, str, str], list[dict[str
                 rows = []
             if auth.resolve(token) != grant:
                 rows = []
-        auth.audit(token, action, bool(rows))
-        return JSONResponse(rows, headers=HEADERS) if rows else denied()
+        # A session can expire or be revoked between projection and audit.
+        if not auth.audit(token, action, bool(rows)):
+            return denied()
+        return JSONResponse(rows, headers=HEADERS)
 
     return app

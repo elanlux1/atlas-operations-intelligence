@@ -4,9 +4,51 @@ import unittest
 import psycopg
 
 import importer
+from demo_setup import provision_health
+from source_health import meridian_import
 
 
 class ProjectionAccess(unittest.TestCase):
+    def test_summary_isolation(self) -> None:
+        with psycopg.connect() as db, db.transaction(force_rollback=True):
+            importer.load(db)
+            db.execute((importer.HERE / "002_access.sql").read_text())
+            db.execute((importer.HERE / "003_audit.sql").read_text())
+            expected = meridian_import(db)
+            assert expected is not None
+            provision_health(db)
+            query = """
+                SELECT kind, imported_at, rows, missing_stock, missing_snapshot
+                FROM atlas_health.summary ORDER BY kind
+            """
+            db.execute("SET LOCAL ROLE atlas_health_login")
+            self.assertEqual(db.execute(query).fetchall(), [
+                (s.kind, s.imported_at, s.rows, s.missing_stock, s.missing_snapshot)
+                for s in expected
+            ])
+            for statement in (
+                "SELECT * FROM evidence.record",
+                "SELECT * FROM evidence.source",
+                "SELECT * FROM historical.observation",
+                "SELECT * FROM private.stock",
+                "SELECT * FROM private.access_grant",
+                "SELECT * FROM atlas_audit.events",
+                "UPDATE atlas_health.summary SET rows=rows WHERE false",
+                "DELETE FROM atlas_health.summary WHERE false",
+                "INSERT INTO atlas_health.summary SELECT * FROM atlas_health.summary WHERE false",
+                "CREATE TABLE atlas_health.unapproved (id int)",
+            ):
+                with self.subTest(statement=statement), self.assertRaises(
+                    psycopg.errors.InsufficientPrivilege
+                ), db.transaction():
+                    db.execute(statement)
+            db.execute("SET LOCAL ROLE atlas_planner")
+            with self.assertRaises(psycopg.errors.InsufficientPrivilege), db.transaction():
+                db.execute(query)
+            db.execute("SET LOCAL ROLE atlas_audit_writer")
+            with self.assertRaises(psycopg.errors.InsufficientPrivilege), db.transaction():
+                db.execute(query)
+
     def test_scoped_read_and_denials(self) -> None:
         with psycopg.connect() as db, db.transaction(force_rollback=True):
             importer.load(db)
@@ -50,6 +92,8 @@ class ProjectionAccess(unittest.TestCase):
             self.assertFalse(db.execute(
                 "SELECT 1 FROM private.stock WHERE tenant='northstar'"
             ).fetchall())
+            with self.assertRaises(psycopg.errors.InsufficientPrivilege), db.transaction():
+                meridian_import(db)
             for statement in (
                 "SELECT * FROM evidence.record",
                 "SELECT * FROM evidence.source",

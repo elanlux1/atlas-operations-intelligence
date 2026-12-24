@@ -5,12 +5,21 @@ import psycopg
 
 import importer
 from main import app, health
+from source_health import meridian_import
 
 
 class Foundation(unittest.TestCase):
     def test_only_health(self) -> None:
         self.assertEqual([getattr(route, "path") for route in app.routes], ["/health"])
         self.assertEqual(health(), {"status": "ok"})
+
+    def test_partial_import_has_no_summary(self) -> None:
+        with psycopg.connect() as db, db.transaction(force_rollback=True):
+            db.execute((importer.HERE / "001_history.sql").read_text())
+            self.assertIsNone(meridian_import(db))
+            kind = next(k for k, s in importer.SOURCES.items() if s["tenant"] == "meridian")
+            importer.admit(db, kind)
+            self.assertIsNone(meridian_import(db))
 
     def test_historical_import(self) -> None:
         with psycopg.connect() as db, db.transaction(force_rollback=True):
@@ -26,8 +35,19 @@ class Foundation(unittest.TestCase):
             importer.load(db)
             audit = "SELECT kind, imported_at, sha256 FROM evidence.source ORDER BY kind"
             first = db.execute(audit).fetchall()
+            summary = meridian_import(db)
+            assert summary is not None
+            expected = {kind: stamp for kind, stamp, _ in first
+                        if importer.SOURCES[kind]["tenant"] == "meridian"}
+            self.assertEqual({s.kind: s.imported_at for s in summary}, expected)
+            self.assertEqual(len(summary), 2)
+            self.assertEqual(sum(s.rows for s in summary), 1125)
+            for s in summary:
+                self.assertEqual(s.rows, importer.SOURCES[s.kind]["rows"])
+                self.assertEqual((s.missing_stock, s.missing_snapshot), (0, 0))
             importer.load(db)
             self.assertEqual(first, db.execute(audit).fetchall())
+            self.assertEqual(meridian_import(db), summary)
             self.assertEqual(len(first), 8)
             counts: dict[str, int] = dict(db.execute(
                 "SELECT kind,count(*) FROM historical.observation GROUP BY kind"

@@ -1,0 +1,34 @@
+# Only used with the isolated D-31 launcher. No regular Atlas volume or API.
+services:
+  db:
+    environment:
+      POSTGRES_DB: atlas_d31
+    volumes: !override
+      - type: tmpfs
+        target: /var/lib/postgresql/data
+        tmpfs:
+          size: 536870912
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "atlas_d31"]
+  importer:
+    image: atlas-d31-local
+    environment:
+      PGDATABASE: atlas_d31
+    command: ["python", "-m", "demo_setup"]
+    logging:
+      driver: none
+  planner:
+    image: atlas-d31-local
+    command: ["python", "-m", "demo_server"]
+    user: "${D31_USER:?launcher only}"
+    ports: ["127.0.0.1:8443:8443"]
+    networks: [evidence, browser]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ${D31_DIR:?launcher only}/ui:/ui:ro
+      - ${D31_DIR:?launcher only}/private:/private:ro
+networks:
+  browser: {}

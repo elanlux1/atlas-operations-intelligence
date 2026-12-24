@@ -1,5 +1,325 @@
 # Changelog
 
+## [D-37] - 2026-12-24
+
+### Added
+- Recorded PM acceptance of the local Meridian demo after successful testing.
+
+### Changed
+- Updated the README to reflect acceptance of the administrator dashboard and local handoff.
+
+### Removed
+- None.
+
+## [ENG-15 local handoff] - 2026-12-24
+
+### Added
+- Local test steps for both Meridian roles and instructions for recovery and shutdown.
+
+### Changed
+- Made the demo walkthrough available from the README introduction.
+
+### Removed
+- None.
+
+## [ENG-14 browser regression] - 2026-12-24
+
+### Added
+- Keyboard navigation and administrator refresh checks plus local HTTPS timings.
+
+### Changed
+- Recorded automated outcomes separately from manual usability results.
+
+### Removed
+- None.
+
+## [ENG-14 local review] - 2026-12-24
+
+### Added
+- Meridian planner and administrator usability prompts, scoring guidance and accessibility checks.
+
+### Changed
+- Linked the review from the README and recorded the D-36 dashboard scope.
+
+### Removed
+- None.
+
+## [ENG-07 dashboard] - 2026-12-24
+
+### Added
+- Separate Meridian source administrator sign-in, historical import summaries and role isolation checks.
+
+### Changed
+- Local startup creates separate test passwords for inventory and import review.
+
+### Removed
+- None.
+
+## [D-36] - 2026-12-24
+
+### Added
+- PM approval for the limited local Meridian administrator dashboard.
+
+### Changed
+- Recorded the administrator boundary separately from planner access.
+
+### Removed
+- None.
+
+## [ENG-07 private checks] - 2026-12-24
+
+### Added
+- Offline Meridian import summaries and tests for partial admission, repeat imports and planner denial.
+
+### Changed
+- Documented the proposed source health view and access decision.
+
+### Removed
+- None.
+
+## [D-35] - 2026-12-24
+
+### Added
+- PM acceptance of the ENG-06 historical review panel.
+
+### Changed
+- Updated the walkthrough and project status.
+
+### Removed
+- None.
+
+## [ENG-06 historical limits] - 2026-12-24
+
+### Added
+- Explanations of unavailable shortage, receipt and transfer decisions in investigation and comparison.
+
+### Changed
+- Extended Chrome checks to cover the explanations on single and paired observations and their removal on return.
+
+### Removed
+- None.
+
+## [ENG-05 private assessment] - 2026-12-24
+
+### Added
+- Private shortage assessment and rollback checks for scoped historical evidence.
+
+### Changed
+- Documented the missing-policy path and its limits.
+
+### Removed
+- None.
+
+## [ENG-05] - 2026-12-24
+
+### Added
+- Evaluation design covering missing policy, evidence references and historical link checks.
+
+### Changed
+- Linked the design from the repository index.
+
+### Removed
+- None.
+
+## [D-34] - 2026-12-24
+
+### Added
+- PM confirmation that the local Meridian planner supported side-by-side comparison.
+
+### Changed
+- ENG-04 moved from review to accepted within D-33 scope.
+
+### Removed
+- None.
+
+## [meridian-investigation] - 2026-12-23
+
+### Added
+- Read-only observation selection, historical comparison and original-record checks for the assigned store.
+
+### Changed
+- Return to Search revalidates the original page and restores keyboard focus.
+
+### Removed
+- None.
+
+## [D-33] - 2026-12-23
+
+### Added
+- PM approval for the local Meridian inventory investigation and comparison.
+
+### Changed
+- Extended the single-store simulation to selected observations with the same six fields.
+
+### Removed
+- None.
+
+## [D-30] - 2026-12-23
+
+### Added
+- Simulated stakeholder meeting record for the Meridian historical lookup.
+
+### Changed
+- Recorded which technical concerns the six-field and browser tests resolved in isolation.
+
+### Removed
+- None.
+
+## [investigation-plan] - 2026-12-23
+
+### Added
+- Proposed ENG-04 Meridian comparison and PM acceptance exercise.
+
+### Changed
+- Linked the proposal from the project index.
+
+### Removed
+- None.
+
+## [D-32] - 2026-12-23
+
+### Added
+- PM walkthrough findings for the assigned-store Meridian lookup.
+
+### Changed
+- Recorded acceptance of the bounded ENG-03 workflow and permission to plan ENG-04.
+
+### Removed
+- None.
+
+## [meridian-demo] - 2026-12-23
+
+### Added
+- Isolated local planner sign-in, exact SKU lookup, six historical fields, bounded pagination and a PM walkthrough.
+- HTTPS and Chrome comparisons against original observations, including loss of access with results on screen.
+
+### Changed
+- Session status checks can validate access without extending the idle limit.
+
+### Removed
+- None. The ordinary preview and health service remain separate.
+
+## [D-31] - 2026-12-23
+
+### Added
+- PM approval for the single-store Meridian historical search simulation.
+
+### Changed
+- The simulation may proceed to isolated integration testing within D-31 scope.
+
+### Removed
+- None.
+
+## [browser-session-return] - 2026-12-23
+
+### Added
+- Valid-session and invalidated-session checks for automatic browser revalidation in the private harness.
+
+### Changed
+- The test page clears its status panel and CSRF value when leaving the page.
+
+### Removed
+- None.
+
+## [authenticated-browser] - 2026-12-23
+
+### Added
+- Data-free Chrome session checks after logout, expiry, reassignment and revocation.
+
+### Changed
+- Shared the disposable Chrome driver between the local preview and private HTTPS checks.
+
+### Removed
+- None.
+
+## [private-search-fields] - 2026-12-23
+
+### Added
+- Exact field checks for each private HTTPS search result and comparison with original observation values.
+
+### Changed
+- Search and detail use separate field lists after full observation validation.
+
+### Removed
+- Row ordinal, checksum and import time from private Search responses.
+
+## [search-decision-review] - 2026-12-23
+
+### Added
+- Simulated Meridian, IT and Security assessment of the isolated checks.
+
+### Changed
+- Identified three internal fields to exclude from proposed Search responses before access review.
+
+### Removed
+- None.
+
+## [preview-browser-check] - 2026-12-23
+
+### Added
+- Local Chrome checks for disabled controls and browser history, plus scoped Meridian, IT and Security decision requests.
+
+### Changed
+- Recorded static browser results separately from pending authenticated tests.
+
+### Removed
+- None.
+
+## [private-access-hardening] - 2026-12-23
+
+### Added
+- Isolated HTTPS identity and database login checks, dedicated audit credentials and session denial tests.
+
+### Changed
+- Private reads now require a positive final audit decision.
+
+### Removed
+- Administrative connection fallback for the private audit writer.
+
+## [search-access-review] - 2026-12-23
+
+### Added
+- Search permission matrix and simulated owner, IT and Security review outcomes.
+
+### Changed
+- Recorded missing approvals and evidence for the first Meridian lookup.
+
+### Removed
+- None.
+
+## [search-readiness] - 2026-12-23
+
+### Added
+- Screen 1 acceptance criteria and remaining access approvals.
+
+### Changed
+- The local home page displays a disabled Search preview. No data routes are enabled.
+
+### Removed
+- None.
+
+## [local-delivery] - 2026-12-23
+
+### Added
+- Disposable delivery checks for the restricted web shell and health endpoint. Explicit local delivery requires a clean checkout and an exact reviewed revision.
+
+### Changed
+- CI starts the tested image IDs on temporary loopback ports and checks disabled routes before cleanup.
+
+### Removed
+- Nothing. No registry publication, data access, hosting or production rollout.
+
+## [continuous-integration] - 2026-12-23
+
+### Added
+- GitHub Actions policy and integration checks for branch pushes, pull requests and manual runs. Local scripts reproduce the checks.
+
+### Changed
+- The security suite accepts a built image for CI. The commit validator can check a historical index against its parent.
+
+### Removed
+- Nothing. No customer grants or hosting changes.
+
 ## [task-commit-messages] - 2026-12-23
 
 ### Added
