@@ -1,5 +1,16 @@
 # Changelog
 
+## [ENG-14 browser regression] - 2026-12-24
+
+### Added
+- Keyboard navigation and administrator refresh checks plus local HTTPS timings.
+
+### Changed
+- Recorded automated outcomes separately from manual usability results.
+
+### Removed
+- None.
+
 ## [ENG-14 local review] - 2026-12-24
 
 ### Added

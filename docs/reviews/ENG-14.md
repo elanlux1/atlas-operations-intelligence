@@ -29,3 +29,9 @@ Record revision, role, task, elapsed seconds, outcome (unassisted, assisted, fai
 Report blocked tasks separately with reasons. Before evaluating the 90% target, agree on representative participants and core tasks per role. Count participants completing all assigned core tasks independently over all eligible participants assigned those tasks. Report incomplete coverage. A developer rehearsal cannot establish user success or operational time savings.
 
 No manual results recorded. Keep accessibility, representative usability, performance and live validation open. Review failures and remaining risks with the PM before any wider trial. Deployment requires separate approval.
+
+## Automated rehearsal on 2026-12-24
+
+Run `python3 scripts/check-d31.py` before manual testing. It replaces both sessions. Chrome passed planner keyboard paging, investigation, comparison, focus restoration and sign-out. Administrator keyboard refresh preserved both UTC timestamps. Sign-out, Back and session replacement cleared both views. The temporary Chrome profile logged certificate parsing and display diagnostics. The local API checks used the generated certificate and verified the expected historical fields and denials.
+
+Successful sequential HTTPS reads during this run included connection setup and response transfer. Search took 170.4–270.5 ms (2 reads), investigation took 164.5–202.6 ms (5 reads) and source summaries took 367.2–379.0 ms (2 reads). These timings exclude browser rendering. Representative workloads, concurrency, end-to-end p95 and PX-001 adoption remain unmeasured.

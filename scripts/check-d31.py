@@ -2,6 +2,7 @@
 import csv
 import hashlib
 import json
+from time import perf_counter
 from datetime import datetime, timedelta
 from http.cookies import SimpleCookie
 
@@ -49,13 +50,18 @@ def api(password, store, sku, expected, outside, single, admin_password, totals)
     other = outside[0]
     headers = {"Origin": ORIGIN, "Content-Type": "application/json"}
 
+    timings = {"/search": [], "/investigate": [], "/health-summary": []}
+
     def request(path, body=None, status=200):
+        started = perf_counter()
         conn = connect()
         try:
             conn.request("GET" if body is None else "POST", path,
                          None if body is None else json.dumps(body), headers)
             reply = conn.getresponse()
             raw = reply.read()
+            if path in timings and reply.status == 200:
+                timings[path].append((perf_counter() - started) * 1000)
             require(reply.status == status and reply.getheader("Cache-Control") == "no-store",
                     "Unexpected status or caching for " + path)
             if status == 404 and path == "/detail":
@@ -130,11 +136,13 @@ def api(password, store, sku, expected, outside, single, admin_password, totals)
     request("/logout", {}, 204)
     request("/health-summary", {}, 404)
     print("API verified both source totals, missing fields, role separation and CSRF.")
+    for path, samples in timings.items():
+        print(f"Local HTTPS {path}: {len(samples)} reads, {min(samples):.1f}–{max(samples):.1f} ms")
     return summary["rows"]
 
 
 def browser(password, sku, expected, other, single, admin_password, sources):
-    def verify(visit, expect, back):
+    def verify(visit, expect, back, activate):
         visit(ORIGIN + "/")
         expect("document.querySelector('#access')?.hidden === false")
         def submit(field, value, button):
@@ -168,12 +176,12 @@ def browser(password, sku, expected, other, single, admin_password, sources):
                 node => node.textContent).join('|') ===
                 'Shortage risk not evaluated|Replacement receipt unknown|Transfer recommendation unavailable'""")
 
-        def compare(index):
-            click("investigate")
+        def compare(index, action=click):
+            action("investigate")
             expect("document.getElementById('compare') !== null", attempts=100)
             matches(expected[index])
             limits()
-            click("compare")
+            action("compare")
             expect("document.querySelectorAll('#results article').length === 2", attempts=100)
             matches(expected[index])
             matches(expected[1-index], 1)
@@ -197,11 +205,11 @@ def browser(password, sku, expected, other, single, admin_password, sources):
         expect("document.querySelector('#status').textContent === 'No accessible matches.'")
         submit("sku", sku, "search")
         matches(expected[0])
-        expect("document.getElementById('next').click() === undefined", attempts=1)
+        activate("next")
         matches(expected[1])
-        compare(1)
-        click("return")
-        expect("""document.activeElement.id === 'investigate' &&
+        compare(1, activate)
+        activate("return")
+        expect("""document.activeElement.matches('#investigate:focus-visible') &&
             document.querySelector('#status').textContent.startsWith('Page 2') &&
             document.getElementById('sku').value === %s""" % json.dumps(sku))
         matches(expected[1])
@@ -214,7 +222,7 @@ def browser(password, sku, expected, other, single, admin_password, sources):
         submit("sku", sku, "search")
         matches(expected[0])
         compare(0)
-        expect("document.getElementById('logout').click() === undefined", attempts=1)
+        activate("logout", reverse=True)
         expect("""document.querySelector('#status').textContent === 'Signed out.'
             && !document.querySelector('#results').childElementCount && !document.querySelector('#sku').value
             && !sessionStorage.length && !localStorage.length && !document.cookie""")
@@ -222,7 +230,7 @@ def browser(password, sku, expected, other, single, admin_password, sources):
         back(ORIGIN + "/")
         expect("""!document.querySelector('#access').hidden &&
             !document.querySelector('#results').childElementCount && !document.querySelector('#summary').textContent""")
-        print("Chrome verified both selected rows, page-two focus, sign-out and Back.")
+        print("Chrome verified both rows, keyboard investigation, return focus, keyboard sign-out and Back.")
         # A second login invalidates the first session while rows are on screen.
         submit("password", password, "login")
         expect("!document.querySelector('#lookup').hidden")
@@ -275,7 +283,15 @@ def browser(password, sku, expected, other, single, admin_password, sources):
             document.querySelector('#coverage').hidden && document.querySelector('#refresh').hidden &&
             !document.querySelector('#password').value"""
         dashboard()
-        click("logout")
+        expect("Boolean(window.firstCard = document.querySelector('#source-health article'))")
+        activate("refresh")
+        expect("""!window.firstCard.isConnected && !document.querySelector('#refresh').disabled &&
+            document.querySelectorAll('#source-health article').length === 2 &&
+            %s.every(row => Array.from(document.querySelectorAll('#source-health article')).some(
+              card => card.dataset.kind === row.kind && card.querySelector('time').dateTime === row.imported_at))"""
+               % json.dumps(sources))
+        expect("delete window.firstCard")
+        activate("logout", reverse=True)
         expect(cleared + " && document.querySelector('#status').textContent === 'Signed out.'")
         visit("about:blank")
         back(ORIGIN + "/")
@@ -286,7 +302,7 @@ def browser(password, sku, expected, other, single, admin_password, sources):
                attempts=200)
         print("Chrome verified source health, sign-out, Back and admin session loss.")
 
-    run(verify, [chrome_pin()])
+    run(verify, [chrome_pin()], keyboard=True)
 
 
 if __name__ == "__main__":

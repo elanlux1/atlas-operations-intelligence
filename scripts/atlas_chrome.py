@@ -9,7 +9,7 @@ import time
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 
-def run(check, extra_args=()):
+def run(check, extra_args=(), *, keyboard=False):
     with tempfile.TemporaryDirectory(prefix="atlas-chrome-") as profile:
         # Chrome's debugging pipe uses descriptors 3 and 4. No listening debug port.
         with subprocess.Popen([
@@ -20,7 +20,7 @@ def run(check, extra_args=()):
             "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1", *extra_args, "about:blank",
         ], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as browser:
             try:
-                drive(browser.stdin, browser.stdout, check)
+                drive(browser.stdin, browser.stdout, check, keyboard=keyboard)
             finally:
                 browser.terminate()
                 try:
@@ -30,7 +30,7 @@ def run(check, extra_args=()):
 
 
 
-def drive(send, receive, check):
+def drive(send, receive, check, *, keyboard=False):
     pending = bytearray()
     sequence = 0
 
@@ -82,4 +82,28 @@ def drive(send, receive, check):
         call("Runtime.evaluate", {"expression": "history.back()"}, session)
         expect(f"location.href === '{url}' && document.readyState === 'complete'")
 
-    check(visit, expect, back)
+    if not keyboard:
+        return check(visit, expect, back)
+
+    def press(key, *, shift=False):
+        code = {"Tab": 9, "Enter": 13}[key]
+        for event in ("keyDown", "keyUp"):
+            call("Input.dispatchKeyEvent", {
+                "type": event, "key": key, "code": key,
+                "text": "\r" if key == "Enter" and event == "keyDown" else "",
+                "windowsVirtualKeyCode": code, "modifiers": 8 if shift else 0,
+            }, session)
+
+    def activate(control, *, reverse=False):
+        # Bound traversal so a focus trap fails without repeatedly firing actions.
+        for _ in range(12):
+            focused = call("Runtime.evaluate", {"expression": "document.activeElement?.id"}, session)
+            if focused["result"].get("value") == control:
+                expect("""document.activeElement.matches(':focus-visible') &&
+                    getComputedStyle(document.activeElement).outlineStyle !== 'none'""", attempts=1)
+                press("Enter")
+                return
+            press("Tab", shift=reverse)
+        raise RuntimeError(f"Keyboard could not reach {control}")
+
+    check(visit, expect, back, activate)
