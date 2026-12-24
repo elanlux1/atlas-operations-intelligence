@@ -1,5 +1,16 @@
 # Changelog
 
+## [ENG-15 local handoff] - 2026-12-24
+
+### Added
+- Local test steps for both Meridian roles and instructions for recovery and shutdown.
+
+### Changed
+- Made the demo walkthrough available from the README introduction.
+
+### Removed
+- None.
+
 ## [ENG-14 browser regression] - 2026-12-24
 
 ### Added
