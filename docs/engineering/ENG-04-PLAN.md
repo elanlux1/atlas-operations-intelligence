@@ -14,7 +14,9 @@
 
 ## PM acceptance exercise
 
-**Ready for review.** Refresh the [local planner](https://127.0.0.1:8443/) in the dedicated Chrome window or run `python3 scripts/d31.py open` from the repository root. Use the existing password and SKU in `.secrets/d31/access.txt`. Sign in and select **Search**, **Next**, **Investigate observation**, then **Compare observations**. The selected observation appears first. Use **Return to search** to restore the previous result. See the [local lifecycle](../reviews/D31-DEMO.md#local-lifecycle) for start and stop instructions.
+**Accepted by the PM on 2026-12-24 (D-34).** The PM confirmed side-by-side comparison worked.
+
+To repeat the walkthrough, refresh the [local planner](https://127.0.0.1:8443/) in the dedicated Chrome window or run `python3 scripts/d31.py open` from the repository root. Use the existing password and SKU in `.secrets/d31/access.txt`. Sign in and select **Search**, **Next**, **Investigate observation**, then **Compare observations**. The selected observation appears first. Use **Return to search** to restore the previous result. See the [local lifecycle](../reviews/D31-DEMO.md#local-lifecycle) for start and stop instructions.
 
 Start on page two of the accepted lookup. Open that observation, compare it with the first and confirm each source ID stays with its own quantity and time. Return to page two without repeating the search. Sign out and confirm Back reveals no results.
 

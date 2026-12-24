@@ -50,5 +50,6 @@
 | D-32 | ENG-03 bounded Meridian Search acceptance | PM approved on 2026-12-23 after a manual walkthrough | [D-31 scope accepted](docs/reviews/D31-DEMO.md). Begin ENG-04 planning only. No expansion of permissions or approval of the remaining Search scope. |
 
 | D-33 | ENG-04 Meridian investigation and comparison | PM approved implementation on 2026-12-23 | [Approved scope](docs/engineering/ENG-04-PLAN.md). Extend D-31 to read and compare observations for the same SKU and assigned store using only the six approved fields. Local simulation only. |
+| D-34 | ENG-04 Meridian investigation and comparison | PM accepted on 2026-12-24 | The PM confirmed they could compare observations side by side in the [local planner](docs/engineering/ENG-04-PLAN.md#pm-acceptance-exercise). D-33 scope remains unchanged. |
 
 Historical v0.1 decisions remain in Git history. Detailed analytical rules: [DR-001, DR-002, DR-003](project_workspace/13_Change_and_Decision_Records/).

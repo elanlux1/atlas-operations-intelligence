@@ -1,5 +1,16 @@
 # Changelog
 
+## [D-34] - 2026-12-24
+
+### Added
+- PM confirmation that the local Meridian planner supported side-by-side comparison.
+
+### Changed
+- ENG-04 moved from review to accepted within D-33 scope.
+
+### Removed
+- None.
+
 ## [meridian-investigation] - 2026-12-23
 
 ### Added
