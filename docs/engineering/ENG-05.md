@@ -43,3 +43,9 @@ These are link counts. A single event can participate in multiple checks. Never 
 - Repeat scoped denials and session loss checks before any UI integration. No evaluation metadata may survive access loss.
 - Verify the private link counts above against the pinned import. Keep unresolved links separate from source authority decisions.
 - Request the [audit inputs](SOURCE_FEASIBILITY_AUDIT.md) from source owners for shipment and ticket identity (GAP-01–03), stock definitions, demand, transfer eligibility and receipt proof (GAP-04–06), and permissions and timing (GAP-07). Obtain approved versioned rules and admissible examples before testing evaluated outcomes. Leave unsupported paths unverified.
+
+## Local implementation · 2026-12-24
+
+[assess_shortage](../../backend/evaluation.py) implements the missing-policy path privately. The caller must supply trusted historical rows, an active server grant and an offset-aware evaluation time. It reuses the search projection checks and rejects empty, duplicate or mixed-scope selections without a result. The internal references retain the manifest digest and row ordinal. They must stay off the wire.
+
+[Rollback tests](../../backend/test_evaluation.py) use original Meridian rows for a pair in both orders, a singleton and scope denials. Missing quantities and times have no original test examples. No policy registry, live freshness computation, evaluated outcome or public route is enabled. The planner explains these fixed limitations independently of this internal result.

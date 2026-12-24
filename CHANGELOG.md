@@ -1,5 +1,16 @@
 # Changelog
 
+## [ENG-05 private assessment] - 2026-12-24
+
+### Added
+- Private shortage assessment and rollback checks for scoped historical evidence.
+
+### Changed
+- Documented the missing-policy path and its limits.
+
+### Removed
+- None.
+
 ## [ENG-05] - 2026-12-24
 
 ### Added
