@@ -43,6 +43,11 @@ class SummaryRequest(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
 
 
+class Shipment(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+    shipment_id: str = Field(min_length=1, max_length=128)
+
+
 class Search(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
     sku: str = Field(min_length=1, max_length=128)
@@ -123,7 +128,8 @@ def health_rows(dsn: str) -> list[dict[str, Any]]:
 
 
 def create_app(origin: str, store: str, password: str, reader_dsn: str, audit_dsn: str,
-               admin_password: str, health_dsn: str, *, hosted: bool = False) -> FastAPI:
+               admin_password: str, health_dsn: str, *, hosted: bool = False,
+               north: tuple[str, str, str, str] | None = None) -> FastAPI:
     health_params = psycopg.conninfo.conninfo_to_dict(health_dsn)
     params = psycopg.conninfo.conninfo_to_dict(reader_dsn)
     allowed = (r"https://[a-z0-9-]+[.]onrender[.]com" if hosted else
@@ -139,6 +145,17 @@ def create_app(origin: str, store: str, password: str, reader_dsn: str, audit_ds
     auth.provision("planner", password, grant)
     admin = Grant("meridian", "admin", frozenset())
     auth.provision("admin", admin_password, admin)
+    calgary = "Calgary AB - DC03"
+    north_admin = Grant("northstar", "north_admin", frozenset())
+    coordinator = Grant("northstar", "coordinator", frozenset([calgary]))
+    if north:
+        if not hosted or len({password, admin_password, north[0], north[2]}) != 4:
+            raise ValueError("Invalid hosted configuration")
+        for dsn, user in ((north[1], "north_summary_login"), (north[3], "north_coord_login")):
+            if psycopg.conninfo.conninfo_to_dict(dsn).get("user") != user:
+                raise ValueError("Invalid Northstar login")
+        auth.provision("north_admin", north[0], north_admin)
+        auth.provision("coordinator", north[2], coordinator)
     secret = secrets.token_bytes(32)
 
     def csrf(token: str) -> str:
@@ -162,7 +179,8 @@ def create_app(origin: str, store: str, password: str, reader_dsn: str, audit_ds
             if request.method == "POST":
                 if request.headers.get("origin") != origin:
                     return denied()
-                if request.url.path in ("/login", "/search", "/investigate", "/health-summary"):
+                if request.url.path in ("/login", "/search", "/investigate", "/health-summary",
+                                        "/north/summary", "/north/shipment"):
                     if request.headers.get("content-type", "").split(";")[0] != "application/json":
                         return denied()
                 if request.url.path != "/login":
@@ -207,6 +225,8 @@ def create_app(origin: str, store: str, password: str, reader_dsn: str, audit_ds
     def session(request: Request) -> Response:
         token = request.cookies.get(COOKIE, "")
         current = auth.resolve(token, refresh=False)
+        if north and current in (north_admin, coordinator) and current is not None:
+            return JSONResponse({"role": current.role, "csrf": csrf(token)})
         if current == admin:
             with health_reader(health_dsn) as db:
                 # Check every column grant without retrieving any summary values.
@@ -226,6 +246,54 @@ def create_app(origin: str, store: str, password: str, reader_dsn: str, audit_ds
         if auth.resolve(token, refresh=False) != grant:
             return denied()
         return JSONResponse({"store": store, "csrf": csrf(token)})
+
+    if north:
+        summary_dsn, shipment_dsn = north[1], north[3]
+
+        @app.post("/north/summary")
+        def north_summary(request: Request, query: SummaryRequest) -> Response:
+            token = request.cookies[COOKIE]
+            if auth.resolve(token) != north_admin:
+                auth.audit(token, "admin", False)
+                return denied()
+            try:
+                with psycopg.connect(summary_dsn, row_factory=dict_row) as db:
+                    db.read_only = True
+                    rows = db.execute(
+                        "SELECT kind, rows, imported_at FROM north.summary ORDER BY kind"
+                    ).fetchall()
+                expected = {k: v["rows"] for k, v in SOURCES.items() if v["tenant"] == "northstar"}
+                valid = len(rows) == 6 and {r["kind"]: r["rows"] for r in rows} == expected
+                for item in rows:
+                    item["imported_at"] = item["imported_at"].astimezone(timezone.utc).isoformat()
+            except Exception:
+                auth.audit(token, "admin", False)
+                raise
+            if not auth.audit(token, "admin", valid):
+                return denied()
+            return JSONResponse({"rows": rows})
+
+        @app.post("/north/shipment")
+        def shipment(request: Request, query: Shipment) -> Response:
+            token = request.cookies[COOKIE]
+            if auth.resolve(token) != coordinator or "\x00" in query.shipment_id:
+                auth.audit(token, "search", False)
+                return denied()
+            try:
+                with psycopg.connect(shipment_dsn, row_factory=dict_row) as db:
+                    db.read_only = True
+                    row = db.execute("""
+                        SELECT shipment_id, origin, destination, shipment_status,
+                               shipment_created_at, service_level FROM north.shipment
+                        WHERE shipment_id=%s AND origin=%s
+                    """, (query.shipment_id, calgary)).fetchone()
+            except Exception:
+                auth.audit(token, "search", False)
+                raise
+            valid = row is not None and row["origin"] == calgary and row["shipment_id"] == query.shipment_id
+            if not auth.audit(token, "search", valid):
+                return denied()
+            return JSONResponse({"rows": [row]})
 
     @app.post("/health-summary")
     def summary(request: Request, query: SummaryRequest) -> Response:

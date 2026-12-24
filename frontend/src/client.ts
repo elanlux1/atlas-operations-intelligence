@@ -43,6 +43,9 @@ let csrf = "";
 let generation = 0;
 let page = 1;
 let admin = false;
+let northRole = "";
+const shipmentForm = document.getElementById("shipment-form");
+const shipmentId = document.querySelector<HTMLInputElement>("#shipment-id");
 
 function clearRows() {
   results.replaceChildren();
@@ -58,10 +61,15 @@ function lock(message: string, allowLogin = true) {
   generation++;
   csrf = "";
   admin = false;
+  northRole = "";
+  if (shipmentForm && shipmentId) {
+    shipmentForm.hidden = true;
+    shipmentId.value = "";
+  }
   password.value = sku.value = store.textContent = "";
   clearRows();
   heading.textContent = "Local workspace";
-  workspace.textContent = "Meridian";
+  workspace.textContent = shipmentForm ? "Atlas" : "Meridian";
   context.textContent = "";
   context.hidden = health.hidden = coverage.hidden = refresh.hidden = true;
   health.replaceChildren();
@@ -176,9 +184,11 @@ async function revalidate() {
   try {
     const session = await request("/session");
     if (current !== generation || document.hidden) return;
-    const isAdmin = session?.role === "admin";
+    const north = shipmentForm && ["north_admin", "coordinator"].includes(session?.role)
+      ? session.role : "";
+    const isAdmin = session?.role === "admin" || Boolean(north);
     const scoped = isAdmin ? !session.store : session?.role === undefined && session?.store;
-    if (!scoped || !session.csrf || (csrf && (session.csrf !== csrf || isAdmin !== admin))) {
+    if (!scoped || !session.csrf || (csrf && (session.csrf !== csrf || isAdmin !== admin || north !== northRole))) {
       lock(csrf ? "Session ended. Sign in again." : "");
       return;
     }
@@ -187,6 +197,20 @@ async function revalidate() {
       admin = isAdmin;
       access.hidden = true;
       context.hidden = logout.hidden = false;
+      northRole = north;
+      if (north && shipmentForm) {
+        const summaryOnly = north === "north_admin";
+        heading.textContent = summaryOnly ? "Source health" : "Search historical shipments";
+        workspace.textContent = summaryOnly ? "Northstar · Source administrator" : "Northstar · Operations coordinator";
+        context.textContent = summaryOnly
+          ? "Each count describes one historical file. Import times show when Atlas loaded the file."
+          : "Calgary AB - DC03 only. Recorded status may differ from current status.";
+        heading.focus();
+        shipmentForm.hidden = summaryOnly;
+        status.textContent = "";
+        if (summaryOnly) await loadNorth();
+        return;
+      }
       if (admin) {
         workspace.textContent = "Meridian · Source administrator";
         heading.textContent = "Source health";
@@ -426,3 +450,61 @@ document.addEventListener("visibilitychange", () => {
 setInterval(() => {
   if (csrf && !document.hidden) void revalidate();
 }, 10000);
+
+const shipmentFields = {
+  shipment_id: "Shipment ID", origin: "Origin", destination: "Destination",
+  shipment_status: "Recorded status", shipment_created_at: "Created (UTC)", service_level: "Service level",
+};
+
+async function loadNorth(id?: string) {
+  const overview = id === undefined;
+  if (!csrf || document.hidden || northRole !== (overview ? "north_admin" : "coordinator")) return;
+  const current = ++generation;
+  health.replaceChildren();
+  results.replaceChildren();
+  status.textContent = "Checking historical data…";
+  try {
+    const data = overview ? await request("/north/summary", {})
+      : await request("/north/shipment", {shipment_id: id});
+    if (current !== generation || document.hidden) return;
+    const rows: Record<string, string>[] = data.rows;
+    if (!Array.isArray(rows) || rows.length !== (overview ? 6 : 1)) throw new Error();
+    const cards = rows.map(row => {
+      if (!overview && (row.origin !== "Calgary AB - DC03" || row.shipment_id !== id)) throw new Error();
+      const card = document.createElement("article");
+      const title = document.createElement("h2");
+      title.textContent = overview ? `${row.kind}.csv` : "Historical shipment";
+      const list = document.createElement("dl");
+      const labels = overview ? {rows: "Imported rows", imported_at: "Imported at"} : shipmentFields;
+      for (const [field, label] of Object.entries(labels)) {
+        const group = document.createElement("div");
+        const name = document.createElement("dt");
+        name.textContent = label;
+        const value = document.createElement("dd");
+        value.dataset.field = field;
+        value.textContent = field === "imported_at" ? new Date(row[field]).toISOString()
+          : String(row[field] || "Unknown");
+        group.append(name, value);
+        list.append(group);
+      }
+      card.append(title, list);
+      return card;
+    });
+    const target = overview ? health : results;
+    target.replaceChildren(...cards);
+    target.hidden = false;
+    status.textContent = overview ? "Six historical imports verified." : "One historical shipment.";
+  } catch {
+    if (current === generation) status.textContent = "No accessible result. Check your access and try again.";
+  }
+}
+
+shipmentForm?.addEventListener("submit", event => {
+  event.preventDefault();
+  if (shipmentId) void loadNorth(shipmentId.value);
+});
+shipmentId?.addEventListener("input", () => {
+  generation++;
+  results.replaceChildren();
+  status.textContent = "";
+});

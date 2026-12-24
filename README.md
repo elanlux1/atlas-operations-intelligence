@@ -69,6 +69,12 @@ The [commit-msg hook](.githooks/commit-msg) uses Python 3 to check the reference
 
 ## D-38 Render demo
 
-Use the free Docker web service with `Render.Dockerfile`, automatic deploys disabled and Render's HTTPS hostname. Configure independent random `PLANNER_PASSWORD` and `ADMIN_PASSWORD` values in Render. Keep the matching local credentials and approved SKU in ignored `.secrets/render/access.txt`. Run `python3 deploy/check.py HOST.onrender.com` to exercise both roles over HTTPS.
+Use the free Docker web service with `Render.Dockerfile`, automatic deploys disabled and Render's HTTPS hostname. Configure independent random `PLANNER_PASSWORD` and `ADMIN_PASSWORD` values in Render. Keep the matching local credentials and approved SKU in ignored `.secrets/render/access.txt`. Run `python3 deploy/check.py atlas-meridian.onrender.com` to exercise the accounts over HTTPS.
 
-The container starts a fresh socket-only PostgreSQL cluster and imports the two hash-checked Meridian files before serving requests. Sessions and audit events are disposable and lost on restart. Never use this for production. Suspend the service to revoke public access. Redeploy a reviewed revision with new passwords to restore access.
+The container starts a fresh socket-only PostgreSQL cluster and imports the hash-checked originals before serving requests. Sessions and audit events are disposable and lost on restart. Never use this for production. Suspend the service to revoke public access. Redeploy a reviewed revision with new passwords to restore access.
+
+### D-39 Northstar access
+
+Select **Northstar · Source administrator** with the `north_admin` password for six historical file summaries. Select **Northstar · Operations coordinator** with the `coordinator` password and use the exact `shipment_id` from the ignored access file for Calgary AB - DC03. No other location or linked record is authorized. All organizations and people are fictional.
+
+The Render image now imports the eight pinned originals. Configure distinct `NORTH_ADMIN_PASSWORD` and `COORDINATOR_PASSWORD` secrets alongside the two Meridian passwords. Each Northstar reader has a separate PostgreSQL login. Run `python3 deploy/check.py atlas-meridian.onrender.com` to check all four roles and cross-tenant denials.

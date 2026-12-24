@@ -19,6 +19,8 @@ app = create_app(
     os.environ["RENDER_EXTERNAL_URL"], config["store"], os.environ.pop("PLANNER_PASSWORD"),
     dsn("atlas_login_test", "reader_password"), dsn("atlas_audit_login", "audit_password"),
     os.environ.pop("ADMIN_PASSWORD"), dsn("atlas_health_login", "health_password"), hosted=True,
+    north=(os.environ.pop("NORTH_ADMIN_PASSWORD"), dsn("north_summary_login", "north_summary"),
+           os.environ.pop("COORDINATOR_PASSWORD"), dsn("north_coord_login", "north_coordinator")),
 )
 uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", "10000")),
             proxy_headers=True, forwarded_allow_ips="*", access_log=False,

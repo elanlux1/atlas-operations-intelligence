@@ -4,7 +4,7 @@ COPY frontend/package*.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY frontend/tsconfig.json .
 COPY frontend/src src
-RUN npm run check && node dist/demo.js > index.html && sed -i 's/Local workspace/Meridian workspace/g;s/local demo/Meridian demo/g;s/local simulation/hosted simulation/g;s/Local simulation/Hosted simulation/g' index.html dist/client.js
+RUN npm run check && ATLAS_HOSTED=1 node dist/demo.js > index.html && sed -i 's/Local workspace/Atlas workspace/g;s/local demo/Atlas demo/g;s/local simulation/hosted simulation/g;s/Local simulation/Hosted simulation/g' index.html dist/client.js
 
 FROM python:3.12-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 PATH="/usr/lib/postgresql/15/bin:$PATH"

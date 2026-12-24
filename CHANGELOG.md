@@ -4,6 +4,7 @@
 
 ### Added
 - Approved two restricted Northstar accounts for the fictional Render demo.
+- ENG-17 adds separate read-only projections, hosted role selection and cross-tenant tests.
 
 ### Changed
 - Extended the hosted simulation to Northstar under D-39.

@@ -66,11 +66,13 @@ const styles = `
   @media(max-width:26rem) { dl,#results.compare dl { grid-template-columns:1fr } }
 `;
 
+const hosted = process.env.ATLAS_HOSTED === "1";
+
 function Demo() {
   return <html lang="en">
     <head>
       <meta charSet="utf-8" />
-      <title>Meridian | Atlas Operations Intelligence</title>
+      <title>{hosted ? "Atlas Operations Intelligence" : "Meridian | Atlas Operations Intelligence"}</title>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <style>{styles}</style>
       <script type="module" src="/client.js" />
@@ -80,7 +82,7 @@ function Demo() {
         <strong>Atlas / Operations Intelligence</strong>
         <button id="logout" type="button" hidden>Sign out</button>
       </header>
-      <p className="tag" id="workspace">Meridian</p>
+      <p className="tag" id="workspace">{hosted ? "Atlas" : "Meridian"}</p>
       <h1 id="title" tabIndex={-1}>Local workspace</h1>
       <p id="context" hidden />
       <button id="return" type="button" hidden>Return to search</button>
@@ -89,8 +91,10 @@ function Demo() {
         <h2>Sign in to your local demo</h2>
         <label htmlFor="role">Account</label>
         <select id="role">
-          <option value="planner">Inventory planner</option>
-          <option value="admin">Source administrator</option>
+          <option value="planner">{hosted && "Meridian · "}Inventory planner</option>
+          <option value="admin">{hosted && "Meridian · "}Source administrator</option>
+          {hosted && <option value="north_admin">Northstar · Source administrator</option>}
+          {hosted && <option value="coordinator">Northstar · Operations coordinator</option>}
         </select>
         <label htmlFor="password">Password</label>
         <div className="controls">
@@ -106,6 +110,13 @@ function Demo() {
           <button type="submit" id="search">Search</button>
         </div>
       </form>
+      {hosted && <form id="shipment-form" method="post" autoComplete="off" hidden>
+        <label htmlFor="shipment-id">Exact shipment ID</label>
+        <div className="controls">
+          <input id="shipment-id" required maxLength={128} autoComplete="off" spellCheck={false} />
+          <button type="submit">Search</button>
+        </div>
+      </form>}
       <p id="status" role="status" aria-atomic="true">Checking access…</p>
       <section id="source-health" aria-label="Historical imports" hidden />
       <section id="coverage" aria-label="Monitoring and policy" hidden>
