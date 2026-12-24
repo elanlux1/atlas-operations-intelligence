@@ -1,5 +1,16 @@
 # Changelog
 
+## [D-37] - 2026-12-24
+
+### Added
+- Recorded PM acceptance of the local Meridian demo after successful testing.
+
+### Changed
+- Updated the README to reflect acceptance of the administrator dashboard and local handoff.
+
+### Removed
+- None.
+
 ## [ENG-15 local handoff] - 2026-12-24
 
 ### Added
