@@ -57,6 +57,17 @@ function clearRows() {
   search.disabled = false;
 }
 
+const directory = document.getElementById("directory");
+const routes = new Map([
+  ["#inventory", "planner"], ["#investigation", "planner"],
+  ["#meridian-admin", "admin"], ["#shipments", "coordinator"],
+  ["#northstar-admin", "north_admin"],
+]);
+
+function home() {
+  return directory && (!location.hash || location.hash === "#home");
+}
+
 function lock(message: string, allowLogin = true) {
   generation++;
   csrf = "";
@@ -78,6 +89,19 @@ function lock(message: string, allowLogin = true) {
   access.hidden = !allowLogin;
   login.disabled = false;
   status.textContent = message;
+  if (directory) {
+    directory.hidden = !home();
+    if (home()) {
+      access.hidden = true;
+      heading.textContent = "Operations Intelligence";
+      context.textContent = "Choose a workspace to explore historical records or review source files.";
+      context.hidden = false;
+    } else {
+      heading.textContent = "Login";
+      const target = routes.get(location.hash);
+      if (target) role.value = target;
+    }
+  }
 }
 
 async function request(path: string, body?: object, token = csrf) {
@@ -196,6 +220,24 @@ async function revalidate() {
       csrf = session.csrf;
       admin = isAdmin;
       access.hidden = true;
+      if (directory) {
+        const target = routes.get(location.hash);
+        const account = session.role ?? "planner";
+        if (location.hash === "#login") {
+          logout.hidden = false;
+          heading.textContent = "Login";
+          status.textContent = "You’re signed in. Sign out to change accounts or choose Home to continue.";
+          return;
+        }
+        if (home() || (target && account !== target)) {
+          logout.hidden = false;
+          directory.hidden = false;
+          heading.textContent = "Operations Intelligence";
+          status.textContent = target ? "Sign out to switch accounts." : "Signed in. Choose your workspace.";
+          return;
+        }
+        directory.hidden = true;
+      }
       context.hidden = logout.hidden = false;
       northRole = north;
       if (north && shipmentForm) {
@@ -221,8 +263,11 @@ async function revalidate() {
         return;
       }
       workspace.textContent = "Meridian · Inventory planner";
-      heading.textContent = searchTitle;
+      heading.textContent = directory && location.hash === "#investigation" ? "Investigate historical inventory" : searchTitle;
       context.textContent = "System stock reflects the recorded snapshot. Current availability is unknown.";
+      if (directory && location.hash === "#investigation") {
+        context.textContent = "Search for an exact SKU, then choose Investigate observation. Comparison is available when a second observation exists.";
+      }
       store.textContent = session.store;
       lookup.hidden = false;
       status.textContent = "";
@@ -249,7 +294,13 @@ access.addEventListener("submit", async event => {
   try {
     const session = await request("/login", credentials);
     if (current !== generation) return;
-    if (session?.csrf) await revalidate();
+    if (session?.csrf) {
+      if (directory && routes.get(location.hash) !== credentials.name) {
+        const destination = Array.from(routes).find(([, name]) => name === credentials.name);
+        if (destination) history.replaceState(null, "", destination[0]);
+      }
+      await revalidate();
+    }
     else lock("Sign-in failed. Check your password and try again.");
   } catch {
     if (current === generation) lock("Sign-in unavailable. Try again later.");
@@ -441,6 +492,14 @@ sku.addEventListener("input", () => {
 });
 
 function hide() { lock("", false); }
+if (directory) {
+  window.addEventListener("hashchange", () => {
+    lock("Checking access…", false);
+    heading.focus();
+    void revalidate();
+  });
+  lock("Checking access…", false);
+}
 window.addEventListener("pagehide", hide);
 window.addEventListener("pageshow", () => void revalidate());
 document.addEventListener("visibilitychange", () => {

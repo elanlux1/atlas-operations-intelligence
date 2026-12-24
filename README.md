@@ -67,6 +67,10 @@ Use one task per commit. Check `git diff --cached` and describe what changed. Fo
 
 The [commit-msg hook](.githooks/commit-msg) uses Python 3 to check the reference and reject empty or generic summaries. Reviewers verify that the subject accurately describes the diff. Local Git settings do not travel with a clone. In a fresh checkout with no custom hooks, run `git config --local core.hooksPath .githooks` and `./scripts/test-commit-msg.sh` before staging any PRD update. If hooks are already configured, integrate the check with the existing hooks.
 
+## Hosted pages
+
+Open [Home](https://atlas-meridian.onrender.com/#home) or [Login](https://atlas-meridian.onrender.com/#login). Workspace links select the relevant account. Sign out before changing accounts. Investigation starts with an exact SKU search. Links contain no record identifiers.
+
 ## D-38 Render demo
 
 Use the free Docker web service with `Render.Dockerfile`, automatic deploys disabled and Render's HTTPS hostname. Configure independent random `PLANNER_PASSWORD` and `ADMIN_PASSWORD` values in Render. Keep the matching local credentials and approved SKU in ignored `.secrets/render/access.txt`. Run `python3 deploy/check.py atlas-meridian.onrender.com` to exercise the accounts over HTTPS.

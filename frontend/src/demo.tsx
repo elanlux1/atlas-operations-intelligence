@@ -7,6 +7,20 @@ const styles = `
   main { width:min(91%,60rem); margin:0 auto 4rem }
   header,footer,nav { display:flex; flex-wrap:wrap; gap:1rem; align-items:center;
     justify-content:space-between; padding:1.2rem 0 }
+  header a,#directory a { color:#00685d; text-decoration:none; font-weight:650 }
+  header a { display:inline-flex; align-items:center; gap:.45rem; padding:.65rem .25rem }
+  header a:hover { text-decoration:underline }
+  a:focus-visible { outline:3px solid #bd5600; outline-offset:4px }
+  #directory { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1rem }
+  #directory a { display:grid; grid-template-columns:1fr auto; gap:.65rem;
+    align-content:start; height:100%; padding:1.35rem; background:white; border:1px solid #cedce4;
+    border-radius:.9rem; box-shadow:0 4px 12px #16354a06 }
+  #directory a:hover { border-color:#08786d; box-shadow:0 5px 16px #16354a16 }
+  #directory strong,#directory small { grid-column:1/-1 }
+  #directory strong { color:#153348; font-size:1.15rem }
+  #directory small { font-size:.94rem; font-weight:400; color:#415b6e }
+  #directory a:first-child { background:#00594f; color:white }
+  #directory a:first-child :is(strong,small) { color:white }
   header { border-bottom:1px solid #cddbe2 }
   header strong,.tag { color:#00685d; text-transform:uppercase; font-weight:750;
     font-size:.8rem; letter-spacing:.12em }
@@ -68,6 +82,22 @@ const styles = `
 
 const hosted = process.env.ATLAS_HOSTED === "1";
 
+const destinations = [
+  ["login", "Login", "Choose your account and sign in.", "M14 4h6v16h-6 M3 12h12 M10 7l5 5-5 5"],
+  ["inventory", "Inventory search", "Meridian · Find a historical SKU at your assigned store.", "M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10"],
+  ["investigation", "Investigation & comparison", "Meridian · Start with a SKU to compare recorded observations.", "M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0 M15 15l6 6 M8 10h4 M10 8v4"],
+  ["meridian-admin", "Meridian source health", "Administrator · Review two historical stock imports.", "M3 12h5l3-8 4 16 2-8h4"],
+  ["shipments", "Shipment search", "Northstar · Look up a shipment from Calgary DC03.", "M2 17V5h12v12H8 M14 9h4l4 5v3h-2 M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0"],
+  ["northstar-admin", "Northstar source health", "Administrator · Review six historical file summaries.", "M4 3h16v18H4z M8 8h8 M8 12h8 M8 16h5"],
+];
+
+function Icon({path}: {path: string}) {
+  return <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d={path} />
+  </svg>;
+}
+
 function Demo() {
   return <html lang="en">
     <head>
@@ -80,11 +110,20 @@ function Demo() {
     <body><main>
       <header>
         <strong>Atlas / Operations Intelligence</strong>
+        {hosted && <a href="#home"><Icon path="M3 10l9-8 9 8v11h-7v-7h-4v7H3z" />Home</a>}
+        {hosted && <a href="#login" id="login-link"><Icon path="M14 4h6v16h-6 M3 12h12 M10 7l5 5-5 5" />Login</a>}
         <button id="logout" type="button" hidden>Sign out</button>
       </header>
       <p className="tag" id="workspace">{hosted ? "Atlas" : "Meridian"}</p>
       <h1 id="title" tabIndex={-1}>Local workspace</h1>
       <p id="context" hidden />
+      {hosted && <nav id="directory" aria-label="Atlas pages" hidden>
+        {destinations.map(([id, label, description, path]) =>
+          <a key={id} href={`#${id}`}>
+            <Icon path={path} /><span aria-hidden="true">↗</span>
+            <strong>{label}</strong><small>{description}</small>
+          </a>)}
+      </nav>}
       <button id="return" type="button" hidden>Return to search</button>
       <noscript>Enable JavaScript to sign in to this local simulation.</noscript>
       <form id="access" method="post" autoComplete="off" hidden>

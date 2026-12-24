@@ -1,5 +1,16 @@
 # Changelog
 
+## [ENG-18] - 2026-12-24
+
+### Added
+- Hosted Home and Login links plus five workspace shortcuts.
+
+### Changed
+- The hosted root opens the directory. Protected links preselect the account when signed out.
+
+### Removed
+- None.
+
 ## [D-39] - 2026-12-24
 
 ### Added
