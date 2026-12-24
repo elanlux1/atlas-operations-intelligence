@@ -1,5 +1,16 @@
 # Changelog
 
+## [meridian-investigation] - 2026-12-23
+
+### Added
+- Read-only observation selection, historical comparison and original-record checks for the assigned store.
+
+### Changed
+- Return to Search revalidates the original page and restores keyboard focus.
+
+### Removed
+- None.
+
 ## [D-33] - 2026-12-23
 
 ### Added
