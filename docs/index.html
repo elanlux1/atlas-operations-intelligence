@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore Atlas Operations Intelligence, a fictional inventory investigation and source quality portfolio project.">
+<title>Atlas · Operations Intelligence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#112f36;background:#f6f7f1;font:17px/1.55 system-ui,sans-serif}main,header,footer{width:min(1140px,90%);margin:auto}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid #ccd6cf}a{color:inherit;text-underline-offset:5px}strong{font-size:25px;letter-spacing:-1px}strong:before{content:"";display:inline-block;width:25px;height:23px;background:#007568;clip-path:polygon(50% 0,100% 100%,74% 100%,50% 50%,27% 100%,0 100%);margin-right:9px}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:5%;align-items:center;padding:6% 0}h1,h2,h3,p{margin:0 0 20px}h1{font-size:clamp(44px,6.1vw,84px);line-height:1;letter-spacing:-.065em}h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.045em;line-height:1.1}h3{font-size:23px;letter-spacing:-.03em}p{max-width:52ch;color:#425b60}small,b{font: bold 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;color:#00665d}small{display:block;margin-bottom:18px}.cta{display:inline-block;padding:13px 22px;background:#00695e;color:white;border-radius:8px;text-decoration:none;font-weight:600}.cta:hover{background:#12454b}
+figure{margin:0;border-radius:24px;background:#103d42;color:white;padding:6%;overflow:hidden}figure b{color:#c6f483}svg{display:block;width:100%;margin:4% 0}figcaption{font-size:14px;color:#c5ded8}.dot{color:#c6f483}section{padding:44px 0;border-top:1px solid #ccd6cf}input{position:absolute;opacity:0;width:1px;height:1px}label{cursor:pointer;display:inline-block;padding:10px 16px;border:1px solid #9db6ad;border-radius:30px;margin:0 4px 10px 0;font-weight:600;font-size:15px}input:checked+label{background:#123c42;color:white}input:focus-visible+label,a:focus-visible{outline:3px solid #b94513;outline-offset:4px}article{display:none;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}#p:checked~.planner,#a:checked~.admin{display:grid}article div{background:white;border:1px solid #dce5dd;border-radius:16px;padding:26px}article b{display:block;margin-bottom:30px}article p{margin:0}footer{font-size:14px;padding:24px 0 40px;border-top:1px solid #ccd6cf}
+@media(max-width:760px){.hero,article{grid-template-columns:1fr;gap:18px}.hero{padding:40px 0}figure{padding:20px}svg{max-height:225px}article b{margin-bottom:10px}label{padding:9px 11px;font-size:14px}header{font-size:14px}}
+</style></head>
+<body><header><strong>Atlas</strong><a href="https://github.com/elanlux1/atlas-operations-intelligence">View project on GitHub ↗</a></header>
+<main><div class="hero"><div><small>Operations intelligence / Portfolio simulation</small>
+<h1>What can the stock records tell us?</h1>
+<p>Atlas helps inventory planners compare historical stock observations and see where the evidence runs out. Explore how the fictional Meridian team investigates a shortage.</p>
+<a class="cta" href="#tour">Explore the workflow ↓</a></div>
+<figure><div class="line"><b>Meridian / Source records</b><span class="dot">◆</span></div>
+<svg viewBox="0 0 420 300" role="img" aria-label="189 proactive and 936 reactive records are kept separate for historical review.">
+<defs><pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#427073"/></pattern></defs>
+<rect width="420" height="300" fill="url(#grid)"/>
+<path d="M92 101V135Q92 150 107 150H313Q328 150 328 135V101M210 150V197" fill="none" stroke="#baf480" stroke-width="2"/>
+<circle cx="210" cy="150" r="6" fill="#cbfa83"/>
+<g fill="#20565a" stroke="#4b8080"><rect x="4" y="12" rx="14" width="176" height="96"/><rect x="240" y="12" rx="14" width="176" height="96"/></g>
+<rect x="72" y="196" width="276" height="84" rx="14" fill="#c6f483"/>
+<g text-anchor="middle" fill="white" font-size="16"><text x="92" y="42">Proactive</text><text x="328" y="42">Reactive</text><g font-size="40" font-weight="600"><text x="92" y="87">189</text><text x="328" y="87">936</text></g><text x="210" y="235" fill="#123c42" font-size="21" font-weight="700">Historical review</text><text x="210" y="259" fill="#123c42">Two distinct sources</text></g></svg>
+<figcaption>Counts from the original simulation files. These records cover only part of the investigation history.</figcaption></figure></div>
+<section id="tour"><small>Product walkthrough</small><h2>Choose a role</h2>
+<input type="radio" name="role" id="p" checked><label for="p">Inventory planner</label>
+<input type="radio" name="role" id="a"><label for="a">Source administrator</label>
+<article class="planner"><div><b>01 / Search</b><h3>Find a SKU</h3><p>The planner searches by exact product code within their assigned store. Each result represents one recorded observation.</p></div>
+<div><b>02 / Investigate</b><h3>Compare observations</h3><p>Review quantities alongside the original record IDs and snapshot times. Two entries for the same SKU can describe different moments.</p></div>
+<div><b>03 / Decide</b><h3>Identify missing proof</h3><p>Check what still needs confirmation. Current stock, replacement receipts and transfer eligibility remain unknown without further evidence.</p></div></article>
+<article class="admin"><div><b>01 / Inspect</b><h3>Review both imports</h3><p>The administrator checks row counts and import times separately for each historical source.</p></div>
+<div><b>02 / Interpret</b><h3>Distinguish gaps</h3><p>A recorded zero is a value. A blank is unknown. A single record can lack both quantity and time, so adding gap counts can double count it.</p></div>
+<div><b>03 / Verify</b><h3>Check freshness</h3><p>Refreshing the view reads the same import. Its timestamp tells you when Atlas loaded the file. The age of the stock observation depends on its own snapshot time.</p></div></article>
+</section></main>
+<footer><span>Atlas · Fictional portfolio project · Public walkthrough only</span><a href="https://github.com/elanlux1/atlas-operations-intelligence/blob/main/docs/engineering/SOURCE_FEASIBILITY_AUDIT.md">Review source methodology ↗</a></footer></body></html>
