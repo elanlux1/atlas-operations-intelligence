@@ -1,5 +1,16 @@
 # Changelog
 
+## [ENG-05] - 2026-12-24
+
+### Added
+- Evaluation design covering missing policy, evidence references and historical link checks.
+
+### Changed
+- Linked the design from the repository index.
+
+### Removed
+- None.
+
 ## [D-34] - 2026-12-24
 
 ### Added
