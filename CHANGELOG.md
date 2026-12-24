@@ -1,5 +1,16 @@
 # Changelog
 
+## [D-35] - 2026-12-24
+
+### Added
+- PM acceptance of the ENG-06 historical review panel.
+
+### Changed
+- Updated the walkthrough and project status.
+
+### Removed
+- None.
+
 ## [ENG-06 historical limits] - 2026-12-24
 
 ### Added

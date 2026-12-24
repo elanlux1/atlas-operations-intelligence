@@ -35,4 +35,4 @@ Refresh the dedicated Chrome window and sign in again after automated checks. Se
 
 The labels describe what this historical demonstration can establish. No live risk rule runs. Receipt remains unknown without linked store receipt proof. No donor recommendation is available. These static explanations use no new response fields. The private [ENG-05 assessment](../engineering/ENG-05.md) stays outside the planner API.
 
-For PM review, check whether the difference between an unevaluated shortage and a confirmed absence of risk is clear. No PM acceptance of this increment has been recorded.
+The PM accepted this historical explanation panel on 2026-12-24 (D-35). Live evaluation and receipt verification remain unavailable.
