@@ -4,6 +4,7 @@ import unittest
 import psycopg
 
 import importer
+from source_health import meridian_import
 
 
 class ProjectionAccess(unittest.TestCase):
@@ -50,6 +51,8 @@ class ProjectionAccess(unittest.TestCase):
             self.assertFalse(db.execute(
                 "SELECT 1 FROM private.stock WHERE tenant='northstar'"
             ).fetchall())
+            with self.assertRaises(psycopg.errors.InsufficientPrivilege), db.transaction():
+                meridian_import(db)
             for statement in (
                 "SELECT * FROM evidence.record",
                 "SELECT * FROM evidence.source",

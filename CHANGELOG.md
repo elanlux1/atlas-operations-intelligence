@@ -1,5 +1,16 @@
 # Changelog
 
+## [ENG-07 private checks] - 2026-12-24
+
+### Added
+- Offline Meridian import summaries and tests for partial admission, repeat imports and planner denial.
+
+### Changed
+- Documented the proposed source health view and access decision.
+
+### Removed
+- None.
+
 ## [D-35] - 2026-12-24
 
 ### Added
