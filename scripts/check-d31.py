@@ -96,7 +96,7 @@ def api(password, store, sku, expected, outside, single):
     print("API verified selection, both comparison orders, singletons and scoped denials.")
 
 
-def browser(password, sku, expected, other):
+def browser(password, sku, expected, other, single):
     def verify(visit, expect, back):
         visit(ORIGIN + "/")
         expect("document.querySelector('#access')?.hidden === false")
@@ -126,20 +126,34 @@ def browser(password, sku, expected, other):
                 return true;
             })()""" % control, attempts=1)
 
+        def limits():
+            expect("""Array.from(document.querySelectorAll('#review-limits strong'),
+                node => node.textContent).join('|') ===
+                'Shortage risk not evaluated|Replacement receipt unknown|Transfer recommendation unavailable'""")
+
         def compare(index):
             click("investigate")
             expect("document.getElementById('compare') !== null", attempts=100)
             matches(expected[index])
+            limits()
             click("compare")
             expect("document.querySelectorAll('#results article').length === 2", attempts=100)
             matches(expected[index])
             matches(expected[1-index], 1)
+            limits()
             expect("""!document.querySelector('#summary').hidden &&
                 location.pathname === '/' && !location.search && !location.hash &&
                 !localStorage.length && !sessionStorage.length""")
 
         submit("password", password, "login")
         expect("!document.querySelector('#lookup').hidden")
+        submit("sku", single, "search")
+        expect("document.getElementById('investigate') !== null", attempts=100)
+        click("investigate")
+        limits()
+        expect("!document.getElementById('compare')")
+        click("return")
+        expect("document.getElementById('investigate') && !document.getElementById('review-limits')")
         submit("sku", other, "search")
         expect("document.querySelector('#status').textContent === 'No accessible matches.'")
         submit("sku", sku, "search")
@@ -198,4 +212,4 @@ if __name__ == "__main__":
     sku = (STATE / "access.txt").read_text().split("Exact SKU: ")[1].strip()
     rows, outside, single = observations(store, sku)
     api(config["password"], store, sku, rows, outside, single)
-    browser(config["password"], sku, rows, outside[0])
+    browser(config["password"], sku, rows, outside[0], single[0])

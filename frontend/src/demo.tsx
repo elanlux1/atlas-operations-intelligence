@@ -36,6 +36,11 @@ const styles = `
   #results.compare dl > div:nth-child(n+5) { grid-column:1/-1 }
   #results article h2 { border-bottom:1px solid #cedce4; padding-bottom:.8rem }
   #results article h2 + dl > div:nth-child(3) dd { color:#00685d; font-size:1.6rem; line-height:1.2 }
+  #review-limits { grid-column:1/-1; margin-top:1rem; padding:1.25rem; background:#e6eff3;
+    border-radius:.9rem }
+  #review-limits p { display:grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); gap:1rem }
+  #review-limits strong { color:#153348 }
+  @media(max-width:44rem) { #review-limits p { grid-template-columns:1fr; gap:.2rem } }
   #summary { padding:1rem; border-left:4px solid #99671a; background:#fff6dd; color:#614216 }
   #title:focus-visible { outline:3px solid #bd5600; outline-offset:3px }
   #status { font-weight:600; color:#144857; margin-top:1rem }

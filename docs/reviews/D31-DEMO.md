@@ -28,3 +28,11 @@ The three specialist agents implemented provisioning, the API and the frontend. 
 - Chrome verified paging in both directions, Back navigation, sign-out and automatic clearing after another login invalidated the displayed session. The browser logged local certificate and headless display diagnostics. This run used a key-specific test exception.
 - Idle expiry is covered with a controlled clock and data-free browser tests. The connected UI test used session rotation. No production trust, retention, multi-user isolation or accessibility certification is claimed.
 - Local `./scripts/ci.sh` passed on the implementation working tree. All 15 backend tests passed, including idle expiry during background checks. Strict typing, lint, frontend checks and isolated health, shell and denied-route smoke tests passed. This was a local run during implementation, not a remote CI result.
+
+## ENG-06 historical review
+
+Refresh the dedicated Chrome window and sign in again after automated checks. Search with the local demo SKU and choose **Investigate observation**. Read the three limits under the observation. Choose **Compare observations** and check that both cards share one explanation. Return to Search and confirm the explanation clears.
+
+The labels describe what this historical demonstration can establish. No live risk rule runs. Receipt remains unknown without linked store receipt proof. No donor recommendation is available. These static explanations use no new response fields. The private [ENG-05 assessment](../engineering/ENG-05.md) stays outside the planner API.
+
+For PM review, check whether the difference between an unevaluated shortage and a confirmed absence of risk is clear. No PM acceptance of this increment has been recorded.

@@ -1,5 +1,16 @@
 # Changelog
 
+## [ENG-06 historical limits] - 2026-12-24
+
+### Added
+- Explanations of unavailable shortage, receipt and transfer decisions in investigation and comparison.
+
+### Changed
+- Extended Chrome checks to cover the explanations on single and paired observations and their removal on return.
+
+### Removed
+- None.
+
 ## [ENG-05 private assessment] - 2026-12-24
 
 ### Added

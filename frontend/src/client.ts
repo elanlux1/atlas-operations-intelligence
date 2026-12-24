@@ -158,6 +158,27 @@ function action(id: string, label: string, row: Row, query: string) {
   return button;
 }
 
+// Scope of the historical demo, independent of the selected quantities.
+function reviewLimits() {
+  const panel = document.createElement("section");
+  panel.id = "review-limits";
+  const heading = document.createElement("h2");
+  heading.textContent = "What these records can tell you";
+  panel.append(heading);
+  for (const [label, reason] of [
+    ["Shortage risk not evaluated", "No approved rule or live demand coverage is available."],
+    ["Replacement receipt unknown", "These records include no linked proof of delivery to the store."],
+    ["Transfer recommendation unavailable", "Donor balances and transfer rules are unverified."],
+  ]) {
+    const line = document.createElement("p");
+    const title = document.createElement("strong");
+    title.textContent = label;
+    line.append(title, reason);
+    panel.append(line);
+  }
+  return panel;
+}
+
 function evidenceNote(rows: Row[]) {
   const notes: string[] = [];
   if (rows.some(row => !row.system_stock_units?.trim())) {
@@ -210,7 +231,7 @@ async function investigate(selected: Row, query: string, compare: boolean) {
     summary.textContent = evidenceNote(rows);
     summary.hidden = !summary.textContent;
     results.classList.toggle("compare", compare);
-    results.replaceChildren(...articles);
+    results.replaceChildren(...articles, reviewLimits());
     status.textContent = compare ? "Two historical observations for the same SKU and store."
       : data.more ? "Another observation is available for comparison."
       : "No additional observation is available for comparison.";
