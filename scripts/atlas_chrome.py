@@ -16,7 +16,7 @@ def run(check, extra_args=()):
             "/bin/sh", "-c", 'exec 3<&0 4>&1; exec "$@" </dev/null >/dev/null',
             "atlas-check", CHROME, "--headless", "--remote-debugging-pipe",
             "--user-data-dir=" + profile, "--disable-background-networking",
-            "--disable-sync", "--no-first-run", "--no-default-browser-check",
+            "--disable-sync", "--disable-default-apps", "--no-first-run", "--no-default-browser-check",
             "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1", *extra_args, "about:blank",
         ], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as browser:
             try:
@@ -61,6 +61,9 @@ def drive(send, receive, check):
 
     target = call("Target.createTarget", {"url": "about:blank"})["targetId"]
     session = call("Target.attachToTarget", {"targetId": target, "flatten": True})["sessionId"]
+
+    # Keep the active test page in the foreground on headless macOS.
+    call("Emulation.setFocusEmulationEnabled", {"enabled": True}, session)
 
     def expect(expression, attempts=50):
         for _ in range(attempts):
