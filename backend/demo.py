@@ -1,9 +1,10 @@
-"""Single-planner historical simulation. Never mount on the public health application."""
+"""Role-separated historical simulation. Never mount on the public health application."""
 import hmac
 import re
 import secrets
 from collections.abc import Awaitable, Callable, Iterator
 from contextlib import contextmanager
+from datetime import timezone
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,7 @@ from psycopg.rows import dict_row
 from pydantic import BaseModel, ConfigDict, Field
 
 from auth import Auth, Grant, PostgresAudit
+from importer import SOURCES
 from permissions import permits, project
 
 COOKIE = "__Host-atlas-demo"
@@ -35,6 +37,10 @@ class Credentials(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
     name: str = Field(min_length=1, max_length=128)
     password: str = Field(min_length=1, max_length=1024)
+
+
+class SummaryRequest(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
 
 
 class Search(BaseModel):
@@ -84,15 +90,53 @@ def reader(dsn: str) -> Iterator[psycopg.Connection[Any]]:
         yield db
 
 
-def create_app(origin: str, store: str, password: str, reader_dsn: str, audit_dsn: str) -> FastAPI:
+@contextmanager
+def health_reader(dsn: str) -> Iterator[psycopg.Connection[Any]]:
+    with psycopg.connect(dsn, connect_timeout=5) as db:
+        db.execute("SET TRANSACTION READ ONLY")
+        db.execute("SET LOCAL statement_timeout = '5s'")
+        identity = db.execute("""
+            SELECT current_user = session_user AND session_user = 'atlas_health_login'
+              AND NOT (rolsuper OR rolbypassrls OR rolcreaterole OR rolcreatedb OR rolreplication)
+              AND pg_has_role(session_user, 'atlas_health_reader', 'MEMBER')
+              AND NOT pg_has_role(session_user, 'atlas_planner', 'MEMBER')
+              AND NOT pg_has_role(session_user, 'atlas_projection_owner', 'MEMBER')
+            FROM pg_catalog.pg_roles WHERE rolname = session_user
+        """).fetchone()
+        if identity != (True,):
+            raise PermissionError
+        yield db
+
+
+def health_rows(dsn: str) -> list[dict[str, Any]]:
+    with health_reader(dsn) as db, db.cursor(row_factory=dict_row) as cur:
+        rows = cur.execute("""
+                SELECT kind, imported_at, rows, missing_stock, missing_snapshot
+                FROM atlas_health.summary ORDER BY kind
+            """).fetchall()
+    expected = {k: v["rows"] for k, v in SOURCES.items() if v["tenant"] == "meridian"}
+    if len(rows) != 2 or {r["kind"]: r["rows"] for r in rows} != expected:
+        return []
+    for row in rows:
+        row["imported_at"] = row["imported_at"].astimezone(timezone.utc).isoformat()
+    return rows
+
+
+def create_app(origin: str, store: str, password: str, reader_dsn: str, audit_dsn: str,
+               admin_password: str, health_dsn: str) -> FastAPI:
+    health_params = psycopg.conninfo.conninfo_to_dict(health_dsn)
     params = psycopg.conninfo.conninfo_to_dict(reader_dsn)
     if (not re.fullmatch(r"https://(?:127\.0\.0\.1|localhost)(?::[0-9]{1,5})?", origin)
+            or health_params.get("user") != "atlas_health_login"
+            or not health_params.get("password") or admin_password == password
             or params.get("user") != READER or not params.get("password")):
         raise ValueError("Invalid local simulation configuration")
     app = FastAPI(openapi_url=None, docs_url=None, redoc_url=None, redirect_slashes=False)
     auth = Auth(audit_sink=PostgresAudit(audit_dsn))
     grant = Grant("meridian", "planner", frozenset([store]))
     auth.provision("planner", password, grant)
+    admin = Grant("meridian", "admin", frozenset())
+    auth.provision("admin", admin_password, admin)
     secret = secrets.token_bytes(32)
 
     def csrf(token: str) -> str:
@@ -116,7 +160,7 @@ def create_app(origin: str, store: str, password: str, reader_dsn: str, audit_ds
             if request.method == "POST":
                 if request.headers.get("origin") != origin:
                     return denied()
-                if request.url.path in ("/login", "/search", "/investigate"):
+                if request.url.path in ("/login", "/search", "/investigate", "/health-summary"):
                     if request.headers.get("content-type", "").split(";")[0] != "application/json":
                         return denied()
                 if request.url.path != "/login":
@@ -141,14 +185,18 @@ def create_app(origin: str, store: str, password: str, reader_dsn: str, audit_ds
         return Response(Path("/ui/client.js").read_bytes(), media_type="text/javascript")
 
     @app.post("/login")
-    def login(credentials: Credentials) -> Response:
+    def login(request: Request, credentials: Credentials) -> Response:
         token = auth.login(credentials.name, credentials.password)
         if not token:
             return denied()
-        with reader(reader_dsn) as db:
-            if not assigned(db):
-                auth.logout(token)
-                return denied()
+        previous = request.cookies.get(COOKIE)
+        if previous:
+            auth.logout(previous)
+        if credentials.name == "planner":
+            with reader(reader_dsn) as db:
+                if not assigned(db):
+                    auth.logout(token)
+                    return denied()
         reply = JSONResponse({"csrf": csrf(token)})
         reply.set_cookie(COOKIE, token, secure=True, httponly=True, samesite="strict")
         return reply
@@ -156,7 +204,18 @@ def create_app(origin: str, store: str, password: str, reader_dsn: str, audit_ds
     @app.get("/session")
     def session(request: Request) -> Response:
         token = request.cookies.get(COOKIE, "")
-        if auth.resolve(token, refresh=False) != grant:
+        current = auth.resolve(token, refresh=False)
+        if current == admin:
+            with health_reader(health_dsn) as db:
+                # Check every column grant without retrieving any summary values.
+                db.execute("""
+                    SELECT kind, imported_at, rows, missing_stock, missing_snapshot
+                    FROM atlas_health.summary LIMIT 0
+                """)
+            if auth.resolve(token, refresh=False) != admin:
+                return denied()
+            return JSONResponse({"role": "admin", "csrf": csrf(token)})
+        if current != grant:
             return denied()
         with reader(reader_dsn) as db:
             if not assigned(db):
@@ -165,6 +224,21 @@ def create_app(origin: str, store: str, password: str, reader_dsn: str, audit_ds
         if auth.resolve(token, refresh=False) != grant:
             return denied()
         return JSONResponse({"store": store, "csrf": csrf(token)})
+
+    @app.post("/health-summary")
+    def summary(request: Request, query: SummaryRequest) -> Response:
+        token = request.cookies[COOKIE]
+        if auth.resolve(token) != admin:
+            auth.audit(token, "admin", False)
+            return denied()
+        try:
+            rows = health_rows(health_dsn)
+        except Exception:
+            auth.audit(token, "admin", False)
+            raise
+        if not auth.audit(token, "admin", bool(rows)):
+            return denied()
+        return JSONResponse({"rows": rows})
 
     @app.post("/logout")
     def logout(request: Request) -> Response:

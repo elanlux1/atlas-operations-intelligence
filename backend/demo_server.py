@@ -19,6 +19,7 @@ def main() -> None:
         "https://127.0.0.1:8443", config["store"], config["password"],
         dsn("atlas_login_test", config["reader_password"]),
         dsn("atlas_audit_login", config["audit_password"]),
+        config["admin_password"], dsn("atlas_health_login", config["health_password"]),
     )
     uvicorn.run(app, host="0.0.0.0", port=8443, ssl_certfile="/private/cert.pem",
                 ssl_keyfile="/private/key.pem", access_log=False, proxy_headers=False,

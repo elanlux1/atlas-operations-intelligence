@@ -98,6 +98,7 @@ extendedKeyUsage=serverAuth
                                   "importer", capture=True))
         data["password"] = secrets.token_urlsafe(20)
         sku = data.pop("sku")
+        data["admin_password"] = secrets.token_urlsafe(20)
         (PRIVATE / "config.json").write_text(json.dumps(data))
         compose("up", "-d", "--no-deps", "--pull", "never", "planner")
         for _ in range(60):
@@ -115,6 +116,7 @@ extendedKeyUsage=serverAuth
             raise RuntimeError("Planner HTTPS startup failed")
         (STATE / "access.txt").write_text(
             f"{ORIGIN}\nPlanner password: {data['password']}\nAssigned store: {data['store']}\n"
+            f"Administrator password: {data['admin_password']}\n"
             f"Exact SKU: {sku}\n")
         print(f"Ready at {ORIGIN}. Open .secrets/d31/access.txt locally.")
     except BaseException:

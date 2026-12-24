@@ -7,6 +7,12 @@ function element<T extends HTMLElement = HTMLElement>(id: string): T {
 }
 
 const access = element("access");
+const role = element<HTMLSelectElement>("role");
+const workspace = element("workspace");
+const context = element("context");
+const health = element("source-health");
+const coverage = element("coverage");
+const refresh = element<HTMLButtonElement>("refresh");
 const lookup = element("lookup");
 const password = element<HTMLInputElement>("password");
 const sku = element<HTMLInputElement>("sku");
@@ -22,7 +28,7 @@ const next = element<HTMLButtonElement>("next");
 const heading = element("title");
 const summary = element("summary");
 const returnButton = element("return");
-const searchTitle = heading.textContent;
+const searchTitle = "Search historical inventory";
 const fields = {
   sku_id: "SKU ID",
   store_id: "Store ID",
@@ -36,6 +42,7 @@ type Row = Record<keyof typeof fields, string | null>;
 let csrf = "";
 let generation = 0;
 let page = 1;
+let admin = false;
 
 function clearRows() {
   results.replaceChildren();
@@ -50,8 +57,15 @@ function clearRows() {
 function lock(message: string, allowLogin = true) {
   generation++;
   csrf = "";
+  admin = false;
   password.value = sku.value = store.textContent = "";
   clearRows();
+  heading.textContent = "Local workspace";
+  workspace.textContent = "Meridian";
+  context.textContent = "";
+  context.hidden = health.hidden = coverage.hidden = refresh.hidden = true;
+  health.replaceChildren();
+  role.disabled = refresh.disabled = false;
   lookup.hidden = logout.hidden = true;
   access.hidden = !allowLogin;
   login.disabled = false;
@@ -70,21 +84,123 @@ async function request(path: string, body?: object, token = csrf) {
   return response.status === 204 ? true : response.json();
 }
 
+type ImportSummary = {
+  kind: string;
+  imported_at: string;
+  rows: number;
+  missing_stock: number;
+  missing_snapshot: number;
+};
+
+const sourceNames = new Map([
+  ["proactive_disruption_stock_shortages", "Proactive stock shortages"],
+  ["reactive_disruption_stock_shortages", "Reactive stock shortages"],
+]);
+
+function importCard(row: ImportSummary) {
+  const name = sourceNames.get(row.kind);
+  const stamp = new Date(row.imported_at);
+  if (!name || Object.keys(row).length !== 5 ||
+      typeof row.imported_at !== "string" || !/(Z|[+-]\d\d:\d\d)$/.test(row.imported_at) ||
+      !Number.isFinite(stamp.getTime()) || row.rows < 1 ||
+      ![row.rows, row.missing_stock, row.missing_snapshot].every(
+        count => Number.isSafeInteger(count) && count >= 0 && count <= row.rows)) {
+    throw new Error("Invalid source summary");
+  }
+  const article = document.createElement("article");
+  article.dataset.kind = row.kind;
+  const badge = document.createElement("p");
+  badge.className = "tag";
+  badge.textContent = "Historical import";
+  const title = document.createElement("h2");
+  title.textContent = name;
+  const list = document.createElement("dl");
+  for (const [field, label] of Object.entries({
+    rows: "Imported rows",
+    missing_stock: "Missing stock values",
+    missing_snapshot: "Missing snapshot times",
+    imported_at: "Imported at",
+  })) {
+    const group = document.createElement("div");
+    const term = document.createElement("dt");
+    term.textContent = label;
+    const value = document.createElement("dd");
+    value.dataset.field = field;
+    if (field === "imported_at") {
+      const time = document.createElement("time");
+      time.dateTime = row.imported_at;
+      time.textContent = stamp.toISOString().replace("T", " ").replace("Z", " UTC");
+      value.append(time);
+    } else {
+      value.textContent = String(row[field as keyof ImportSummary]);
+    }
+    group.append(term, value);
+    list.append(group);
+  }
+  article.append(badge, title, list);
+  return article;
+}
+
+async function loadHealth() {
+  if (!admin || !csrf || document.hidden || refresh.disabled) return;
+  const current = ++generation;
+  refresh.disabled = health.hidden = true;
+  health.replaceChildren();
+  status.textContent = "Checking historical imports…";
+  try {
+    const data = await request("/health-summary", {});
+    if (current !== generation || document.hidden) return;
+    const rows: ImportSummary[] = data?.rows;
+    if (!Array.isArray(rows) || rows.length !== sourceNames.size ||
+        new Set(rows.map(row => row.kind)).size !== sourceNames.size) {
+      throw new Error("Incomplete summary");
+    }
+    health.replaceChildren(...rows.map(importCard));
+    health.hidden = false;
+    status.textContent = "Both historical imports verified.";
+  } catch {
+    if (current === generation) {
+      status.textContent = "Import summary unavailable.";
+      await revalidate();
+    }
+  } finally {
+    if (current === generation) refresh.disabled = false;
+  }
+}
+
+refresh.addEventListener("click", () => void loadHealth());
+
 // A response from a previous page, session or query must never restore data.
 async function revalidate() {
   const current = generation;
   try {
     const session = await request("/session");
     if (current !== generation || document.hidden) return;
-    if (!session?.store || !session.csrf || (csrf && session.csrf !== csrf)) {
+    const isAdmin = session?.role === "admin";
+    const scoped = isAdmin ? !session.store : session?.role === undefined && session?.store;
+    if (!scoped || !session.csrf || (csrf && (session.csrf !== csrf || isAdmin !== admin))) {
       lock(csrf ? "Session ended. Sign in again." : "");
       return;
     }
     if (!csrf) {
       csrf = session.csrf;
-      store.textContent = session.store;
+      admin = isAdmin;
       access.hidden = true;
-      lookup.hidden = logout.hidden = false;
+      context.hidden = logout.hidden = false;
+      if (admin) {
+        workspace.textContent = "Meridian · Source administrator";
+        heading.textContent = "Source health";
+        context.textContent = "Import times show when Atlas loaded each file. Stock snapshots have their own timestamps.";
+        coverage.hidden = refresh.hidden = false;
+        heading.focus();
+        await loadHealth();
+        return;
+      }
+      workspace.textContent = "Meridian · Inventory planner";
+      heading.textContent = searchTitle;
+      context.textContent = "System stock reflects the recorded snapshot. Current availability is unknown.";
+      store.textContent = session.store;
+      lookup.hidden = false;
       status.textContent = "";
       sku.focus();
     }
@@ -93,13 +209,18 @@ async function revalidate() {
   }
 }
 
+role.addEventListener("change", () => {
+  password.value = "";
+  password.focus();
+});
+
 access.addEventListener("submit", async event => {
   event.preventDefault();
   if (login.disabled) return;
   const current = ++generation;
-  login.disabled = true;
+  login.disabled = role.disabled = true;
   status.textContent = "Signing in…";
-  const credentials = {name: "planner", password: password.value};
+  const credentials = {name: role.value, password: password.value};
   password.value = "";
   try {
     const session = await request("/login", credentials);
@@ -200,7 +321,7 @@ function evidenceNote(rows: Row[]) {
 }
 
 async function investigate(selected: Row, query: string, compare: boolean) {
-  if (!csrf || document.hidden) return;
+  if (admin || !csrf || document.hidden) return;
   const current = ++generation;
   const {kind, source_id} = selected;
   clearRows();
@@ -244,7 +365,7 @@ async function investigate(selected: Row, query: string, compare: boolean) {
 }
 
 async function find(target: number, restoring = false) {
-  if (!csrf || search.disabled) return;
+  if (admin || !csrf || search.disabled) return;
   const current = ++generation;
   const query = sku.value.trim();
   clearRows();
@@ -289,6 +410,7 @@ returnButton.addEventListener("click", () => void find(page, true));
 previous.addEventListener("click", () => void find(page - 1));
 next.addEventListener("click", () => void find(page + 1));
 sku.addEventListener("input", () => {
+  if (admin || !csrf) return;
   generation++;
   clearRows();
   status.textContent = "";

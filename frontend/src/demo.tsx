@@ -19,12 +19,13 @@ const styles = `
   form { border-top:4px solid #08786d }
   label { display:block; font-size:.92rem; font-weight:650; margin-bottom:.4rem }
   .controls { display:grid; grid-template-columns:1fr auto; gap:.75rem }
-  input,button { font:inherit; border-radius:.45rem; min-height:2.9rem; padding:.65rem 1rem }
-  input { min-width:0; border:1px solid #728795; color:inherit }
+  input,button,select { font:inherit; border-radius:.45rem; min-height:2.9rem; padding:.65rem 1rem }
+  input,select { min-width:0; border:1px solid #728795; color:inherit }
+  select { width:100%; margin-bottom:1rem; background:white }
   button { background:#00685d; color:white; border:1px solid #00685d; font-weight:650; cursor:pointer }
   button:hover { background:#004c45 }
   button:disabled { background:#516572; color:white; border-color:#516572; cursor:default }
-  button:focus-visible,input:focus-visible { outline:3px solid #bd5600; outline-offset:3px }
+  button:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #bd5600; outline-offset:3px }
   #logout,#return { background:transparent; color:#00685d }
   #logout:hover,#return:hover { background:white }
   #return { margin:.6rem 0 }
@@ -40,6 +41,18 @@ const styles = `
     border-radius:.9rem }
   #review-limits p { display:grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); gap:1rem }
   #review-limits strong { color:#153348 }
+  #source-health { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));
+    gap:1rem; margin-top:1.2rem }
+  #source-health article { margin:0; border-top:4px solid #08786d; padding:1.4rem }
+  #source-health h2 { margin:.3rem 0 1.4rem }
+  #source-health .tag { margin:0 }
+  #source-health dl { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem }
+  #source-health dl > div:first-child,#source-health dl > div:last-child { grid-column:1/-1 }
+  #source-health dd { font-size:1.55rem }
+  #source-health [data-field="rows"] { color:#00685d; font-size:2rem }
+  #source-health dl > div:last-child { padding-top:1rem; border-top:1px solid #cedce4 }
+  #source-health [data-field="imported_at"] { font-size:1rem }
+  #coverage { background:#e6eff3; padding:.5rem 1.25rem; border-radius:.9rem; margin:1rem 0 }
   @media(max-width:44rem) { #review-limits p { grid-template-columns:1fr; gap:.2rem } }
   #summary { padding:1rem; border-left:4px solid #99671a; background:#fff6dd; color:#614216 }
   #title:focus-visible { outline:3px solid #bd5600; outline-offset:3px }
@@ -57,7 +70,7 @@ function Demo() {
   return <html lang="en">
     <head>
       <meta charSet="utf-8" />
-      <title>Inventory search | Atlas Operations Intelligence</title>
+      <title>Meridian | Atlas Operations Intelligence</title>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <style>{styles}</style>
       <script type="module" src="/client.js" />
@@ -67,14 +80,19 @@ function Demo() {
         <strong>Atlas / Operations Intelligence</strong>
         <button id="logout" type="button" hidden>Sign out</button>
       </header>
-      <p className="tag">Meridian · Inventory planner</p>
-      <h1 id="title" tabIndex={-1}>Search historical inventory</h1>
-      <p>System stock reflects the recorded snapshot. Current availability is unknown.</p>
+      <p className="tag" id="workspace">Meridian</p>
+      <h1 id="title" tabIndex={-1}>Local workspace</h1>
+      <p id="context" hidden />
       <button id="return" type="button" hidden>Return to search</button>
       <noscript>Enable JavaScript to sign in to this local simulation.</noscript>
       <form id="access" method="post" autoComplete="off" hidden>
         <h2>Sign in to your local demo</h2>
-        <label htmlFor="password">Planner password</label>
+        <label htmlFor="role">Account</label>
+        <select id="role">
+          <option value="planner">Inventory planner</option>
+          <option value="admin">Source administrator</option>
+        </select>
+        <label htmlFor="password">Password</label>
         <div className="controls">
           <input id="password" type="password" maxLength={512} required autoComplete="off" />
           <button type="submit" id="login">Sign in</button>
@@ -89,6 +107,12 @@ function Demo() {
         </div>
       </form>
       <p id="status" role="status" aria-atomic="true">Checking access…</p>
+      <section id="source-health" aria-label="Historical imports" hidden />
+      <section id="coverage" aria-label="Monitoring and policy" hidden>
+        <p><strong>Live monitoring unavailable.</strong> Current stock freshness is unknown.</p>
+        <p><strong>Policy unavailable.</strong> No approved freshness or source authority rules are configured.</p>
+      </section>
+      <button id="refresh" type="button" hidden>Refresh import summary</button>
       <p id="summary" hidden />
       <section id="results" aria-label="Historical observations" />
       <nav id="pages" aria-label="Result pages" hidden>

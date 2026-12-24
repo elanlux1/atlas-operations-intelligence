@@ -1,7 +1,8 @@
-"""Verify Meridian Search and ENG-04 against the original observations. Run before PM use (rotates session)."""
+"""Verify Meridian planner and source health before PM use. Rotates both sessions."""
 import csv
 import hashlib
 import json
+from datetime import datetime, timedelta
 from http.cookies import SimpleCookie
 
 from atlas_chrome import run
@@ -15,13 +16,17 @@ def require(condition, label):
 
 def observations(store, sku):
     manifest = json.loads((ROOT / "backend/sources.json").read_text())
-    rows, other, assigned = [], {}, {}
+    rows, other, assigned, totals = [], {}, {}, {}
     for kind in ("proactive_disruption_stock_shortages", "reactive_disruption_stock_shortages"):
         source = manifest[kind]
         path = ROOT / source["path"]
         require(hashlib.sha256(path.read_bytes()).hexdigest() == source["sha256"], "Source changed")
+        totals[kind] = dict(rows=0, missing_stock=0, missing_snapshot=0)
         with path.open(encoding="utf-8-sig", newline="") as stream:
             for row in csv.DictReader(stream):
+                totals[kind]["rows"] += 1
+                totals[kind]["missing_stock"] += not row["system_stock_units"].strip()
+                totals[kind]["missing_snapshot"] += not row["inventory_snapshot_at"].strip()
                 if row["store_id"] != store:
                     other[row["sku_id"]] = (kind, row["case_id"])
                     continue
@@ -33,14 +38,14 @@ def observations(store, sku):
     require(len(rows) == 2, "Expected repeated observation")
     outside = min(other.keys() - assigned.keys())
     single = next(key for key, ids in assigned.items() if len(ids) == 1)
-    return rows, (outside, *other[outside]), (single, *assigned[single][0])
+    return rows, (outside, *other[outside]), (single, *assigned[single][0]), totals
 
 
 def selection(sku, kind, source_id, compare=False):
     return dict(sku=sku, kind=kind, source_id=source_id, compare=compare)
 
 
-def api(password, store, sku, expected, outside, single):
+def api(password, store, sku, expected, outside, single, admin_password, totals):
     other = outside[0]
     headers = {"Origin": ORIGIN, "Content-Type": "application/json"}
 
@@ -53,6 +58,11 @@ def api(password, store, sku, expected, outside, single):
             raw = reply.read()
             require(reply.status == status and reply.getheader("Cache-Control") == "no-store",
                     "Unexpected status or caching for " + path)
+            if status == 404 and path == "/detail":
+                # Unregistered route uses FastAPI's fixed generic response.
+                require(json.loads(raw) == {"detail": "Not Found"}, "Unexpected missing route response")
+            elif status == 404:
+                require(not raw, "Denied request included a response body")
             if path == "/login" and status == 200:
                 cookie = SimpleCookie(reply.getheader("Set-Cookie"))["__Host-atlas-demo"]
                 require(cookie["secure"] and cookie["httponly"] and cookie["samesite"] == "strict",
@@ -66,11 +76,13 @@ def api(password, store, sku, expected, outside, single):
     detail = selection(sku, expected[0]["kind"], expected[0]["source_id"])
     request("/investigate", detail, 404)
     request("/session", status=404)
+    request("/health-summary", {}, 404)
     request("/search", query, 404)
     login = request("/login", {"name": "planner", "password": password})
     request("/search", query, 404)
     request("/investigate", detail, 404)
     headers["x-csrf-token"] = login["csrf"]
+    request("/health-summary", {}, 404)
     require(request("/session")["store"] == store, "Store mismatch")
     for index, row in enumerate(expected, 1):
         require(request("/search", dict(query, page=index)) ==
@@ -95,8 +107,33 @@ def api(password, store, sku, expected, outside, single):
     request("/investigate", detail, 404)
     print("API verified selection, both comparison orders, singletons and scoped denials.")
 
+    admin = request("/login", {"name": "admin", "password": admin_password})
+    request("/health-summary", {}, 404)  # Previous planner CSRF proof
+    headers["x-csrf-token"] = admin["csrf"]
+    require(request("/session") == {"role": "admin", "csrf": admin["csrf"]},
+            "Admin session scope mismatch")
+    request("/search", query, 404)
+    request("/investigate", detail, 404)
+    for override in ({"store": store}, {"tenant": "northstar"}, {"kind": "tickets"}):
+        request("/health-summary", override, 404)
+    summary = request("/health-summary", {})
+    require(set(summary) == {"rows"} and len(summary["rows"]) == len(totals)
+            and {r["kind"] for r in summary["rows"]} == set(totals), "Unexpected source list")
+    for row in summary["rows"]:
+        counts = totals[row["kind"]]
+        require(set(row) == {"kind", "imported_at", *counts}
+                and all(type(row[k]) is int and row[k] == v for k, v in counts.items()),
+                "Unexpected summary fields or gap counts")
+        stamp = datetime.fromisoformat(row["imported_at"].replace("Z", "+00:00"))
+        require(stamp.utcoffset() == timedelta(0), "Expected a UTC import timestamp")
+    require(request("/health-summary", {}) == summary, "Import summary changed on reread")
+    request("/logout", {}, 204)
+    request("/health-summary", {}, 404)
+    print("API verified both source totals, missing fields, role separation and CSRF.")
+    return summary["rows"]
 
-def browser(password, sku, expected, other, single):
+
+def browser(password, sku, expected, other, single, admin_password, sources):
     def verify(visit, expect, back):
         visit(ORIGIN + "/")
         expect("document.querySelector('#access')?.hidden === false")
@@ -146,7 +183,9 @@ def browser(password, sku, expected, other, single):
                 !localStorage.length && !sessionStorage.length""")
 
         submit("password", password, "login")
-        expect("!document.querySelector('#lookup').hidden")
+        expect("""!document.querySelector('#lookup').hidden &&
+            !document.querySelector('#source-health').childElementCount &&
+            document.querySelector('#coverage').hidden && document.querySelector('#refresh').hidden""")
         submit("sku", single, "search")
         expect("document.getElementById('investigate') !== null", attempts=100)
         click("investigate")
@@ -190,18 +229,62 @@ def browser(password, sku, expected, other, single):
         submit("sku", sku, "search")
         matches(expected[0])
         compare(0)
-        conn = connect()
-        try:
-            conn.request("POST", "/login", json.dumps({"name": "planner", "password": password}),
-                         {"Origin": ORIGIN, "Content-Type": "application/json"})
-            require(conn.getresponse().status == 200, "Session rotation failed")
-        finally:
-            conn.close()
+        def rotate(name, secret):
+            conn = connect()
+            try:
+                conn.request("POST", "/login", json.dumps({"name": name, "password": secret}),
+                             {"Origin": ORIGIN, "Content-Type": "application/json"})
+                require(conn.getresponse().status == 200, "Session rotation failed")
+            finally:
+                conn.close()
+
+        rotate("planner", password)
         expect("""!document.querySelector('#access').hidden && !document.querySelector('#sku').value
             && !document.querySelector('#results').childElementCount
             && !document.querySelector('#store').textContent
             && document.querySelector('#status').textContent === 'Session ended. Sign in again.'""", attempts=200)
         print("Chrome cleared the comparison after access loss.")
+
+        def dashboard():
+            expect("""(() => {
+                const role = document.getElementById('role');
+                role.value = 'admin';
+                role.dispatchEvent(new Event('change'));
+                return role.value === 'admin';
+            })()""", attempts=1)
+            submit("password", admin_password, "login")
+            expect("""(() => {
+                const cards = Array.from(document.querySelectorAll('#source-health article'));
+                return document.getElementById('lookup').hidden &&
+                    !document.querySelector('#results').childElementCount &&
+                    !document.querySelector('#source-health').hidden &&
+                    !document.querySelector('#coverage').hidden && !document.querySelector('#refresh').hidden &&
+                    !document.querySelector('#store').textContent && !document.querySelector('#sku').value &&
+                    !localStorage.length && !sessionStorage.length && !document.cookie &&
+                    cards.length === 2 && %s.every(row => {
+                        const card = cards.find(node => node.dataset.kind === row.kind);
+                        return card?.querySelectorAll('dd').length === 4 &&
+                            card.querySelector('time')?.dateTime === row.imported_at &&
+                            ['rows', 'missing_stock', 'missing_snapshot'].every(field =>
+                              card.querySelector('dd[data-field="' + field + '"]')?.textContent === String(row[field]));
+                    });
+            })()""" % json.dumps(sources), attempts=100)
+
+        cleared = """!document.querySelector('#access').hidden &&
+            !document.querySelector('#source-health').childElementCount &&
+            document.querySelector('#coverage').hidden && document.querySelector('#refresh').hidden &&
+            !document.querySelector('#password').value"""
+        dashboard()
+        click("logout")
+        expect(cleared + " && document.querySelector('#status').textContent === 'Signed out.'")
+        visit("about:blank")
+        back(ORIGIN + "/")
+        expect(cleared)
+        dashboard()
+        rotate("admin", admin_password)
+        expect(cleared + " && document.querySelector('#status').textContent === 'Session ended. Sign in again.'",
+               attempts=200)
+        print("Chrome verified source health, sign-out, Back and admin session loss.")
 
     run(verify, [chrome_pin()])
 
@@ -210,6 +293,6 @@ if __name__ == "__main__":
     config = json.loads((PRIVATE / "config.json").read_text())
     store = config["store"]
     sku = (STATE / "access.txt").read_text().split("Exact SKU: ")[1].strip()
-    rows, outside, single = observations(store, sku)
-    api(config["password"], store, sku, rows, outside, single)
-    browser(config["password"], sku, rows, outside[0], single[0])
+    rows, outside, single, totals = observations(store, sku)
+    sources = api(config["password"], store, sku, rows, outside, single, config["admin_password"], totals)
+    browser(config["password"], sku, rows, outside[0], single[0], config["admin_password"], sources)

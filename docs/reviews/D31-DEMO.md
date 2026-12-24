@@ -17,7 +17,7 @@ The engineering checks below cover field accuracy and session handling. The PM d
 
 With local Docker Desktop, Python 3, OpenSSL and Chrome available, use `python3 scripts/d31.py start` only when stopped. The launcher checks the local Docker socket and builds dedicated images. The one-day test certificate and credentials are unique to the run. After review, use `python3 scripts/d31.py stop` to remove the dedicated Compose project, in-memory database, audit events and local run directory. Stop and start again to renew. Do not place other files in that directory.
 
-Only the offline importer sees the eight read-only CSV mounts. It checks the source manifest and selects a store and SKU with the most repeated observations, preferring complete stock and snapshot fields. This deterministic test selection establishes no real entitlement. The web service receives separate reader and audit credentials. Its session checks every ten seconds do not reset the 15-minute idle limit. A hidden page clears results immediately. A visible page clears on the next failed session check.
+Only the offline importer sees the eight read-only CSV mounts. It checks the source manifest and selects a store and SKU with the most repeated observations, preferring complete stock and snapshot fields. This deterministic test selection establishes no real entitlement. The web service receives separate planner, [source administrator](../engineering/ENG-07.md#local-dashboard-walkthrough) and audit database credentials. Its session checks every ten seconds do not reset the 15-minute idle limit. A hidden page clears results immediately. A visible page clears on the next failed session check.
 
 ## Engineering verification
 

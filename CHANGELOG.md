@@ -1,5 +1,16 @@
 # Changelog
 
+## [ENG-07 dashboard] - 2026-12-24
+
+### Added
+- Separate Meridian source administrator sign-in, historical import summaries and role isolation checks.
+
+### Changed
+- Local startup creates separate test passwords for inventory and import review.
+
+### Removed
+- None.
+
 ## [D-36] - 2026-12-24
 
 ### Added
