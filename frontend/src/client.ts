@@ -41,8 +41,11 @@ type Row = Record<keyof typeof fields, string | null>;
 
 let csrf = "";
 let generation = 0;
-let page = 1;
+let resultPage = 1;
 let admin = false;
+let northRole = "";
+const shipmentForm = document.getElementById("shipment-form");
+const shipmentId = document.querySelector<HTMLInputElement>("#shipment-id");
 
 function clearRows() {
   results.replaceChildren();
@@ -54,14 +57,60 @@ function clearRows() {
   search.disabled = false;
 }
 
+const directory = document.getElementById("directory");
+const routes = new Map([
+  ["#inventory", "planner"], ["#investigation", "planner"],
+  ["#meridian-admin", "admin"], ["#shipments", "coordinator"],
+  ["#northstar-admin", "north_admin"],
+]);
+
+// Keep the selected screen separate from the verified account in the address bar.
+const accountPaths = new Map([
+  ["planner", "#planner"], ["admin", "#meridian-admin"],
+  ["coordinator", "#coordinator"], ["north_admin", "#northstar-admin"],
+]);
+const screens = new Set(["#home", "#login", "#about", "#policy", ...routes.keys()]);
+function selectedPage() {
+  const saved = history.state?.page;
+  if (screens.has(saved)) return saved;
+  return screens.has(location.hash) ? location.hash : "#home";
+}
+let page = directory ? selectedPage() : "#home";
+
+function syncAddress(account?: string) {
+  if (!directory) return;
+  const suffix = account ? accountPaths.get(account) ?? "" : "";
+  history.replaceState({page}, "", "/" + suffix);
+}
+
+function showDirectoryTitle() {
+  const emphasis = document.createElement("em");
+  emphasis.textContent = "Intelligence";
+  heading.replaceChildren("Operations ", emphasis);
+}
+
+function home() {
+  return directory && page === "#home";
+}
+
+function publicPage() {
+  return page === "#about" || page === "#policy";
+}
+
 function lock(message: string, allowLogin = true) {
+  if (allowLogin) syncAddress();
   generation++;
   csrf = "";
   admin = false;
+  northRole = "";
+  if (shipmentForm && shipmentId) {
+    shipmentForm.hidden = true;
+    shipmentId.value = "";
+  }
   password.value = sku.value = store.textContent = "";
   clearRows();
   heading.textContent = "Local workspace";
-  workspace.textContent = "Meridian";
+  workspace.textContent = shipmentForm ? "Atlas" : "Meridian";
   context.textContent = "";
   context.hidden = health.hidden = coverage.hidden = refresh.hidden = true;
   health.replaceChildren();
@@ -70,6 +119,41 @@ function lock(message: string, allowLogin = true) {
   access.hidden = !allowLogin;
   login.disabled = false;
   status.textContent = message;
+  if (directory) {
+    const view = page.slice(1) || "home";
+    document.querySelector("main")?.setAttribute("data-view", view);
+    element("about-page").hidden = view !== "about";
+    element("policy-page").hidden = view !== "policy";
+    element("login-link").hidden = false;
+    for (const link of document.querySelectorAll<HTMLAnchorElement>("header nav a")) {
+      if (link.dataset.page === `#${view}`) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    directory.hidden = !home();
+    document.title = "Atlas Operations Intelligence";
+    if (publicPage()) {
+      access.hidden = true;
+      workspace.textContent = "Atlas";
+      heading.textContent = view === "about" ? "About us" : "Access & data policy";
+      document.title = `${heading.textContent} | Atlas`;
+      context.textContent = view === "about"
+        ? "Atlas helps inventory and shipping teams understand what their records show and where the evidence ends."
+        : "How the Atlas demonstration handles accounts, historical records and session data.";
+      context.hidden = false;
+      return;
+    }
+    if (home()) {
+      access.hidden = true;
+      workspace.textContent = "Historical workspace";
+      showDirectoryTitle();
+      context.textContent = "Choose a workspace to explore historical records or review source files.";
+      context.hidden = false;
+    } else {
+      heading.textContent = "Login";
+      const target = routes.get(page);
+      if (target) role.value = target;
+    }
+  }
 }
 
 async function request(path: string, body?: object, token = csrf) {
@@ -171,22 +255,67 @@ async function loadHealth() {
 refresh.addEventListener("click", () => void loadHealth());
 
 // A response from a previous page, session or query must never restore data.
-async function revalidate() {
+async function revalidate(afterLogin = false) {
   const current = generation;
   try {
     const session = await request("/session");
     if (current !== generation || document.hidden) return;
-    const isAdmin = session?.role === "admin";
+    const north = shipmentForm && ["north_admin", "coordinator"].includes(session?.role)
+      ? session.role : "";
+    const isAdmin = session?.role === "admin" || Boolean(north);
     const scoped = isAdmin ? !session.store : session?.role === undefined && session?.store;
-    if (!scoped || !session.csrf || (csrf && (session.csrf !== csrf || isAdmin !== admin))) {
+    if (!scoped || !session.csrf || (csrf && (session.csrf !== csrf || isAdmin !== admin || north !== northRole))) {
       lock(csrf ? "Session ended. Sign in again." : "");
       return;
     }
     if (!csrf) {
+      const account = session.role ?? "planner";
+      if (directory && afterLogin && routes.get(page) !== account) {
+        page = Array.from(routes).find(([, name]) => name === account)?.[0] ?? "#home";
+        document.querySelector("main")?.setAttribute("data-view", page.slice(1));
+      }
+      syncAddress(account);
       csrf = session.csrf;
       admin = isAdmin;
       access.hidden = true;
+      if (directory) {
+        element("login-link").hidden = true;
+        if (publicPage()) {
+          logout.hidden = false;
+          status.textContent = "";
+          return;
+        }
+        const target = routes.get(page);
+        if (page === "#login") {
+          logout.hidden = false;
+          heading.textContent = "Login";
+          status.textContent = "You’re signed in. Sign out to change accounts or choose Home to continue.";
+          return;
+        }
+        if (home() || (target && account !== target)) {
+          logout.hidden = false;
+          directory.hidden = false;
+          showDirectoryTitle();
+          status.textContent = target ? "Sign out to switch accounts." : "Signed in. Choose your workspace.";
+          return;
+        }
+        directory.hidden = true;
+      }
       context.hidden = logout.hidden = false;
+      northRole = north;
+      if (north && shipmentForm) {
+        const summaryOnly = north === "north_admin";
+        heading.textContent = summaryOnly ? "Source health" : "Search historical shipments";
+        workspace.textContent = summaryOnly ? "Northstar · Source administrator" : "Northstar · Operations coordinator";
+        context.textContent = summaryOnly
+          ? "Each count describes one historical file. Import times show when Atlas loaded the file."
+          : "Calgary AB - DC03 only. Recorded status may differ from current status.";
+        heading.focus();
+        shipmentForm.hidden = summaryOnly;
+        status.textContent = "";
+        if (summaryOnly) await loadNorth();
+        return;
+      }
       if (admin) {
         workspace.textContent = "Meridian · Source administrator";
         heading.textContent = "Source health";
@@ -197,8 +326,11 @@ async function revalidate() {
         return;
       }
       workspace.textContent = "Meridian · Inventory planner";
-      heading.textContent = searchTitle;
+      heading.textContent = directory && page === "#investigation" ? "Investigate historical inventory" : searchTitle;
       context.textContent = "System stock reflects the recorded snapshot. Current availability is unknown.";
+      if (directory && page === "#investigation") {
+        context.textContent = "Search for an exact SKU, then choose Investigate observation. Comparison is available when a second observation exists.";
+      }
       store.textContent = session.store;
       lookup.hidden = false;
       status.textContent = "";
@@ -225,7 +357,9 @@ access.addEventListener("submit", async event => {
   try {
     const session = await request("/login", credentials);
     if (current !== generation) return;
-    if (session?.csrf) await revalidate();
+    if (session?.csrf) {
+      await revalidate(true);
+    }
     else lock("Sign-in failed. Check your password and try again.");
   } catch {
     if (current === generation) lock("Sign-in unavailable. Try again later.");
@@ -234,6 +368,8 @@ access.addEventListener("submit", async event => {
 
 logout.addEventListener("click", async () => {
   const token = csrf;
+  page = "#home";
+  syncAddress();
   lock("Signing out…", false);
   const current = generation;
   const signedOut = await request("/logout", {}, token).catch(() => false);
@@ -391,12 +527,12 @@ async function find(target: number, restoring = false) {
     const open = action("investigate", "Investigate observation", row, query);
     article.append(open);
     results.replaceChildren(article);
-    page = target;
-    previous.disabled = page === 1;
+    resultPage = target;
+    previous.disabled = resultPage === 1;
     next.disabled = !data.more;
     pages.hidden = previous.disabled && next.disabled;
     const count = data.rows.length;
-    status.textContent = `Page ${page} · ${count} historical observation${count === 1 ? "" : "s"}`;
+    status.textContent = `Page ${resultPage} · ${count} historical observation${count === 1 ? "" : "s"}`;
     if (restoring) open.focus();
   } catch {
     if (current === generation) status.textContent = "Search unavailable. Try again later.";
@@ -406,9 +542,9 @@ async function find(target: number, restoring = false) {
 }
 
 lookup.addEventListener("submit", event => { event.preventDefault(); void find(1); });
-returnButton.addEventListener("click", () => void find(page, true));
-previous.addEventListener("click", () => void find(page - 1));
-next.addEventListener("click", () => void find(page + 1));
+returnButton.addEventListener("click", () => void find(resultPage, true));
+previous.addEventListener("click", () => void find(resultPage - 1));
+next.addEventListener("click", () => void find(resultPage + 1));
 sku.addEventListener("input", () => {
   if (admin || !csrf) return;
   generation++;
@@ -417,6 +553,24 @@ sku.addEventListener("input", () => {
 });
 
 function hide() { lock("", false); }
+if (directory) {
+  function navigate(next: string) {
+    page = next;
+    lock("Checking access…", false);
+    heading.focus({preventScroll: true});
+    window.scrollTo(0, 0);
+    void revalidate();
+  }
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-page]")) {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      navigate(link.dataset.page ?? "#home");
+    });
+  }
+  window.addEventListener("hashchange", () => navigate(screens.has(location.hash) ? location.hash : "#home"));
+  syncAddress();
+  lock("Checking access…", false);
+}
 window.addEventListener("pagehide", hide);
 window.addEventListener("pageshow", () => void revalidate());
 document.addEventListener("visibilitychange", () => {
@@ -426,3 +580,61 @@ document.addEventListener("visibilitychange", () => {
 setInterval(() => {
   if (csrf && !document.hidden) void revalidate();
 }, 10000);
+
+const shipmentFields = {
+  shipment_id: "Shipment ID", origin: "Origin", destination: "Destination",
+  shipment_status: "Recorded status", shipment_created_at: "Created (UTC)", service_level: "Service level",
+};
+
+async function loadNorth(id?: string) {
+  const overview = id === undefined;
+  if (!csrf || document.hidden || northRole !== (overview ? "north_admin" : "coordinator")) return;
+  const current = ++generation;
+  health.replaceChildren();
+  results.replaceChildren();
+  status.textContent = "Checking historical data…";
+  try {
+    const data = overview ? await request("/north/summary", {})
+      : await request("/north/shipment", {shipment_id: id});
+    if (current !== generation || document.hidden) return;
+    const rows: Record<string, string>[] = data.rows;
+    if (!Array.isArray(rows) || rows.length !== (overview ? 6 : 1)) throw new Error();
+    const cards = rows.map(row => {
+      if (!overview && (row.origin !== "Calgary AB - DC03" || row.shipment_id !== id)) throw new Error();
+      const card = document.createElement("article");
+      const title = document.createElement("h2");
+      title.textContent = overview ? `${row.kind}.csv` : "Historical shipment";
+      const list = document.createElement("dl");
+      const labels = overview ? {rows: "Imported rows", imported_at: "Imported at"} : shipmentFields;
+      for (const [field, label] of Object.entries(labels)) {
+        const group = document.createElement("div");
+        const name = document.createElement("dt");
+        name.textContent = label;
+        const value = document.createElement("dd");
+        value.dataset.field = field;
+        value.textContent = field === "imported_at" ? new Date(row[field]).toISOString()
+          : String(row[field] || "Unknown");
+        group.append(name, value);
+        list.append(group);
+      }
+      card.append(title, list);
+      return card;
+    });
+    const target = overview ? health : results;
+    target.replaceChildren(...cards);
+    target.hidden = false;
+    status.textContent = overview ? "Six historical imports verified." : "One historical shipment.";
+  } catch {
+    if (current === generation) status.textContent = "No accessible result. Check your access and try again.";
+  }
+}
+
+shipmentForm?.addEventListener("submit", event => {
+  event.preventDefault();
+  if (shipmentId) void loadNorth(shipmentId.value);
+});
+shipmentId?.addEventListener("input", () => {
+  generation++;
+  results.replaceChildren();
+  status.textContent = "";
+});

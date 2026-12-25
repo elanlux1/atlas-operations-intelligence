@@ -5,6 +5,8 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | Item | Status |
 |---|---|
 | Phase | D-27: architecture A, backlog and bounded historical local development approved; D-32 [bounded Meridian Search](docs/reviews/D31-DEMO.md) accepted by PM, D-34 [Meridian investigation and comparison](docs/engineering/ENG-04-PLAN.md#pm-acceptance-exercise) accepted by PM, D-35 [ENG-06 historical review](docs/reviews/D31-DEMO.md#eng-06-historical-review) accepted by PM, [D-37](DECISIONS.md) local demo and administrator dashboard accepted by PM, ordinary preview remains disabled; security/customer/user validation and deployment pending |
+| Hosting | D-38 approves a free authenticated Meridian demo on Render. Production remains out of scope. |
+| Northstar | D-39 approves separate Render accounts for historical source summaries and Calgary-only shipment search. |
 | Living PRD | v1.4 (conditional design baseline; CR-004 private saved investigation progress approved as Should) |
 | MVP | Approved in simulation; architecture A approved for bounded local demo; full MVP, funding, production delivery and targets not approved |
 | Data | Existing discovery files only; no fabricated operational evidence |
@@ -64,3 +66,19 @@ See [project workspace](project_workspace/README.md) for all 14 numbered folders
 Use one task per commit. Check `git diff --cached` and describe what changed. For example, `ENG-02: Restrict inventory reads to assigned stores`. Use a registered engineering task or decision ID. Versioned PRD changes use `PRD vX.Y: <summary>` with the matching staged snapshot.
 
 The [commit-msg hook](.githooks/commit-msg) uses Python 3 to check the reference and reject empty or generic summaries. Reviewers verify that the subject accurately describes the diff. Local Git settings do not travel with a clone. In a fresh checkout with no custom hooks, run `git config --local core.hooksPath .githooks` and `./scripts/test-commit-msg.sh` before staging any PRD update. If hooks are already configured, integrate the check with the existing hooks.
+
+## Hosted pages
+
+Open [Atlas](https://atlas-meridian.onrender.com/). Home, About us, Policy, Login and workspace selection keep the base address while signed out. Once Atlas verifies the session, the address shows the account role (`#planner`, `#meridian-admin`, `#coordinator` or `#northstar-admin`) until sign-out or session expiry. Sign out before changing accounts. Investigation starts with an exact SKU search. Links contain no record identifiers.
+
+## D-38 Render demo
+
+Use the free Docker web service with `Render.Dockerfile`, automatic deploys disabled and Render's HTTPS hostname. Configure independent random `PLANNER_PASSWORD` and `ADMIN_PASSWORD` values in Render. Keep the matching local credentials and approved SKU in ignored `.secrets/render/access.txt`. Run `python3 deploy/check.py atlas-meridian.onrender.com` to exercise the accounts over HTTPS.
+
+The container starts a fresh socket-only PostgreSQL cluster and imports the hash-checked originals before serving requests. Sessions and audit events are disposable and lost on restart. Never use this for production. Suspend the service to revoke public access. Redeploy a reviewed revision with new passwords to restore access.
+
+### D-39 Northstar access
+
+Select **Northstar · Source administrator** with the `north_admin` password for six historical file summaries. Select **Northstar · Operations coordinator** with the `coordinator` password and use the exact `shipment_id` from the ignored access file for Calgary AB - DC03. No other location or linked record is authorized. All organizations and people are fictional.
+
+The Render image now imports the eight pinned originals. Configure distinct `NORTH_ADMIN_PASSWORD` and `COORDINATOR_PASSWORD` secrets alongside the two Meridian passwords. Each Northstar reader has a separate PostgreSQL login. Run `python3 deploy/check.py atlas-meridian.onrender.com` to check all four roles and cross-tenant denials.

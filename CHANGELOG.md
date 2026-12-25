@@ -1,5 +1,73 @@
 # Changelog
 
+## [ENG-21] - 2026-12-25
+
+### Added
+- An original compass illustration and a Workspaces heading in the hosted directory.
+
+### Changed
+- Updated hosted typography, cards, forms and results with a navy, ivory and gold palette.
+
+### Removed
+- The previous globe illustration.
+
+## [ENG-20] - 2026-12-25
+
+### Added
+- A stable URL fragment for each verified account role.
+
+### Changed
+- Public navigation and sign-out keep the hosted base address.
+
+### Removed
+- Page fragments from public navigation links.
+
+## [ENG-19] - 2026-12-24
+
+### Added
+- Public About us and Access & data policy pages with links in the header and footer.
+
+### Changed
+- Updated the hosted directory, sign-in forms, results and dashboards with a shared visual design.
+
+### Removed
+- None.
+
+## [ENG-18] - 2026-12-24
+
+### Added
+- Hosted Home and Login links plus five workspace shortcuts.
+
+### Changed
+- The hosted root opens the directory. Protected links preselect the account when signed out.
+
+### Removed
+- None.
+
+## [D-39] - 2026-12-24
+
+### Added
+- Approved two restricted Northstar accounts for the fictional Render demo.
+- ENG-17 adds separate read-only projections, hosted role selection and cross-tenant tests.
+
+### Changed
+- Extended the hosted simulation to Northstar under D-39.
+
+### Removed
+- None.
+
+## [D-38] - 2026-12-24
+
+### Added
+- ENG-16 adds a Render container and role checks for the Meridian demo.
+- Approved a free, authenticated Render demo for the fictional Meridian simulation.
+
+### Changed
+- Extended hosting scope for the existing planner and administrator views.
+
+### Removed
+- None.
+
 ## [D-37] - 2026-12-24
 
 ### Added
