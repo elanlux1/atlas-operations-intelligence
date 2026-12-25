@@ -28,6 +28,7 @@ Relative sizing: S = small contained task, M = moderate cross-module effort, L =
 | ENG-19 | P1 / S | Frontend | Hosted visual redesign with public About and Policy pages. Preserve access controls. |
 | ENG-20 | P1 / S | Frontend | Keep the base URL until session verification and show a stable role fragment while signed in. |
 | ENG-21 | P1 / S | Frontend | Refine the hosted visual design across screen sizes without changing navigation or data access. |
+| ENG-22 | Unscheduled / unestimated | Unassigned | **Planning only. Implementation deferred.** Review existing session cookies and audit coverage for all roles. Plan a tenant-scoped, administrator-only view of sign-in successes and failures, sign-outs, expiry and activity timestamps. Use pseudonymous account IDs and verified roles when known. Derive duration only from recorded session boundaries. Keep only an opaque session identifier in the secure session cookie. Never store passwords in cookies or log passwords, cookie values, tokens or request bodies. Before implementation, agree on retention and access rules and define tests for redaction and cross-tenant denial. |
 | ENG-18 | P1 / S | Frontend | Add a hosted home directory with icon links and role-aware navigation. |
 | ENG-17 | P0 / M | Platform | D-39 isolated Northstar summaries and Calgary shipment lookup on Render. |
 | ENG-16 | P0 / M | Platform | D-38 authenticated Render demo with private PostgreSQL, exact HTTPS origin and hosted role checks. |

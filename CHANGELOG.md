@@ -1,5 +1,16 @@
 # Changelog
 
+## [ENG-22] - 2026-12-25
+
+### Added
+- Unscheduled backlog item for session auditing and administrator visibility. Implementation is deferred.
+
+### Changed
+- None.
+
+### Removed
+- None.
+
 ## [ENG-21] - 2026-12-25
 
 ### Added
