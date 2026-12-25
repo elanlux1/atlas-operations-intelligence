@@ -2,7 +2,7 @@
 
 2026-12-25 · Fictional simulation · [PRD v1.4, FR-003 and CR-004](../prd/PRD.md) · [Backlog](DEVELOPMENT_BACKLOG.md)
 
-**Planning only.** The PM selected private saves across sign-ins as the first priority. Implementation, provisioning and deployment remain on hold. [ENG-12 backlog](DEVELOPMENT_BACKLOG.md) covers an optional feature. The existing read-only workspace must continue working independently.
+**PM approved on 2026-12-25.** [D-40](../../DECISIONS.md) authorises local engineering work on private saves across sign-ins. Keep saves and optional notes disabled until the applicable controls below are verified. [ENG-12 backlog](DEVELOPMENT_BACKLOG.md) covers an optional feature. The existing read-only workspace must continue working independently.
 
 ## Proposed experience
 
@@ -17,7 +17,7 @@ The Meridian workspace retrieves historical stock observations on demand. An obs
 
 ## Approval register
 
-All decisions below are open. Record the approver, decision, date and supporting policy or review before implementation. The proposed reviewers describe responsibilities and do not imply staffing commitments.
+Awunti Elan granted PM approval for the plan under D-40. Record the remaining customer decisions, technical evidence and security reviews with dates and owners before enabling the feature. The proposed reviewers describe responsibilities and do not imply staffing commitments.
 
 | Decision | Proposed reviewers | Evidence needed to proceed |
 |---|---|---|
@@ -27,7 +27,7 @@ All decisions below are open. Record the approver, decision, date and supporting
 | Optional notes | Customer data owner and privacy reviewer | Explicit permission, allowed content and limits, redaction and deletion policy. Leave disabled without approval |
 | Release | PM and security | Review of the scoped design, negative tests and recovery evidence before enabling access. Hosting changes require separate approval |
 
-## Proposed implementation after approval
+## Local implementation scope
 
 - **Identity.** The demo provisions one login per role. Introduce stable individual identities within each tenant before storing cross-session drafts. A role, device or store cannot establish individual ownership.
 - **Retention and notes.** Obtain customer decisions on retention, deletion, backup expiry and whether notes are allowed. Leave notes off by default. Label any permitted notes as unverified and exclude them from operational evidence.

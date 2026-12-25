@@ -4,7 +4,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 
 | Item | Status |
 |---|---|
-| Phase | D-27: architecture A, backlog and bounded historical local development approved; D-32 [bounded Meridian Search](docs/reviews/D31-DEMO.md) accepted by PM, D-34 [Meridian investigation and comparison](docs/engineering/ENG-04-PLAN.md#pm-acceptance-exercise) accepted by PM, D-35 [ENG-06 historical review](docs/reviews/D31-DEMO.md#eng-06-historical-review) accepted by PM, [D-37](DECISIONS.md) local demo and administrator dashboard accepted by PM, ordinary preview remains disabled; security/customer/user validation and deployment pending |
+| Phase | [D-40](docs/engineering/ENG-12.md) approves local work on private investigation saves, with activation pending review. D-27: architecture A, backlog and bounded historical local development approved; D-32 [bounded Meridian Search](docs/reviews/D31-DEMO.md) accepted by PM, D-34 [Meridian investigation and comparison](docs/engineering/ENG-04-PLAN.md#pm-acceptance-exercise) accepted by PM, D-35 [ENG-06 historical review](docs/reviews/D31-DEMO.md#eng-06-historical-review) accepted by PM, [D-37](DECISIONS.md) local demo and administrator dashboard accepted by PM, ordinary preview remains disabled; security/customer/user validation and deployment pending |
 | Hosting | D-38 approves a free authenticated Meridian demo on Render. Production remains out of scope. |
 | Northstar | D-39 approves separate Render accounts for historical source summaries and Calgary-only shipment search. |
 | Living PRD | v1.4 (conditional design baseline; CR-004 private saved investigation progress approved as Should) |

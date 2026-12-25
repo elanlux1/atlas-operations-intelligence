@@ -1,5 +1,16 @@
 # Changelog
 
+## [D-40] - 2026-12-25
+
+### Added
+- Recorded PM approval for local work on private investigation saves across sign-ins.
+
+### Changed
+- Updated the ENG-12 plan and backlog to distinguish PM approval from the remaining customer decisions and security checks.
+
+### Removed
+- None.
+
 ## [ENG-12 planning] - 2026-12-25
 
 ### Added
