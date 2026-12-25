@@ -68,6 +68,10 @@ function home() {
   return directory && (!location.hash || location.hash === "#home");
 }
 
+function publicPage() {
+  return location.hash === "#about" || location.hash === "#policy";
+}
+
 function lock(message: string, allowLogin = true) {
   generation++;
   csrf = "";
@@ -90,9 +94,31 @@ function lock(message: string, allowLogin = true) {
   login.disabled = false;
   status.textContent = message;
   if (directory) {
+    const view = location.hash.slice(1) || "home";
+    document.querySelector("main")?.setAttribute("data-view", view);
+    element("about-page").hidden = view !== "about";
+    element("policy-page").hidden = view !== "policy";
+    element("login-link").hidden = false;
+    for (const link of document.querySelectorAll<HTMLAnchorElement>("header nav a")) {
+      if (link.hash === `#${view}`) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
     directory.hidden = !home();
+    document.title = "Atlas Operations Intelligence";
+    if (publicPage()) {
+      access.hidden = true;
+      workspace.textContent = "Atlas";
+      heading.textContent = view === "about" ? "About us" : "Access & data policy";
+      document.title = `${heading.textContent} | Atlas`;
+      context.textContent = view === "about"
+        ? "Atlas helps inventory and shipping teams understand what their records show and where the evidence ends."
+        : "How the Atlas demonstration handles accounts, historical records and session data.";
+      context.hidden = false;
+      return;
+    }
     if (home()) {
       access.hidden = true;
+      workspace.textContent = "Historical workspace";
       heading.textContent = "Operations Intelligence";
       context.textContent = "Choose a workspace to explore historical records or review source files.";
       context.hidden = false;
@@ -221,6 +247,12 @@ async function revalidate() {
       admin = isAdmin;
       access.hidden = true;
       if (directory) {
+        element("login-link").hidden = true;
+        if (publicPage()) {
+          logout.hidden = false;
+          status.textContent = "";
+          return;
+        }
         const target = routes.get(location.hash);
         const account = session.role ?? "planner";
         if (location.hash === "#login") {
@@ -495,7 +527,8 @@ function hide() { lock("", false); }
 if (directory) {
   window.addEventListener("hashchange", () => {
     lock("Checking access…", false);
-    heading.focus();
+    heading.focus({preventScroll: true});
+    window.scrollTo(0, 0);
     void revalidate();
   });
   lock("Checking access…", false);

@@ -1,5 +1,16 @@
 # Changelog
 
+## [ENG-19] - 2026-12-24
+
+### Added
+- Public About us and Access & data policy pages with links in the header and footer.
+
+### Changed
+- Updated the hosted directory, sign-in forms, results and dashboards with a shared visual design.
+
+### Removed
+- None.
+
 ## [ENG-18] - 2026-12-24
 
 ### Added

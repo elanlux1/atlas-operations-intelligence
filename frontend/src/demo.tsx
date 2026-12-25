@@ -1,3 +1,4 @@
+import { Globe, Masthead, PublicPages, theme } from "./brand.js";
 import { renderToStaticMarkup } from "react-dom/server";
 
 const styles = `
@@ -104,19 +105,21 @@ function Demo() {
       <meta charSet="utf-8" />
       <title>{hosted ? "Atlas Operations Intelligence" : "Meridian | Atlas Operations Intelligence"}</title>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <style>{styles}</style>
+      <style>{hosted ? styles + theme : styles}</style>
       <script type="module" src="/client.js" />
     </head>
     <body><main>
       <header>
-        <strong>Atlas / Operations Intelligence</strong>
-        {hosted && <a href="#home"><Icon path="M3 10l9-8 9 8v11h-7v-7h-4v7H3z" />Home</a>}
-        {hosted && <a href="#login" id="login-link"><Icon path="M14 4h6v16h-6 M3 12h12 M10 7l5 5-5 5" />Login</a>}
+        {hosted ? <Masthead /> : <strong>Atlas / Operations Intelligence</strong>}
         <button id="logout" type="button" hidden>Sign out</button>
       </header>
+      <div className={hosted ? "hero" : undefined}>
+      {hosted && <Globe />}
       <p className="tag" id="workspace">{hosted ? "Atlas" : "Meridian"}</p>
       <h1 id="title" tabIndex={-1}>Local workspace</h1>
       <p id="context" hidden />
+      </div>
+      {hosted && <PublicPages />}
       {hosted && <nav id="directory" aria-label="Atlas pages" hidden>
         {destinations.map(([id, label, description, path]) =>
           <a key={id} href={`#${id}`}>
@@ -127,7 +130,7 @@ function Demo() {
       <button id="return" type="button" hidden>Return to search</button>
       <noscript>Enable JavaScript to sign in to this local simulation.</noscript>
       <form id="access" method="post" autoComplete="off" hidden>
-        <h2>Sign in to your local demo</h2>
+        <h2>{hosted ? "Sign in to Atlas" : "Sign in to your local demo"}</h2>
         <label htmlFor="role">Account</label>
         <select id="role">
           <option value="planner">{hosted && "Meridian · "}Inventory planner</option>
@@ -169,7 +172,10 @@ function Demo() {
         <button type="button" id="previous">Previous</button>
         <button type="button" id="next">Next</button>
       </nav>
-      <footer><span>Local simulation · Fictional portfolio</span><span>Read-only historical data</span></footer>
+      <footer>{hosted ? <>
+        <span>Atlas · Fictional portfolio simulation · Historical data only</span>
+        <a href="#about">About us</a><a href="#policy">Data policy</a>
+      </> : <><span>Local simulation · Fictional portfolio</span><span>Read-only historical data</span></>}</footer>
     </main></body>
   </html>;
 }
