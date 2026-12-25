@@ -2,7 +2,10 @@ import json
 import os
 import sys
 
+from pathlib import Path
+
 import uvicorn
+from fastapi.responses import HTMLResponse
 from psycopg.conninfo import make_conninfo
 
 from demo import create_app
@@ -22,6 +25,13 @@ app = create_app(
     north=(os.environ.pop("NORTH_ADMIN_PASSWORD"), dsn("north_summary_login", "north_summary"),
            os.environ.pop("COORDINATOR_PASSWORD"), dsn("north_coord_login", "north_coordinator")),
 )
+
+
+@app.get("/guest", response_class=HTMLResponse)
+def guest() -> str:
+    return Path(__file__).with_name("guest.html").read_text(encoding="utf-8")
+
+
 uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", "10000")),
             proxy_headers=True, forwarded_allow_ips="*", access_log=False,
             server_header=False, log_config=None, log_level="critical")

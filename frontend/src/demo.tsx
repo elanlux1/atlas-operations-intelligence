@@ -122,6 +122,10 @@ function Demo() {
       {hosted && <PublicPages />}
       {hosted && <nav id="directory" aria-label="Atlas pages" hidden>
         <h2>Workspaces</h2>
+        <a href="/guest">
+          <Icon path="M12 5v14 M5 12h14" /><span aria-hidden="true">↗</span>
+          <strong>Explore as a guest</strong><small>Investigate 20 fictional cases without signing in.</small>
+        </a>
         {destinations.map(([id, label, description, path]) =>
           <a key={id} href="/" data-page={`#${id}`}>
             <Icon path={path} /><span aria-hidden="true">↗</span>

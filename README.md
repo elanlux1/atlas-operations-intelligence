@@ -70,6 +70,8 @@ The [commit-msg hook](.githooks/commit-msg) uses Python 3 to check the reference
 
 ## Hosted pages
 
+D-41 approves [guest investigations](https://atlas-meridian.onrender.com/guest). The hosted app serves a fixed HTML selection of ten Calgary exceptions joined by shipment ID to shipments.csv and ten STO-073 cases from the original proactive and reactive shortage files. The examples illustrate comparisons and do not estimate prevalence. All companies and people are fictional.
+
 Open [Atlas](https://atlas-meridian.onrender.com/). Home, About us, Policy, Login and workspace selection keep the base address while signed out. Once Atlas verifies the session, the address shows the account role (`#planner`, `#meridian-admin`, `#coordinator` or `#northstar-admin`) until sign-out or session expiry. Sign out before changing accounts. Investigation starts with an exact SKU search. Links contain no record identifiers.
 
 ## D-38 Render demo

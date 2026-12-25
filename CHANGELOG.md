@@ -1,5 +1,16 @@
 # Changelog
 
+## [D-41] - 2026-12-25
+
+### Added
+- Public read-only investigation page for 20 approved fictional examples.
+
+### Changed
+- Hosted workspace directory includes guest access.
+
+### Removed
+- Nothing.
+
 ## [D-40] - 2026-12-25
 
 ### Added
