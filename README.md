@@ -10,7 +10,7 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | Living PRD | v1.4 (conditional design baseline; CR-004 private saved investigation progress approved as Should) |
 | MVP | Approved in simulation; architecture A approved for bounded local demo; full MVP, funding, production delivery and targets not approved |
 | Data | Existing discovery files only; no fabricated operational evidence |
-| Last updated | 2026-12-24 |
+| Last updated | 2026-12-25 |
 
 ## Test the local Meridian demo
 
@@ -73,6 +73,8 @@ The [commit-msg hook](.githooks/commit-msg) uses Python 3 to check the reference
 D-41 approves [guest investigations](https://atlas-meridian.onrender.com/guest). The hosted app serves a fixed HTML selection of ten Calgary exceptions joined by shipment ID to shipments.csv and ten STO-073 cases from the original proactive and reactive shortage files. The examples illustrate comparisons and do not estimate prevalence. All companies and people are fictional.
 
 Open [Atlas](https://atlas-meridian.onrender.com/). Home, About us, Policy, Login and workspace selection keep the base address while signed out. Once Atlas verifies the session, the address shows the account role (`#planner`, `#meridian-admin`, `#coordinator` or `#northstar-admin`) until sign-out or session expiry. Sign out before changing accounts. Investigation starts with an exact SKU search. Links contain no record identifiers.
+
+Under D-42 each guest card opens its own historical investigation. The image build verifies the eight original files and renders only the selected case pages. Northstar joins tickets and activities by exception and shipment, then uses unique ticket IDs for status history. Seven exceptions have tickets, none with a recorded parent. Three auto-closed exceptions have no linked ticket. Meridian shows shortage milestones and the recorded action. Missing actions remain unknown. Run `python3 -m unittest deploy.test_guest_pages` from the repository root.
 
 ## D-38 Render demo
 

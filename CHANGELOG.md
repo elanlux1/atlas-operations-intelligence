@@ -1,5 +1,16 @@
 # Changelog
 
+## [D-42] - 2026-12-25
+
+### Added
+- Dedicated pages with recorded investigation history and source gaps for all 20 guest cases.
+
+### Changed
+- Guest cards link directly to their case and return to the same position in the list.
+
+### Removed
+- Inline guest summaries, now included in the detail pages.
+
 ## [D-41] - 2026-12-25
 
 ### Added

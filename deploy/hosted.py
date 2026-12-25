@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import uvicorn
+from fastapi import HTTPException
 from fastapi.responses import HTMLResponse
 from psycopg.conninfo import make_conninfo
 
@@ -30,6 +31,16 @@ app = create_app(
 @app.get("/guest", response_class=HTMLResponse)
 def guest() -> str:
     return Path(__file__).with_name("guest.html").read_text(encoding="utf-8")
+
+
+GUEST_CASES = frozenset(f"{prefix}{i:02}" for prefix in "NM" for i in range(1, 11))
+
+
+@app.get("/guest/{code}", response_class=HTMLResponse)
+def investigation_page(code: str) -> str:
+    if code not in GUEST_CASES:
+        raise HTTPException(status_code=404)
+    return (Path("/ui/guest") / f"{code}.html").read_text(encoding="utf-8")
 
 
 uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", "10000")),

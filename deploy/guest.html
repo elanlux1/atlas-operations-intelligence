@@ -6,9 +6,13 @@
 header{background:#102643;color:white;padding:2rem max(5%,(100% - 1060px)/2)}
 a{color:#ffda87}h1{line-height:1.12;font-size:clamp(2rem,5vw,3.6rem);margin:.6em 0}
 main{width:90%;max-width:1060px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:2rem;padding-bottom:3rem}
-details{background:white;border:1px solid #d5dfeb;border-radius:12px;padding:1rem;margin:.7rem 0}
-summary{cursor:pointer;font-weight:650}summary:hover{color:#12618a}
-small{display:block;color:#466180;margin-left:1.2rem}details[open]{border-left:5px solid #ce942d}
+ .card,article{display:block;background:white;border:1px solid #d5dfeb;border-radius:12px;padding:1.15rem;margin:.75rem 0;color:#102643;text-decoration:none}
+.card:hover,.card:focus-visible{border-color:#12618a;box-shadow:0 3px 12px #10264318}
+.card b{float:right;color:#12618a}small,dt,time{display:block;color:#466180;font-size:.88rem}
+article{border-top:4px solid #ce942d;overflow-wrap:anywhere}
+h2{font-size:1.24rem;margin:.25rem 0 1rem}dd{margin:0 0 .75rem;font-weight:600}
+ol{list-style:none;padding:0}li{border-left:2px solid #d5dfeb;padding:0 0 1.4rem 1rem}
+li strong{display:block;margin:.2rem 0}main{align-items:start}header a{display:inline-block;padding:.5rem 0}
 </style>
 <header><a href="/">Atlas Operations Intelligence</a> &nbsp; / &nbsp; Guest
 <h1>What would you check next?</h1>
@@ -16,26 +20,26 @@ Open a case to inspect the record. Compare two before drawing a conclusion.<br>
 20 fictional historical cases · Read only · All companies and people are fictional</header>
 <main><section><h2>Northstar · Shipments</h2>
 <p>Calgary AB - DC03. Compare the same exception across two shipments. Does the shipment status establish how the exception was resolved?</p>
-<details><summary>N01 · Carrier Delay<small>EXC-3301013 · SYN-SHP-2603269</small></summary><p>To Buffalo NY · Expedited. Created 2026-08-18 14:06:19. Recorded shipment status: Delivered.</p></details>
-<details><summary>N02 · Carrier Delay<small>EXC-3302331 · SYN-SHP-2630282</small></summary><p>To Newark NJ · Expedited. Created 2026-10-27 11:21:32. Recorded shipment status: Exception.</p></details>
-<details><summary>N03 · Delivery Failure<small>EXC-3301021 · SYN-SHP-2604650</small></summary><p>To Buffalo NY · Standard. Created 2026-08-21 10:20:14. Recorded shipment status: Delivered.</p></details>
-<details><summary>N04 · Delivery Failure<small>EXC-3301671 · SYN-SHP-2618477</small></summary><p>To Halifax NS · Standard. Created 2026-09-25 19:02:06. Recorded shipment status: Returned to Sender.</p></details>
-<details><summary>N05 · Warehouse Delay<small>EXC-3301029 · SYN-SHP-2603942</small></summary><p>To Victoria BC · Expedited. Created 2026-08-19 17:32:50. Recorded shipment status: Delivered.</p></details>
-<details><summary>N06 · Warehouse Delay<small>EXC-3301052 · SYN-SHP-2605588</small></summary><p>To Houston TX · Next Day. Created 2026-08-24 11:31:28. Recorded shipment status: Delivered.</p></details>
-<details><summary>N07 · Missing Tracking Update<small>EXC-3301031 · SYN-SHP-2605297</small></summary><p>To Regina SK · Expedited. Created 2026-08-22 20:48:49. Recorded shipment status: Delivered.</p></details>
-<details><summary>N08 · Missing Tracking Update<small>EXC-3302047 · SYN-SHP-2624370</small></summary><p>To Saskatoon SK · LTL Economy. Created 2026-10-12 12:01:28. Recorded shipment status: Exception.</p></details>
-<details><summary>N09 · Data Discrepancy<small>EXC-3301087 · SYN-SHP-2607534</small></summary><p>To Boston MA · Next Day. Created 2026-08-28 14:16:42. Recorded shipment status: Delivered.</p></details>
-<details><summary>N10 · Data Discrepancy<small>EXC-3301368 · SYN-SHP-2609356</small></summary><p>To Denver CO · Standard. Created 2026-09-02 16:09:14. Recorded shipment status: Delivered.</p></details>
+<a class="card" id="N01" href="/guest/N01"><b aria-hidden="true">→</b><strong>N01 · Carrier Delay</strong><small>EXC-3301013 · SYN-SHP-2603269</small></a>
+<a class="card" id="N02" href="/guest/N02"><b aria-hidden="true">→</b><strong>N02 · Carrier Delay</strong><small>EXC-3302331 · SYN-SHP-2630282</small></a>
+<a class="card" id="N03" href="/guest/N03"><b aria-hidden="true">→</b><strong>N03 · Delivery Failure</strong><small>EXC-3301021 · SYN-SHP-2604650</small></a>
+<a class="card" id="N04" href="/guest/N04"><b aria-hidden="true">→</b><strong>N04 · Delivery Failure</strong><small>EXC-3301671 · SYN-SHP-2618477</small></a>
+<a class="card" id="N05" href="/guest/N05"><b aria-hidden="true">→</b><strong>N05 · Warehouse Delay</strong><small>EXC-3301029 · SYN-SHP-2603942</small></a>
+<a class="card" id="N06" href="/guest/N06"><b aria-hidden="true">→</b><strong>N06 · Warehouse Delay</strong><small>EXC-3301052 · SYN-SHP-2605588</small></a>
+<a class="card" id="N07" href="/guest/N07"><b aria-hidden="true">→</b><strong>N07 · Missing Tracking Update</strong><small>EXC-3301031 · SYN-SHP-2605297</small></a>
+<a class="card" id="N08" href="/guest/N08"><b aria-hidden="true">→</b><strong>N08 · Missing Tracking Update</strong><small>EXC-3302047 · SYN-SHP-2624370</small></a>
+<a class="card" id="N09" href="/guest/N09"><b aria-hidden="true">→</b><strong>N09 · Data Discrepancy</strong><small>EXC-3301087 · SYN-SHP-2607534</small></a>
+<a class="card" id="N10" href="/guest/N10"><b aria-hidden="true">→</b><strong>N10 · Data Discrepancy</strong><small>EXC-3301368 · SYN-SHP-2609356</small></a>
 </section><section><h2>Meridian · Stock shortages</h2>
 <p>Store STO-073. Compare the two SKU-0045 snapshots. What evidence would you need to explain the difference? System counts alone cannot confirm physical availability.</p>
-<details><summary>M01 · Missing tracking update<small>MRD-SYN-00040 · SKU-0720</small></summary><p>System stock: 115 units at 2026-09-15 21:42:00. Source: proactive shortage file.</p></details>
-<details><summary>M02 · Inventory discrepancy<small>MRD-SYN-00073 · SKU-0259</small></summary><p>System stock: 161 units at 2026-11-04 23:38:00. Source: proactive shortage file.</p></details>
-<details><summary>M03 · Incomplete shipment<small>MRD-SYN-00090 · SKU-0081</small></summary><p>System stock: 82 units at 2026-11-15 00:32:00. Source: proactive shortage file.</p></details>
-<details><summary>M04 · Warehouse delay<small>MRD-SYN-00531 · SKU-0617</small></summary><p>System stock: 82 units at 2026-09-23 21:00:00. Source: reactive shortage file.</p></details>
-<details><summary>M05 · Incomplete shipment<small>MRD-SYN-00568 · SKU-0045</small></summary><p>System stock: 63 units at 2026-09-17 23:59:00. Source: reactive shortage file.</p></details>
-<details><summary>M06 · Warehouse delay<small>MRD-SYN-00590 · SKU-0135</small></summary><p>System stock: 124 units at 2026-10-15 03:06:00. Source: reactive shortage file.</p></details>
-<details><summary>M07 · Incomplete shipment<small>MRD-SYN-00700 · SKU-0584</small></summary><p>System stock: 174 units at 2026-09-30 18:58:00. Source: reactive shortage file.</p></details>
-<details><summary>M08 · Inventory discrepancy<small>MRD-SYN-00730 · SKU-0167</small></summary><p>System stock: 70 units at 2026-11-06 23:16:00. Source: reactive shortage file.</p></details>
-<details><summary>M09 · Inventory discrepancy<small>MRD-SYN-00735 · SKU-0273</small></summary><p>System stock: 54 units at 2026-11-26 00:02:00. Source: reactive shortage file.</p></details>
-<details><summary>M10 · Missing tracking update<small>MRD-SYN-00958 · SKU-0045</small></summary><p>System stock: 66 units at 2026-09-11 14:08:00. Source: reactive shortage file.</p></details>
+<a class="card" id="M01" href="/guest/M01"><b aria-hidden="true">→</b><strong>M01 · Missing tracking update</strong><small>MRD-SYN-00040 · SKU-0720</small></a>
+<a class="card" id="M02" href="/guest/M02"><b aria-hidden="true">→</b><strong>M02 · Inventory discrepancy</strong><small>MRD-SYN-00073 · SKU-0259</small></a>
+<a class="card" id="M03" href="/guest/M03"><b aria-hidden="true">→</b><strong>M03 · Incomplete shipment</strong><small>MRD-SYN-00090 · SKU-0081</small></a>
+<a class="card" id="M04" href="/guest/M04"><b aria-hidden="true">→</b><strong>M04 · Warehouse delay</strong><small>MRD-SYN-00531 · SKU-0617</small></a>
+<a class="card" id="M05" href="/guest/M05"><b aria-hidden="true">→</b><strong>M05 · Incomplete shipment</strong><small>MRD-SYN-00568 · SKU-0045</small></a>
+<a class="card" id="M06" href="/guest/M06"><b aria-hidden="true">→</b><strong>M06 · Warehouse delay</strong><small>MRD-SYN-00590 · SKU-0135</small></a>
+<a class="card" id="M07" href="/guest/M07"><b aria-hidden="true">→</b><strong>M07 · Incomplete shipment</strong><small>MRD-SYN-00700 · SKU-0584</small></a>
+<a class="card" id="M08" href="/guest/M08"><b aria-hidden="true">→</b><strong>M08 · Inventory discrepancy</strong><small>MRD-SYN-00730 · SKU-0167</small></a>
+<a class="card" id="M09" href="/guest/M09"><b aria-hidden="true">→</b><strong>M09 · Inventory discrepancy</strong><small>MRD-SYN-00735 · SKU-0273</small></a>
+<a class="card" id="M10" href="/guest/M10"><b aria-hidden="true">→</b><strong>M10 · Missing tracking update</strong><small>MRD-SYN-00958 · SKU-0045</small></a>
 </section></main></html>

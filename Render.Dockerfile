@@ -15,5 +15,5 @@ RUN pip install --no-cache-dir -r requirements.txt && pip check
 COPY backend/ deploy/ ./
 COPY --from=ui /app/index.html /app/dist/client.js /ui/
 COPY --chown=postgres:postgres project_workspace/ /sources/project_workspace/
-RUN chmod 700 /sources/project_workspace
+RUN chmod 700 /sources/project_workspace && python guest_pages.py /sources /ui/guest
 CMD ["sh","start.sh"]
