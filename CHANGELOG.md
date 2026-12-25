@@ -1,5 +1,17 @@
 # Changelog
 
+## [ENG-21 planning] - 2026-12-25
+
+### Added
+- R-12 scalability risk, TR-11 evaluation trace and ENG-21 requirements and acceptance gate for scalable identity, store grants, onboarding, integration secrets and audit.
+- D-40 PM approval of risk registration and requirements planning.
+
+### Changed
+- Linked the gate in the engineering backlog and repository index; keep existing access boundaries intact.
+
+### Removed
+- None. No application, data, credential or deployment changes.
+
 ## [D-37] - 2026-12-24
 
 ### Added
