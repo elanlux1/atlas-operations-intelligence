@@ -1,5 +1,16 @@
 # Changelog
 
+## [ENG-20] - 2026-12-25
+
+### Added
+- A stable URL fragment for each verified account role.
+
+### Changed
+- Public navigation and sign-out keep the hosted base address.
+
+### Removed
+- Page fragments from public navigation links.
+
 ## [ENG-19] - 2026-12-24
 
 ### Added

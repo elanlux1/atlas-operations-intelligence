@@ -69,9 +69,7 @@ The [commit-msg hook](.githooks/commit-msg) uses Python 3 to check the reference
 
 ## Hosted pages
 
-Read [About us](https://atlas-meridian.onrender.com/#about) and the [access and data policy](https://atlas-meridian.onrender.com/#policy) without signing in.
-
-Open [Home](https://atlas-meridian.onrender.com/#home) or [Login](https://atlas-meridian.onrender.com/#login). Workspace links select the relevant account. Sign out before changing accounts. Investigation starts with an exact SKU search. Links contain no record identifiers.
+Open [Atlas](https://atlas-meridian.onrender.com/). Home, About us, Policy, Login and workspace selection keep the base address while signed out. Once Atlas verifies the session, the address shows the account role (`#planner`, `#meridian-admin`, `#coordinator` or `#northstar-admin`) until sign-out or session expiry. Sign out before changing accounts. Investigation starts with an exact SKU search. Links contain no record identifiers.
 
 ## D-38 Render demo
 

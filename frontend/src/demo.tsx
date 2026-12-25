@@ -122,7 +122,7 @@ function Demo() {
       {hosted && <PublicPages />}
       {hosted && <nav id="directory" aria-label="Atlas pages" hidden>
         {destinations.map(([id, label, description, path]) =>
-          <a key={id} href={`#${id}`}>
+          <a key={id} href="/" data-page={`#${id}`}>
             <Icon path={path} /><span aria-hidden="true">↗</span>
             <strong>{label}</strong><small>{description}</small>
           </a>)}
@@ -174,7 +174,7 @@ function Demo() {
       </nav>
       <footer>{hosted ? <>
         <span>Atlas · Fictional portfolio simulation · Historical data only</span>
-        <a href="#about">About us</a><a href="#policy">Data policy</a>
+        <a href="/" data-page="#about">About us</a><a href="/" data-page="#policy">Data policy</a>
       </> : <><span>Local simulation · Fictional portfolio</span><span>Read-only historical data</span></>}</footer>
     </main></body>
   </html>;

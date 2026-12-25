@@ -41,7 +41,7 @@ type Row = Record<keyof typeof fields, string | null>;
 
 let csrf = "";
 let generation = 0;
-let page = 1;
+let resultPage = 1;
 let admin = false;
 let northRole = "";
 const shipmentForm = document.getElementById("shipment-form");
@@ -64,15 +64,35 @@ const routes = new Map([
   ["#northstar-admin", "north_admin"],
 ]);
 
+// Keep the selected screen separate from the verified account in the address bar.
+const accountPaths = new Map([
+  ["planner", "#planner"], ["admin", "#meridian-admin"],
+  ["coordinator", "#coordinator"], ["north_admin", "#northstar-admin"],
+]);
+const screens = new Set(["#home", "#login", "#about", "#policy", ...routes.keys()]);
+function selectedPage() {
+  const saved = history.state?.page;
+  if (screens.has(saved)) return saved;
+  return screens.has(location.hash) ? location.hash : "#home";
+}
+let page = directory ? selectedPage() : "#home";
+
+function syncAddress(account?: string) {
+  if (!directory) return;
+  const suffix = account ? accountPaths.get(account) ?? "" : "";
+  history.replaceState({page}, "", "/" + suffix);
+}
+
 function home() {
-  return directory && (!location.hash || location.hash === "#home");
+  return directory && page === "#home";
 }
 
 function publicPage() {
-  return location.hash === "#about" || location.hash === "#policy";
+  return page === "#about" || page === "#policy";
 }
 
 function lock(message: string, allowLogin = true) {
+  if (allowLogin) syncAddress();
   generation++;
   csrf = "";
   admin = false;
@@ -94,13 +114,13 @@ function lock(message: string, allowLogin = true) {
   login.disabled = false;
   status.textContent = message;
   if (directory) {
-    const view = location.hash.slice(1) || "home";
+    const view = page.slice(1) || "home";
     document.querySelector("main")?.setAttribute("data-view", view);
     element("about-page").hidden = view !== "about";
     element("policy-page").hidden = view !== "policy";
     element("login-link").hidden = false;
     for (const link of document.querySelectorAll<HTMLAnchorElement>("header nav a")) {
-      if (link.hash === `#${view}`) link.setAttribute("aria-current", "page");
+      if (link.dataset.page === `#${view}`) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     }
     directory.hidden = !home();
@@ -124,7 +144,7 @@ function lock(message: string, allowLogin = true) {
       context.hidden = false;
     } else {
       heading.textContent = "Login";
-      const target = routes.get(location.hash);
+      const target = routes.get(page);
       if (target) role.value = target;
     }
   }
@@ -229,7 +249,7 @@ async function loadHealth() {
 refresh.addEventListener("click", () => void loadHealth());
 
 // A response from a previous page, session or query must never restore data.
-async function revalidate() {
+async function revalidate(afterLogin = false) {
   const current = generation;
   try {
     const session = await request("/session");
@@ -243,6 +263,12 @@ async function revalidate() {
       return;
     }
     if (!csrf) {
+      const account = session.role ?? "planner";
+      if (directory && afterLogin && routes.get(page) !== account) {
+        page = Array.from(routes).find(([, name]) => name === account)?.[0] ?? "#home";
+        document.querySelector("main")?.setAttribute("data-view", page.slice(1));
+      }
+      syncAddress(account);
       csrf = session.csrf;
       admin = isAdmin;
       access.hidden = true;
@@ -253,9 +279,8 @@ async function revalidate() {
           status.textContent = "";
           return;
         }
-        const target = routes.get(location.hash);
-        const account = session.role ?? "planner";
-        if (location.hash === "#login") {
+        const target = routes.get(page);
+        if (page === "#login") {
           logout.hidden = false;
           heading.textContent = "Login";
           status.textContent = "You’re signed in. Sign out to change accounts or choose Home to continue.";
@@ -295,9 +320,9 @@ async function revalidate() {
         return;
       }
       workspace.textContent = "Meridian · Inventory planner";
-      heading.textContent = directory && location.hash === "#investigation" ? "Investigate historical inventory" : searchTitle;
+      heading.textContent = directory && page === "#investigation" ? "Investigate historical inventory" : searchTitle;
       context.textContent = "System stock reflects the recorded snapshot. Current availability is unknown.";
-      if (directory && location.hash === "#investigation") {
+      if (directory && page === "#investigation") {
         context.textContent = "Search for an exact SKU, then choose Investigate observation. Comparison is available when a second observation exists.";
       }
       store.textContent = session.store;
@@ -327,11 +352,7 @@ access.addEventListener("submit", async event => {
     const session = await request("/login", credentials);
     if (current !== generation) return;
     if (session?.csrf) {
-      if (directory && routes.get(location.hash) !== credentials.name) {
-        const destination = Array.from(routes).find(([, name]) => name === credentials.name);
-        if (destination) history.replaceState(null, "", destination[0]);
-      }
-      await revalidate();
+      await revalidate(true);
     }
     else lock("Sign-in failed. Check your password and try again.");
   } catch {
@@ -341,6 +362,8 @@ access.addEventListener("submit", async event => {
 
 logout.addEventListener("click", async () => {
   const token = csrf;
+  page = "#home";
+  syncAddress();
   lock("Signing out…", false);
   const current = generation;
   const signedOut = await request("/logout", {}, token).catch(() => false);
@@ -498,12 +521,12 @@ async function find(target: number, restoring = false) {
     const open = action("investigate", "Investigate observation", row, query);
     article.append(open);
     results.replaceChildren(article);
-    page = target;
-    previous.disabled = page === 1;
+    resultPage = target;
+    previous.disabled = resultPage === 1;
     next.disabled = !data.more;
     pages.hidden = previous.disabled && next.disabled;
     const count = data.rows.length;
-    status.textContent = `Page ${page} · ${count} historical observation${count === 1 ? "" : "s"}`;
+    status.textContent = `Page ${resultPage} · ${count} historical observation${count === 1 ? "" : "s"}`;
     if (restoring) open.focus();
   } catch {
     if (current === generation) status.textContent = "Search unavailable. Try again later.";
@@ -513,9 +536,9 @@ async function find(target: number, restoring = false) {
 }
 
 lookup.addEventListener("submit", event => { event.preventDefault(); void find(1); });
-returnButton.addEventListener("click", () => void find(page, true));
-previous.addEventListener("click", () => void find(page - 1));
-next.addEventListener("click", () => void find(page + 1));
+returnButton.addEventListener("click", () => void find(resultPage, true));
+previous.addEventListener("click", () => void find(resultPage - 1));
+next.addEventListener("click", () => void find(resultPage + 1));
 sku.addEventListener("input", () => {
   if (admin || !csrf) return;
   generation++;
@@ -525,12 +548,21 @@ sku.addEventListener("input", () => {
 
 function hide() { lock("", false); }
 if (directory) {
-  window.addEventListener("hashchange", () => {
+  function navigate(next: string) {
+    page = next;
     lock("Checking access…", false);
     heading.focus({preventScroll: true});
     window.scrollTo(0, 0);
     void revalidate();
-  });
+  }
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-page]")) {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      navigate(link.dataset.page ?? "#home");
+    });
+  }
+  window.addEventListener("hashchange", () => navigate(screens.has(location.hash) ? location.hash : "#home"));
+  syncAddress();
   lock("Checking access…", false);
 }
 window.addEventListener("pagehide", hide);

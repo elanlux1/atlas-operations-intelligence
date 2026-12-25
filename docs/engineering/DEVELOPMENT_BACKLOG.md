@@ -26,6 +26,7 @@ Relative sizing: S = small contained task, M = moderate cross-module effort, L =
 | ENG-13 | P1 / M | Backend + David | Optional email, FR-011; separate customer routing/privacy consent and failure isolation; defer by default. |
 | ENG-14 | P0 / L | QA + engineering | Regression, access denial, source integrity, UI accessibility, usability task script, performance and failure/read-only tests; document actual observed failures/gaps, instrumentation PX-001, release checklist and risk review. No fabricated test outcomes. |
 | ENG-19 | P1 / S | Frontend | Hosted visual redesign with public About and Policy pages. Preserve access controls. |
+| ENG-20 | P1 / S | Frontend | Keep the base URL until session verification and show a stable role fragment while signed in. |
 | ENG-18 | P1 / S | Frontend | Add a hosted home directory with icon links and role-aware navigation. |
 | ENG-17 | P0 / M | Platform | D-39 isolated Northstar summaries and Calgary shipment lookup on Render. |
 | ENG-16 | P0 / M | Platform | D-38 authenticated Render demo with private PostgreSQL, exact HTTPS origin and hosted role checks. |

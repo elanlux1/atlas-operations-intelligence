@@ -1,13 +1,13 @@
 export function Masthead() {
   return <>
-    <a className="brand" href="#home" aria-label="Atlas home">
+    <a className="brand" href="/" data-page="#home" aria-label="Atlas home">
       <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
         <circle cx="22" cy="22" r="20" strokeWidth=".8" />
         <path d="M7 34 22 5l15 29M13 34l9-18 9 18M13 26h18M22 1v6" />
       </svg>Atlas
     </a>
-    <nav aria-label="Main"><a href="#home">Home</a><a href="#about">About us</a><a href="#policy">Policy</a></nav>
-    <a href="#login" id="login-link">Login <span aria-hidden="true">↗</span></a>
+    <nav aria-label="Main"><a href="/" data-page="#home">Home</a><a href="/" data-page="#about">About us</a><a href="/" data-page="#policy">Policy</a></nav>
+    <a href="/" data-page="#login" id="login-link">Login <span aria-hidden="true">↗</span></a>
   </>;
 }
 
@@ -40,16 +40,16 @@ export function PublicPages() {
   return <>
     <section id="about-page" className="reading" aria-label="About Atlas" hidden>
       <div><h2>Why Atlas exists</h2><p>A store planner sees two stock figures for the same item. A shipping coordinator needs to know the recorded status of a shipment. Atlas brings those historical records into view while keeping each team’s work separate.</p></div>
-      <div><h2>Meridian</h2><p>Inventory planners can search an assigned store by exact SKU and compare two observations when both are available. Each observation keeps its own source and snapshot time.</p><a href="#inventory">Explore inventory →</a></div>
-      <div><h2>Northstar</h2><p>Operations coordinators can look up an exact shipment ID for Calgary DC03. Source administrators at both companies can review summaries of their own files.</p><a href="#shipments">Explore shipments →</a></div>
-      <div><h2>About this project</h2><p>Atlas is a product management portfolio simulation. All companies and people are fictional. The application uses historical files and has no live connections to customer systems.</p><a href="#policy">Read the data policy →</a></div>
+      <div><h2>Meridian</h2><p>Inventory planners can search an assigned store by exact SKU and compare two observations when both are available. Each observation keeps its own source and snapshot time.</p><a href="/" data-page="#inventory">Explore inventory →</a></div>
+      <div><h2>Northstar</h2><p>Operations coordinators can look up an exact shipment ID for Calgary DC03. Source administrators at both companies can review summaries of their own files.</p><a href="/" data-page="#shipments">Explore shipments →</a></div>
+      <div><h2>About this project</h2><p>Atlas is a product management portfolio simulation. All companies and people are fictional. The application uses historical files and has no live connections to customer systems.</p><a href="/" data-page="#policy">Read the data policy →</a></div>
     </section>
     <section id="policy-page" className="reading" aria-label="Atlas access and data policy" hidden>
       <div><h2>Account access</h2><p>Use only your assigned account and keep its password private. Each account belongs to one company and role. Sign out before switching accounts or leaving a shared device.</p></div>
       <div><h2>Historical records</h2><p>The demo uses eight original simulation files. Missing information stays unknown. Stock snapshots and recorded shipment statuses cannot establish current availability, receipt or delivery. Atlas cannot change source records or initiate transfers.</p></div>
       <div><h2>Permitted searches</h2><p>Enter only a demo SKU or shipment ID. Keep real customer information out of searches. Meridian planners can search their assigned store. Northstar coordinators can search Calgary DC03 only. Administrators see source summaries for their own company.</p></div>
       <div><h2>Sessions and cookies</h2><p>Atlas uses a secure session cookie to keep you signed in. Sessions expire after 15 minutes of inactivity or eight hours in total. Sign out to end your session immediately.</p></div>
-      <div><h2>Audit history</h2><p>Atlas records access events with a pseudonymous account identifier, action, time and outcome. The demo database resets on restart. This clears its audit history and active sessions. Hosting platform logs are separate.</p><a href="#about">About Atlas →</a></div>
+      <div><h2>Audit history</h2><p>Atlas records access events with a pseudonymous account identifier, action, time and outcome. The demo database resets on restart. This clears its audit history and active sessions. Hosting platform logs are separate.</p><a href="/" data-page="#about">About Atlas →</a></div>
     </section>
   </>;
 }
