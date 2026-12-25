@@ -8,7 +8,8 @@ AI Product Management portfolio simulation for secure, evidence-based logistics 
 | Living PRD | v1.4 (conditional design baseline; CR-004 private saved investigation progress approved as Should) |
 | MVP | Approved in simulation; architecture A approved for bounded local demo; full MVP, funding, production delivery and targets not approved |
 | Data | Existing discovery files only; no fabricated operational evidence |
-| Last updated | 2026-12-24 |
+| Access scalability | D-40: R-12 / TR-11 / [ENG-21](docs/engineering/ENG-21-IDENTITY-AND-ONBOARDING.md) planning approved; gate before further store/tenant access expansion; no changes to demo access |
+| Last updated | 2026-12-25 |
 
 ## Test the local Meridian demo
 
@@ -40,6 +41,7 @@ Use the same stop command after review. It discards the temporary database, audi
 | [Technical discovery plan](docs/engineering/TECHNICAL_DISCOVERY_PLAN.md) | Historical discovery plan; see D-27 for bounded local implementation approval |
 | [Source feasibility audit](docs/engineering/SOURCE_FEASIBILITY_AUDIT.md) | Eight original inputs, actual record/key checks and integration gap register |
 | [Architecture proposal ADR-001](docs/engineering/ARCHITECTURE_PROPOSAL.md) | PM-approved architecture A for local demonstration; security and implementation validation pending |
+| [ENG-21 identity and onboarding plan](docs/engineering/ENG-21-IDENTITY-AND-ONBOARDING.md) | Multi-store credentials and grant scalability risk, requirements and release gates |
 | [ENG-04 investigation plan](docs/engineering/ENG-04-PLAN.md) | Approved Meridian observation comparison and return-to-search checks |
 | [Development backlog BL-001](docs/engineering/DEVELOPMENT_BACKLOG.md) | PM-approved backlog order, dependencies, FR/NFR trace and demo vs MVP acceptance |
 | [ENG-05 evaluation design](docs/engineering/ENG-05.md) | Historical evidence, rule availability and outcome definitions |

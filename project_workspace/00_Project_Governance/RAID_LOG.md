@@ -13,6 +13,7 @@
 | R-09 | Risk | Excess navigation, context switching and repeated work can increase investigation effort | Emily / PM | Open; D-23 navigation approved; measure PX-001 TR-01/10 |
 | R-10 | Risk | Information overload, steep learning curve and abandonment reduce eligible adoption | Emily / PM / customer ops | Open; validate task completion/meaningful repeat usage (PX-001 TR-02) |
 | R-11 | Risk | Growing interface and integration complexity increases regression, deployment and support cost | James / PM | Open; reusable components/contracts, regression and support evidence (PX-001 TR-09) |
+| R-12 | Risk | Replicating fixed demo accounts or per-store user secrets as customer/store count grows increases manual onboarding, rotation, offboarding and support burden; may leave stale or overbroad access | David Wilson / James Carter / PM | Open; P0 gate before further store/tenant access expansion; central identity, tenant/location grants, separately managed connector secrets, audited onboarding/revocation; PX-001 TR-11 / ENG-21 |
 | A-01 | Assumption | Common problem across target customers | PM | Initial simulated discovery, validate broader market |
 | A-02 | Assumption | Pilot timing/budget/capacity | Daniel Brooks / James Carter | Not committed |
 | I-01 | Issue | Production baseline and financial attribution absent | Customer / Finance | Open; no proven savings |

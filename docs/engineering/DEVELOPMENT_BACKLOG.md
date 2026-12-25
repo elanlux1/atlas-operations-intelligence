@@ -26,13 +26,14 @@ Relative sizing: S = small contained task, M = moderate cross-module effort, L =
 | ENG-13 | P1 / M | Backend + David | Optional email, FR-011; separate customer routing/privacy consent and failure isolation; defer by default. |
 | ENG-14 | P0 / L | QA + engineering | Regression, access denial, source integrity, UI accessibility, usability task script, performance and failure/read-only tests; document actual observed failures/gaps, instrumentation PX-001, release checklist and risk review. No fabricated test outcomes. |
 | ENG-15 | P0 / M | Platform + PM | Controlled local demo handoff and review; approved host/budget/domain/auth scope, separate deployment approval, backup/rollback and runbook. No public live customer access or URL promised before authorisation. |
+| ENG-21 | P0 / L | James Carter + David Wilson / PM | Scale identity, tenant/location grants, controlled onboarding and integration-secret lifecycle beyond fixed demo accounts. [Planning and acceptance gate](ENG-21-IDENTITY-AND-ONBOARDING.md) (R-12 / TR-11). FR-012; NFR-011–019/027/029–030. Design and risk registration PM-approved 2026-12-25; provider, implementation, funding and access expansion not approved. Depends ENG-02/14/15 and approved customer identity/location mapping; gate before further store/tenant access grants or live connections. |
 
 ## Ordered work increments
 
 1. **Foundation**: ENG-00–02: verified environment, specialised agent responsibilities if explicitly approved for implementation, contracts, import and access control. Git review required.
 2. **Historical vertical slice**: ENG-03–04 then ENG-05: Search and Investigations with real existing records and source reliability/permission tests. Verify timeline/role scope before more UI.
 3. **Portfolio demonstration**: ENG-06/07/14: Alerts and scoped Administration with truthful not-evaluated/unknown states and available historical observations; manual investigation usable. Demonstrate using verified existing IDs. No unapproved positive alerts, AI, transfer or receipt success.
-4. **Full MVP validation**: ENG-08–10/14: requires actual source access, source/time semantics and approved policies; positive paths blocked as documented. Optional ENG-11–13 only if authorised/feasible. ENG-15 separate deployment review.
+4. **Full MVP validation**: ENG-08–10/14; ENG-21 identity/onboarding gate before any further user/store/tenant expansion: requires actual source access, source/time semantics and approved policies; positive paths blocked as documented. Optional ENG-11–13 only if authorised/feasible. ENG-15 separate deployment review.
 
 For end-of-week goal, prioritise a locally runnable historical demonstration with clear known limitations if environment and approvals permit, not a fully validated enterprise deployment. Estimates and release scope to agree at preflight. Do not bypass Must controls or fabricate inputs to meet a deadline.
 
@@ -51,7 +52,7 @@ For end-of-week goal, prioritise a locally runnable historical demonstration wit
 | FR-009 | ENG-11 | Mandatory if AI enabled: inspectable support per material fact, validate references/re-authorise, withhold unsupported material claims; no fake citations. |
 | FR-010 | ENG-05/06/09 | Existing evidence shows historical data; no rules or donor identity/inputs implies not evaluated or unavailable; approved positive risk & transferability path blocked. |
 | FR-011 | ENG-06/10/13 | Distinct risk vs replacement status; historical timestamps cannot confirm complete receipt, dedup scope/policy; in-app positive validation blocked, email optional. |
-| FR-012 | ENG-02/14 | Server denies cross-scope search/detail/evidence/alerts/admin/caches/AI/draft; access revocation/audit checked; generic no-accessible-match. |
+| FR-012 | ENG-02/14/21 | Server denies cross-scope search/detail/evidence/alerts/admin/caches/AI/draft; access revocation/audit checked; generic no-accessible-match. |
 
 ## Non-functional trace (30 requirements; no current pass claims)
 
@@ -60,8 +61,8 @@ For end-of-week goal, prioritise a locally runnable historical demonstration wit
 | NFR-001–005 | Observe p95 search/workspace/AI if enabled and evaluation delay after usable input, agreed workload/tenants/concurrency. Instrument and report actual measurements; PRD 2s/3s/15s/60s and capacity targets provisional. ENG-05/08/11/14; no performance result yet. |
 | NFR-006–008 | Availability boundary and 99.9% target, RPO ≤1h and RTO ≤4h remain proposed; restore/rollback and dependency outage exercise after hosting decision. ENG-14/15. |
 | NFR-009–010 | Source failure last-known or unavailable labels and AI-off core fallback; actual failed connector when available, no fake state. ENG-05/08/11/14. |
-| NFR-011–013 | Approved identity with expired/revoked access denial, RBAC/server enforcement, isolation negative tests; ENG-02/14. |
-| NFR-014–019 | Transport encryption, storage encryption/key mgmt, secrets/rotation, audit, retention/minimisation/deletion and privacy/residency/vendor review; actual infra and customer policy required. ENG-02/14/15. |
+| NFR-011–013 | Approved identity with expired/revoked access denial, RBAC/server enforcement, isolation negative tests; ENG-02/14/21. |
+| NFR-014–019 | Transport encryption, storage encryption/key mgmt, secrets/rotation, audit, retention/minimisation/deletion and privacy/residency/vendor review; actual infra and customer policy required. ENG-02/14/15/21. |
 | NFR-020–022 | If AI enabled, 100% material support and zero unsupported claims/unauthorised disclosure on evaluated cases only; injection and access challenge; fallback. ENG-11/14. |
 | NFR-023–024 | Exact raw preservation and reproducible import/hash/versioned mappings and approved rules/model configuration. ENG-01/05/11/14. |
 | NFR-025–026 | Accessibility WCAG 2.2 AA target, keyboard/focus/contrast/semantic labels, representative task completion target 90% subject to validated users/test plan; ENG-03/04/06/07/14. No real user test completed. |
