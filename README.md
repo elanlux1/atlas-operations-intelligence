@@ -44,6 +44,7 @@ Use the same stop command after review. It discards the temporary database, audi
 | [Architecture proposal ADR-001](docs/engineering/ARCHITECTURE_PROPOSAL.md) | PM-approved architecture A for local demonstration; security and implementation validation pending |
 | [ENG-04 investigation plan](docs/engineering/ENG-04-PLAN.md) | Approved Meridian observation comparison and return-to-search checks |
 | [Development backlog BL-001](docs/engineering/DEVELOPMENT_BACKLOG.md) | PM-approved backlog order, dependencies, FR/NFR trace and demo vs MVP acceptance |
+| [ENG-12 private investigation plan](docs/engineering/ENG-12.md) | Individual accounts, retention and storage approvals for cross-session saves |
 | [ENG-05 evaluation design](docs/engineering/ENG-05.md) | Historical evidence, rule availability and outcome definitions |
 | [ENG-07 historical source health](docs/engineering/ENG-07.md) | [Local administrator walkthrough](docs/engineering/ENG-07.md#local-dashboard-walkthrough) and D-36 access limits |
 | [ENG-14 local review](docs/reviews/ENG-14.md) | Planner and administrator tasks, keyboard checks and scoring |

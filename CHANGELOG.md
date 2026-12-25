@@ -1,5 +1,16 @@
 # Changelog
 
+## [ENG-12 planning] - 2026-12-25
+
+### Added
+- Plan and acceptance checks for private investigation saves across sign-ins.
+
+### Changed
+- Linked ENG-12 to the pending identity, retention and storage decisions. Implementation remains deferred.
+
+### Removed
+- None.
+
 ## [ENG-22] - 2026-12-25
 
 ### Added
