@@ -1,4 +1,4 @@
-import { Globe, Masthead, PublicPages, theme } from "./brand.js";
+import { Compass, Masthead, PublicPages, theme } from "./brand.js";
 import { renderToStaticMarkup } from "react-dom/server";
 
 const styles = `
@@ -114,13 +114,14 @@ function Demo() {
         <button id="logout" type="button" hidden>Sign out</button>
       </header>
       <div className={hosted ? "hero" : undefined}>
-      {hosted && <Globe />}
+      {hosted && <Compass />}
       <p className="tag" id="workspace">{hosted ? "Atlas" : "Meridian"}</p>
       <h1 id="title" tabIndex={-1}>Local workspace</h1>
       <p id="context" hidden />
       </div>
       {hosted && <PublicPages />}
       {hosted && <nav id="directory" aria-label="Atlas pages" hidden>
+        <h2>Workspaces</h2>
         {destinations.map(([id, label, description, path]) =>
           <a key={id} href="/" data-page={`#${id}`}>
             <Icon path={path} /><span aria-hidden="true">↗</span>

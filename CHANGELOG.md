@@ -1,5 +1,16 @@
 # Changelog
 
+## [ENG-21] - 2026-12-25
+
+### Added
+- An original compass illustration and a Workspaces heading in the hosted directory.
+
+### Changed
+- Updated hosted typography, cards, forms and results with a navy, ivory and gold palette.
+
+### Removed
+- The previous globe illustration.
+
 ## [ENG-20] - 2026-12-25
 
 ### Added

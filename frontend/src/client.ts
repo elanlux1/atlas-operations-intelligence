@@ -83,6 +83,12 @@ function syncAddress(account?: string) {
   history.replaceState({page}, "", "/" + suffix);
 }
 
+function showDirectoryTitle() {
+  const emphasis = document.createElement("em");
+  emphasis.textContent = "Intelligence";
+  heading.replaceChildren("Operations ", emphasis);
+}
+
 function home() {
   return directory && page === "#home";
 }
@@ -139,7 +145,7 @@ function lock(message: string, allowLogin = true) {
     if (home()) {
       access.hidden = true;
       workspace.textContent = "Historical workspace";
-      heading.textContent = "Operations Intelligence";
+      showDirectoryTitle();
       context.textContent = "Choose a workspace to explore historical records or review source files.";
       context.hidden = false;
     } else {
@@ -289,7 +295,7 @@ async function revalidate(afterLogin = false) {
         if (home() || (target && account !== target)) {
           logout.hidden = false;
           directory.hidden = false;
-          heading.textContent = "Operations Intelligence";
+          showDirectoryTitle();
           status.textContent = target ? "Sign out to switch accounts." : "Signed in. Choose your workspace.";
           return;
         }

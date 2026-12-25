@@ -11,28 +11,41 @@ export function Masthead() {
   </>;
 }
 
-export function Globe() {
-  return <svg className="globe" viewBox="0 0 480 360" aria-hidden="true" fill="none" stroke="currentColor">
-    <g transform="translate(246 180)">
-      <circle r="167" strokeOpacity=".32" />
-      <circle r="160" strokeDasharray="1 6" strokeWidth="4" />
-      <path d="M-225 0h450M0-180v360" strokeOpacity=".35" />
-      <g transform="rotate(23)" strokeWidth=".7">
-        <circle r="137" />
-        {Array.from({length: 11}, (_,i) => i+1).map(n =>
-          <g key={n} opacity=".58">
-            <ellipse rx={137*Math.sin(n*Math.PI/24)} ry="137" />
-            <path d={`M-${Math.sqrt(137**2-(n*12)**2)} ${n*12}h${2*Math.sqrt(137**2-(n*12)**2)}`} />
-            <path d={`M-${Math.sqrt(137**2-(n*12)**2)} -${n*12}h${2*Math.sqrt(137**2-(n*12)**2)}`} />
-          </g>)}
-        <path d="M-137 0h274M0-137v274" />
-      </g>
-      <ellipse rx="222" ry="49" transform="rotate(-25)" />
-      <ellipse rx="193" ry="76" transform="rotate(37)" opacity=".55"/>
-      <path d="M-125-56Q-30-152 105 0T-63 121" strokeDasharray="3 4"/>
-      <g fill="currentColor"><circle cx="-125" cy="-56" r="4"/><circle cx="105" r="4"/>
-        <circle cx="-63" cy="121" r="4"/><path d="M149-119l3 13 13 3-13 3-3 13-3-13-13-3 13-3z"/></g>
+export function Compass() {
+  const ticks = Array.from({length: 120}, (_, i) => i * 3).map(angle =>
+    <path key={angle} transform={`rotate(${angle})`} d={angle % 15 ? "M0-152v4" : "M0-152v10"} />);
+  return <svg className="compass" viewBox="-250 -182 500 364" aria-hidden="true" fill="none" stroke="currentColor">
+    <defs>
+      <linearGradient id="metal" x2="90%" y2="100%">
+        <stop stopColor="#967046"/><stop offset=".35" stopColor="#fff1bc"/>
+        <stop offset=".6" stopColor="#c09860"/><stop offset="1" stopColor="#fff1c8"/>
+      </linearGradient>
+      <radialGradient id="dial" cx=".35" cy=".2" r=".8">
+        <stop stopColor="#28445c"/><stop offset="1" stopColor="#071320"/>
+      </radialGradient>
+    </defs>
+    <g strokeWidth=".6" opacity=".45">
+      <path d="M-250 0h500M0-182v364M-180-180l360 360M-180 180l360-360"/>
+      <circle r="176" strokeDasharray="1 5"/><circle r="165"/>
+      <ellipse rx="244" ry="105" transform="rotate(-24)"/>
     </g>
+    <circle r="158" fill="url(#dial)" stroke="url(#metal)" strokeWidth="3"/>
+    <g strokeWidth=".8">{ticks}<circle r="140"/><circle r="110" strokeDasharray="2 4"/></g>
+    <g transform="rotate(18)">
+      {[0,45,90,135,180,225,270,315].map(angle =>
+        <g key={angle} transform={`rotate(${angle})`}>
+          <path d="M0-108V-30" opacity=".38"/>
+          <path d="M0-95L15-36 0 0-15-36Z" fill="#152839" strokeWidth=".7"/>
+          <path d="M0-95L15-36 0 0Z" fill="url(#metal)" stroke="none"/>
+        </g>)}
+      {[0,90,180,270].map(angle =>
+        <g key={angle} transform={`rotate(${angle})`}>
+          <path d="M0-136L23-23 0 0-23-23Z" fill="#0c1c2a"/>
+          <path d="M0-136L23-23 0 0Z" fill="url(#metal)" stroke="none"/>
+        </g>)}
+    </g>
+    <circle r="12" fill="#0d1b29"/><circle r="6" fill="url(#metal)"/>
+    <path d="M-219 0h18m-9-9V9M201 0h18m-9-9V9"/>
   </svg>;
 }
 
@@ -55,49 +68,55 @@ export function PublicPages() {
 }
 
 export const theme = `
-  :root { --ink:#102f2d; --paper:#f8f6ef; --rule:#d8d4c7; --brass:#936620;
-    --gold:#e4c990; --display:Georgia,"Times New Roman",serif }
+  :root { --ink:#101f30; --paper:#f7f5ef; --rule:#dbd5c7; --brass:#805d2e;
+    --gold:#e7c894; --display:"Iowan Old Style","Palatino Linotype",Georgia,serif }
   body { background:var(--paper); color:var(--ink); font-family:"Helvetica Neue",Arial,sans-serif }
-  main { width:min(92%,75rem); margin-bottom:0 }
-  header { gap:1.75rem; border:0; padding:1.25rem 0 }
-  header nav { margin-left:auto; padding:0; gap:2rem }
-  header a { color:var(--ink); font-size:.94rem; font-weight:500; text-underline-offset:.45rem }
+  main { width:min(91%,78rem); margin-bottom:0 }
+  header { gap:2.5rem; border:0; padding:1.35rem 0 }
+  header nav { margin-left:auto; padding:0; gap:2.2rem }
+  header a { color:var(--ink); font-size:.94rem; font-weight:500; text-underline-offset:.55rem }
   header nav a[aria-current] { text-decoration:underline; text-decoration-color:var(--brass) }
-  header .brand { display:flex; text-decoration:none; text-transform:uppercase;
-    letter-spacing:.19em; font:normal 1.65rem var(--display); gap:.8rem; padding:0 }
+  header .brand { text-transform:uppercase; letter-spacing:.22em; font:normal 1.65rem var(--display);
+    gap:.8rem; padding:0; text-decoration:none }
   .brand svg { color:var(--brass) }
-  #login-link,button { background:var(--ink); color:#fffaf0; border:1px solid var(--ink);
-    border-radius:2px; padding:.75rem 1.5rem; gap:1rem; font-weight:500 }
-  #login-link:hover,button:hover { background:#23544c; text-decoration:none }
+  #login-link,button { background:var(--ink); color:#fffbef; border:1px solid var(--ink);
+    border-radius:4px; padding:.75rem 1.5rem; gap:1.5rem; font-weight:500 }
+  #login-link span { color:var(--gold) }
+  #login-link:hover,button:enabled:hover { background:#294159; text-decoration:none }
   #logout,#return { color:var(--ink) }
+  #logout:hover,#return:hover { color:white }
+  :is(a,button,input,select):focus-visible { outline:3px solid var(--brass); outline-offset:4px }
   .hero { position:relative; isolation:isolate; overflow:hidden; padding:clamp(2rem,4vw,4rem) 6%;
-    background:radial-gradient(ellipse at 82% 55%,#234941,transparent 58%),linear-gradient(115deg,#082320,#103733);
-    color:var(--paper); border-bottom:3px solid #b5975d }
-  .hero::after { content:""; position:absolute; inset:0; z-index:-1;
-    background:repeating-linear-gradient(115deg,#ffffff03 0 1px,transparent 1px 5px) }
-  .hero .tag,.tag { color:var(--gold); letter-spacing:.2em; font-size:.72rem; font-weight:500; margin:0 0 1rem }
+    background:radial-gradient(ellipse at 78% 45%,#263e53,transparent 58%),linear-gradient(115deg,#081420,#102337);
+    color:var(--paper); border-radius:6px; box-shadow:0 12px 30px #17263812 }
+  .hero::after { content:""; position:absolute; inset:9px; border:1px solid #e7c89455; pointer-events:none }
+  .hero .tag { color:var(--gold); letter-spacing:.22em; font-size:.72rem; font-weight:500; margin:0 0 1.25rem }
   .hero .tag::before { content:""; display:inline-block; width:2.4rem; height:1px;
     background:currentColor; vertical-align:middle; margin-right:1rem }
   h1,h2,#directory strong { font-family:var(--display); font-weight:400; letter-spacing:-.035em }
-  h1 { font-size:clamp(2.4rem,5vw,4rem); max-width:76%; line-height:1.04; overflow-wrap:anywhere }
-  #title:focus-visible { outline:2px solid transparent; box-shadow:-3px 0 var(--gold); padding-left:.3em }
-  .hero p { color:#e0e6dd; font-weight:400; max-width:min(65%,32rem); margin:1.25rem 0 0 }
-  .globe { position:absolute; right:1%; width:32%; top:50%; transform:translateY(-50%);
-    color:var(--gold); opacity:.5; z-index:-1 }
-  main[data-view="home"] .hero { padding-block:clamp(3rem,5vw,5rem) }
-  main[data-view="home"] h1 { max-width:53%; font-size:clamp(3rem,6.6vw,5.75rem); letter-spacing:-.045em }
-  main[data-view="home"] .globe { width:46%; opacity:.96 }
-  main[data-view="home"] #context { max-width:47%; font-size:1.06rem }
-  #directory { gap:1px; background:var(--rule); border:1px solid var(--rule); margin:2rem 0;
-    padding:0; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch }
-  #directory a,#directory a:first-child { padding:clamp(1.3rem,2.4vw,2.1rem); color:var(--brass);
-    border:0; border-radius:0; background:#fffef9; box-shadow:none; gap:.45rem }
-  #directory a:hover { background:#f0eadc; box-shadow:inset 0 -3px var(--brass) }
-  #directory svg { stroke-width:1.4; width:29px; height:29px; margin-bottom:.75rem }
-  #directory a span { font-size:1.25rem; line-height:1 }
-  #directory a strong,#directory a:first-child strong { font-size:clamp(1.35rem,2.1vw,1.8rem);
-    line-height:1.2; color:var(--ink); overflow-wrap:anywhere }
-  #directory a small,#directory a:first-child small,p,dt,footer { color:#475854 }
+  h1 { font-size:clamp(2.4rem,5vw,4rem); max-width:72%; line-height:1.04; overflow-wrap:anywhere }
+  h1 em { display:block; color:var(--gold); font-weight:400 }
+  #title:focus-visible { outline:2px solid var(--gold); outline-offset:4px }
+  .hero p { color:#e1e6eb; font-weight:400; max-width:min(65%,32rem); margin:1.25rem 0 0 }
+  .compass { position:absolute; right:1%; width:29%; height:90%; top:5%; color:var(--gold); z-index:-1 }
+  main[data-view="home"] .hero { padding-block:clamp(3rem,5vw,4.4rem) }
+  main[data-view="home"] h1 { font-size:clamp(3rem,6.45vw,5.75rem); line-height:.97 }
+  main[data-view="home"] .compass { width:46%; right:3% }
+  main[data-view="home"] #context { max-width:min(47%,26rem); font-size:1.04rem }
+  #directory { gap:1rem; margin:2.25rem 0; padding:0; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch }
+  #directory h2 { grid-column:1/-1; display:flex; align-items:center; gap:1.3rem; margin:0 0 .45rem }
+  #directory h2::after { content:""; flex:1; height:1px; background:var(--rule) }
+  #directory a { padding:clamp(1.25rem,2.1vw,1.9rem); color:var(--brass); border:1px solid var(--rule);
+    border-radius:5px; background:#fffefa; box-shadow:0 5px 16px #21233006; gap:.45rem }
+  #directory a:hover { border-color:#af8c54; box-shadow:0 9px 24px #17263812 }
+  #directory svg { stroke-width:1.45; width:28px; height:28px; margin-bottom:1rem }
+  #directory a span { font-size:1.15rem; line-height:1.5; color:var(--brass) }
+  #directory a strong { font-size:clamp(1.35rem,2vw,1.7rem); line-height:1.2; color:var(--ink); overflow-wrap:anywhere }
+  #directory a small,p,dt,footer { color:#505d69 }
+  @media(prefers-reduced-motion:no-preference) {
+    #directory a { transition:transform .2s,box-shadow .2s,border-color .2s }
+    #directory a:hover { transform:translateY(-3px) }
+  }
   .reading { max-width:60rem; margin:1rem auto 3rem; counter-reset:section }
   .reading div { display:grid; grid-template-columns:3rem 1fr 1.7fr; align-items:start;
     gap:.7rem 1rem; border-bottom:1px solid var(--rule); padding:2.25rem 0 }
@@ -109,12 +128,15 @@ export const theme = `
   .reading a,footer a { color:var(--ink); text-underline-offset:.3rem }
   .reading a { grid-column:3; font-weight:600 }
   form,article,#source-health article,#results.compare article,#results.compare article:first-child {
-    border:1px solid var(--rule); border-top:2px solid #b19661; background:#fffef9; box-shadow:none; border-radius:2px }
+    border:1px solid var(--rule); border-top:2px solid #b19661; background:#fffefa; box-shadow:0 8px 26px #1726380b; border-radius:5px }
   form { padding:clamp(1.25rem,4vw,3rem); max-width:54rem; margin:2rem auto }
   #access { max-width:38rem }
+  #access h2,#results article h2 { border-bottom:1px solid var(--rule); padding-bottom:1rem }
+  #access h2 { margin-bottom:1.6rem }
+  #source-health .tag { letter-spacing:.14em }
   label,dt { font-size:.88rem; font-weight:500 }
   input,select { border:1px solid #8a938c; background:#fff; border-radius:2px; min-height:3.25rem }
-  #coverage,#review-limits { border-radius:0; background:#ece9de }
+  #coverage,#review-limits { border-radius:0; background:#eeeae0 }
   #source-health .tag,#source-health [data-field="rows"],#results article h2 + dl > div:nth-child(3) dd { color:var(--brass) }
   #source-health [data-field="rows"] { font:normal 2.8rem var(--display) }
   #status { color:var(--ink); text-align:center }
@@ -130,12 +152,13 @@ export const theme = `
   }
   @media(max-width:42rem) {
     header { gap:.6rem; padding:1rem 0 .45rem }
-    header nav { order:4; width:100%; justify-content:center; gap:1.75rem }
+    header nav { order:4; width:100%; justify-content:center; gap:1.3rem }
+    .hero { padding:2.4rem 1.65rem }
     #login-link,#logout { margin-left:auto; padding:.6rem 1rem }
     .hero .tag { font-size:.67rem; letter-spacing:.14em }
     .hero h1,main[data-view="home"] h1,.hero #context,main[data-view="home"] #context { max-width:100% }
     main[data-view="home"] h1 { font-size:clamp(2rem,10vw,3.8rem) }
-    .hero .globe,main[data-view="home"] .globe { width:85%; right:-29%; opacity:.16 }
+    .hero .compass,main[data-view="home"] .compass { width:80%; right:-32%; opacity:.14 }
     #directory { grid-template-columns:1fr; margin-top:1rem }
     #directory a { grid-template-columns:auto 1fr auto; column-gap:1rem }
     #directory svg { grid-row:1/3; margin:0 }
